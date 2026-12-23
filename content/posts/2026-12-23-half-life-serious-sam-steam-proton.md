@@ -1,6 +1,6 @@
 ---
 title: "Jugar Half-Life y Serious Sam en Steam (Windows o Linux con Proton)"
-date: 2026-12-23T23:40:00-06:00
+date: 2026-12-23T18:10:00-06:00
 draft: false
 tags: ["juegos", "steam", "proton", "linux"]
 categories: ["juegos"]
