@@ -23,9 +23,6 @@ params:
   ShowFullTextinRSS: true
   ShowToc: true
   TocOpen: false
-  homeInfoParams:
-    Title: "Hola 👋"
-    Content: "Guías, notas y experimentos de mi homelab. Juegos retro, Linux, redes."
   socialIcons:
     - name: github
       url: "https://github.com/mxhectorvega"
