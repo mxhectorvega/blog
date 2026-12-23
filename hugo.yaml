@@ -23,6 +23,15 @@ params:
   ShowFullTextinRSS: true
   ShowToc: true
   TocOpen: false
+  label:
+    text: "Héctor Vega"
+    icon: "logo.svg"
+    iconHeight: 26
+  assets:
+    favicon: "favicon.svg"
+    theme_color: "#1a1a1a"
+  footer:
+    text: "Retro Geek · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
   socialIcons:
     - name: github
       url: "https://github.com/mxhectorvega"

@@ -1,0 +1,154 @@
+/* Paleta y tipografía del portafolio (mxhectorvega.qzz.io) */
+:root {
+    --font-body: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --accent: #4e7a52;
+    --accent-soft: rgba(78, 122, 82, 0.14);
+    --gap: 26px;
+}
+
+:root:not([data-theme="dark"]) {
+    --theme: #f9f9f9;
+    --entry: #ffffff;
+    --primary: #333333;
+    --secondary: #888888;
+    --tertiary: #e0e0e0;
+    --content: #333333;
+    --border: #e3e1db;
+    --code-bg: #f0f0f0;
+    --code-block-bg: #f0f0f0;
+}
+
+:root[data-theme="dark"] {
+    --theme: #1a1a1a;
+    --entry: #1f1f1f;
+    --primary: #f9f9f9;
+    --secondary: #999999;
+    --tertiary: #3a3a3a;
+    --content: #e6e6e6;
+    --border: #2e2e2e;
+    --code-bg: #262626;
+    --code-block-bg: #1f1f1f;
+}
+
+body {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Logo del encabezado: monocromo como en el portafolio */
+.logo img,
+.logo svg {
+    border-radius: 0;
+}
+
+[data-theme="dark"] .logo img {
+    filter: invert(1);
+}
+
+.logo a {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+/* Títulos */
+.post-title,
+.entry-header h2,
+.first-entry .entry-header h2 {
+    letter-spacing: -0.02em;
+}
+
+.post-content h1,
+.post-content h2,
+.post-content h3,
+.post-content h4 {
+    letter-spacing: -0.01em;
+}
+
+/* Enlaces dentro del contenido: verde apagado */
+.post-content a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+}
+
+.post-content a:hover {
+    color: var(--primary);
+}
+
+/* Menú y cabecera */
+.menu a:hover,
+.logo a:hover {
+    color: var(--accent);
+}
+
+/* Tarjetas del listado: planas, sin sombras, borde sutil */
+.post-entry {
+    border-radius: 10px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.post-entry:hover,
+.post-entry:focus-within {
+    transform: none;
+    border-color: var(--accent);
+    background: var(--entry);
+}
+
+/* Etiquetas */
+.post-tags a {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px 10px;
+}
+
+.post-tags a:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--primary);
+}
+
+/* Código */
+.post-content code {
+    border-radius: 4px;
+}
+
+.post-content pre {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+/* Botón de tema: píldora tipo portafolio */
+.theme-toggle {
+    border-radius: 999px;
+}
+
+/* Separadores discretos */
+.post-divider,
+hr {
+    border-color: var(--border);
+}
+
+/* Pie */
+.footer {
+    font-size: 13px;
+    color: var(--secondary);
+}
+
+.footer a {
+    color: var(--secondary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.footer a:hover {
+    color: var(--accent);
+}
+
+/* Botón de volver arriba */
+.top-link {
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: 999px;
+}
