@@ -1,0 +1,57 @@
+baseURL: "https://blog.mxhectorvega.qzz.io/"
+languageCode: "es-mx"
+title: "Blog de Héctor"
+theme: "PaperMod"
+enableRobotsTXT: true
+enableEmoji: true
+pagination:
+  pagerSize: 20
+
+params:
+  env: production
+  title: "Blog de Héctor"
+  description: "Notas, guías y experimentos del homelab de Héctor"
+  author: "Héctor Vega"
+  defaultTheme: auto
+  ShowReadingTime: true
+  ShowShareButtons: true
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowWordCount: true
+  ShowRssButtonInSectionTermList: true
+  ShowFullTextinRSS: true
+  ShowToc: true
+  TocOpen: false
+  homeInfoParams:
+    Title: "Hola 👋"
+    Content: "Guías, notas y experimentos de mi homelab. Juegos retro, Linux, redes."
+  socialIcons:
+    - name: github
+      url: "https://github.com/mxhectorvega"
+    - name: rss
+      url: "index.xml"
+  editPost:
+    URL: "https://github.com/mxhectorvega/blog/tree/main/content"
+    Text: "Editar"
+    appendFilePath: true
+
+menu:
+  main:
+    - identifier: posts
+      name: Posts
+      url: /posts/
+      weight: 10
+    - identifier: tags
+      name: Tags
+      url: /tags/
+      weight: 20
+    - identifier: archives
+      name: Archivo
+      url: /archives/
+      weight: 30
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
