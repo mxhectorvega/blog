@@ -1,6 +1,6 @@
 ---
 title: "Bienvenida"
-date: 2026-12-23T18:00:00-06:00
+date: 2026-12-23T10:00:00-06:00
 draft: false
 tags: ["meta"]
 categories: ["blog"]
