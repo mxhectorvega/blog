@@ -41,10 +41,6 @@ body {
     border-radius: 0;
 }
 
-[data-theme="dark"] .logo img {
-    filter: invert(1);
-}
-
 .logo a {
     font-weight: 700;
     letter-spacing: -0.01em;
