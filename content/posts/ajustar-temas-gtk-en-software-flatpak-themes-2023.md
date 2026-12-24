@@ -1,27 +1,27 @@
 ---
-title: "Ajustar temas GTK en software FLATPAK themes"
+title: "Cómo aplicar tus temas GTK a las aplicaciones de Flatpak"
 date: 2023-11-22T18:57:54-06:00
-draft: true
-tags: ["arch", "gnome"]
+draft: false
+tags: ["flatpak", "gtk", "linux", "temas"]
 categories: ["guias"]
-summary: "AJUSTAR TEMAS GTK EN SOFTWARE FLATPAK THEMES Copiar los temas: mkdir -p $HOME/.{themes,icons}/ Copiar los temas: cp…"
+summary: "Copia tus temas e iconos al home y dale acceso al sandbox de Flatpak para que las apps se vean igual que el resto del escritorio."
 ---
-Copiar los temas:
+Las aplicaciones instaladas como Flatpak viven en un sandbox y no ven tus temas en `~/.themes` ni tus iconos en `~/.icons`, así que terminan con el aspecto por defecto aunque el resto del escritorio se vea distinto. La solución es copiar los temas a tu home y darle acceso al sandbox.
 
-```
+## Copiar los temas a tu home
+
+```bash
 mkdir -p $HOME/.{themes,icons}/
 ```
 
-Copiar los temas:
-
-```
+```bash
 cp -rf /usr/share/themes/* $HOME/.themes
 cp -rf /usr/share/icons/* $HOME/.icons
 ```
 
-Aplicar los temas a flatpak:
+## Dar acceso a Flatpak
 
-```
+```bash
 sudo flatpak override --filesystem=$HOME/.themes
 sudo flatpak override --filesystem=$HOME/.icons
 sudo flatpak override --filesystem=xdg-config/gtk-2.0:ro
@@ -29,38 +29,38 @@ sudo flatpak override --filesystem=xdg-config/gtk-3.0:ro
 sudo flatpak override --filesystem=xdg-config/gtk-4.0:ro
 ```
 
-Restablecer el punto anterior:
+## Revertir los permisos
 
-```
+```bash
 sudo flatpak override  --reset
 ```
 
-Aplicar enlaces simbólicos de los temas:
+## Enlazar los temas de GTK
 
-```
+```bash
 ln -s "$HOME/.themes/$(dconf read /org/gnome/desktop/interface/gtk-theme | tr -d "''")/gtk-2.0" "$HOME/.config/gtk-2.0"
 ln -s "$HOME/.themes/$(dconf read /org/gnome/desktop/interface/gtk-theme | tr -d "''")/gtk-3.0" "$HOME/.config/gtk-3.0"
 ln -s "$HOME/.themes/$(dconf read /org/gnome/desktop/interface/gtk-theme | tr -d "''")/gtk-4.0" "$HOME/.config/gtk-4.0"
 ```
 
-Restablecer el punto anterior (enlaces simbólicos):
+## Revertir los enlaces simbólicos
 
-```
+```bash
 unlink .config/gtk-2.0
 unlink .config/gtk-3.0
 unlink .config/gtk-4.0
 ```
 
-En caso de no que no funcionen bien los encases simbólicos, copie los archivos:
+## Si los enlaces no funcionan, copia los archivos
 
-```
+```bash
 cp -rf "$HOME/.themes/$(dconf read /org/gnome/desktop/interface/gtk-theme | tr -d "''")/gtk-2.0" "$HOME/.config/"
 cp -rf "$HOME/.themes/$(dconf read /org/gnome/desktop/interface/gtk-theme | tr -d "''")/gtk-3.0" "$HOME/.config/"
 cp -rf "$HOME/.themes/$(dconf read /org/gnome/desktop/interface/gtk-theme | tr -d "''")/gtk-4.0" "$HOME/.config/"
 ```
 
-Restablecer el punto anterior:
+Y para revertir esa copia:
 
-```
+```bash
 rm -rf .config/gtk-*
 ```

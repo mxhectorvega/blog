@@ -1,22 +1,22 @@
 ---
-title: "Dotfiles"
+title: "Mis dotfiles para Hyprland, Sway, Wayfire y Waybar"
 date: 2024-04-20T20:26:14-06:00
-draft: true
-tags: ["terminal", "wayland", "git", "dotfiles"]
+draft: false
+tags: ["dotfiles", "linux", "hyprland", "wayland"]
 categories: ["notas"]
-summary: "DOTFILES Actualización lanzada el 21 de abril - Hyprland (wm) - Sway (wm) - Wayfire (wm) - Waybar (statusbar) - Mako…"
+summary: "Actualización de mis dotfiles con los componentes que uso a diario: tres compositores Wayland, barra de estado, notificaciones, menú y terminales."
 ---
-*Actualización lanzada el 21 de abril*
+Actualización publicada el 21 de abril. Este es el stack que traigo montado:
 
-- Hyprland (wm)
-- Sway (wm)
-- Wayfire (wm)
-- Waybar (statusbar)
-- Mako (notificaciones)
-- Wofi (menu)
-- KItty (terminal)
-- Foot (terinal)
+- **Hyprland** (WM)
+- **Sway** (WM)
+- **Wayfire** (WM)
+- **Waybar** (barra de estado)
+- **Mako** (notificaciones)
+- **Wofi** (menú)
+- **kitty** (terminal)
+- **foot** (terminal)
 
-**Link:** [github.com/mxhectorvega/hyprland](github.com/mxhectorvega/hyprland)
+**Repo:** https://github.com/mxhectorvega/hyprland
 
-![Dotfiles](/images/telegram/photo_246@20-04-2024_20-26-14.jpg)
+![Mis dotfiles para Hyprland, Sway, Wayfire y Waybar](/images/telegram/photo_246@20-04-2024_20-26-14.jpg)

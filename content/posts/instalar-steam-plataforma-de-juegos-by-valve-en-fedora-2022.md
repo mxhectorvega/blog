@@ -1,22 +1,34 @@
 ---
-title: "Instalar Steam (plataforma de juegos by valve) en Fedora silverblue"
+title: "Instalar Steam en Fedora Silverblue con Flatpak y Proton"
 date: 2022-08-10T14:55:02-06:00
-draft: true
-tags: ["fedora", "terminal", "gnome", "juegos"]
+draft: false
+tags: ["steam", "fedora silverblue", "flatpak", "proton", "videojuegos"]
 categories: ["guias"]
-summary: "Instalar STEAM (Plataforma de juegos by Valve) en Fedora SilverBlue 1. En un sistema actualizado ejecute las…"
+summary: "Pasos para dejar Steam funcionando en Fedora Silverblue: steam-devices con rpm-ostree, el Flatpak de Valve y el complemento Proton adecuado para tu GPU."
 ---
-1. En un sistema actualizado ejecute las siguientes líneas desde su terminal.
+## Antes de empezar
 
-```
+Ten el sistema actualizado y a mano la terminal. Todo lo demás se hace desde ahí.
+
+## 1. Prepara rpm-ostree y el Flatpak de Steam
+
+```bash
 sudo rpm-ostree refresh-md
 sudo rpm-ostree cleanup -m
 rpm-ostree install steam-devices
 flatpak -y install com.valvesoftware.Steam
 ```
 
-2. Desde la tienda de aplicaciones Gnome (gnome-software) busque STEAM y seleccione en el listado de abajo, el complemento "Proton" (Wine mejorado por Valve), que mas se convenga a su hardware, ejemplo: "AMD Radeon 550" > "Proton 7 Comunity SDK", para graficas superiores podría usar Proton GE.
+## 2. Elige tu versión de Proton
 
-**NOTA:** Tiene que tener el repositorio flathub instalado, en caso de no tenerlo puede agregarlo con: `flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo`
+Desde GNOME Software busca **Steam** y, en el listado de abajo, selecciona el complemento **Proton** (el Wine mejorado por Valve) que mejor le vaya a tu hardware. Por ejemplo, para una AMD Radeon 550, "Proton 7 Community SDK"; para gráficas más potentes, Proton GE.
 
-![Instalar Steam (plataforma de juegos by valve) en Fedora silverblue](/images/telegram/photo_173@10-08-2022_14-55-02.jpg)
+**Nota:** necesitas tener el repositorio Flathub. Si no lo tienes, agrégalo con:
+
+```bash
+flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+```
+
+*Actualizado (2026): Proton 7 Community SDK ya es antiguo. Hoy lo habitual es usar Proton 9/10, Proton Experimental o Proton GE según tu GPU. El resto del flujo (steam-devices + Flatpak de Steam) sigue vigente.*
+
+![Instalar Steam en Fedora Silverblue con Flatpak y Proton](/images/telegram/photo_173@10-08-2022_14-55-02.jpg)

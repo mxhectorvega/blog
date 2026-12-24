@@ -1,23 +1,25 @@
 ---
-title: "Instalar gestor de ventanas qpwm"
+title: "Instalar el gestor de ventanas qpwm"
 date: 2022-04-10T20:36:15-06:00
-draft: true
-tags: ["arch", "x11", "git"]
+draft: false
+tags: ["arch", "linux", "qpwm", "window manager"]
 categories: ["guias"]
-summary: "INSTALAR GESTOR DE VENTANAS qpwm Depencencias: sudo pacman -Sy gcc make libx11 git Instalacion: git clone…"
+summary: "Dependencias e instalación de qpwm, un gestor de ventanas minimalista que suele acompañarse de STerminal, dmenu y picom."
 ---
-Depencencias:
+`qpwm` es un gestor de ventanas minimalista. Antes de compilarlo necesitas las dependencias:
 
-```
+## Dependencias
+
+```bash
 sudo pacman -Sy gcc make libx11 git
 ```
 
-Instalacion:
+## Instalación
 
-```
+```bash
 git clone https://github.com/ssleert/qpwm ; cd qpwm ; sudo make clean install
 ```
 
-Nota: usualmente se usa con STerminal, Dmenu y Picom para los bordes redondos.
+**Nota:** normalmente se usa junto a STerminal, dmenu y picom, este último para los bordes redondeados.
 
-![Instalar gestor de ventanas qpwm](/images/telegram/photo_143@10-04-2022_20-36-15.jpg)
+![Instalar el gestor de ventanas qpwm](/images/telegram/photo_143@10-04-2022_20-36-15.jpg)

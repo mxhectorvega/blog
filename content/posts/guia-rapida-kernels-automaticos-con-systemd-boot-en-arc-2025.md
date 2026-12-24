@@ -1,43 +1,43 @@
 ---
-title: "Guía rápida: kernels automáticos con systemd-boot en Arch Linux"
+title: "Kernels automáticos con systemd-boot en Arch Linux"
 date: 2025-12-20T15:16:11-06:00
-draft: true
-tags: ["arch", "terminal"]
+draft: false
+tags: ["arch linux", "systemd-boot", "kernel", "mkinitcpio"]
 categories: ["guias"]
-summary: "Guía rápida: kernels automáticos con systemd-boot en Arch Linux Instala: shell sudo pacman -S systemd-ukify…"
+summary: "Configuración rápida para que systemd-boot genere entradas de arranque automáticas con kernel-install, mkinitcpio y una cmdline uniforme."
 ---
-**Instala:**
-
-```shell
+## Paquetes
+```bash
 sudo pacman -S systemd-ukify mkinitcpio-systemd-tool
 ```
 
-**Paquetes utilizados en esta operacion:**
-- systemd-boot: gestor de arranque
-- kernel-install: entradas BLS
-- mkinitcpio: initramfs
-- mkinitcpio-systemd-tool: integra mkinitcpio
-- systemd-ukify: opcional
+En esta operación se usan:
+- `systemd-boot` como gestor de arranque.
+- `kernel-install` para las entradas BLS.
+- `mkinitcpio` para el initramfs.
+- `mkinitcpio-systemd-tool` para integrar mkinitcpio.
+- `systemd-ukify` como opcional.
 
-**Configura /etc/kernel/cmdline colocando la el PARTUUID de tu partición root (ejemplo):**
+## Configurar la línea de comandos
+Edita `/etc/kernel/cmdline` y coloca el PARTUUID de tu partición root. Ejemplo:
 
-```shell
+```bash
 root=PARTUUID=555a475a-2483-4c2b-a614-7bc9d7ef2540 rw rootfstype=ext4 noatime mitigations=off
 ```
 
-**Entradas:**
-Cada kernel genera .conf en /boot/loader/entries/
+## Entradas y validación
+Cada kernel genera un `.conf` en `/boot/loader/entries/`.
 
-**Comandos:**
-
-```shell
+```bash
 sudo kernel-install all
 bootctl list
 uname -r
 cat /proc/cmdline
 ```
 
-**Conclusión:**
-Actualizaciones generan entradas automáticas en systemd-boot, cmdline asegura uniformidad y bootctl/uname validan rápido.
+## Conclusión
+Las actualizaciones generan entradas automáticas en systemd-boot; la cmdline mantiene uniformidad y `bootctl`/`uname` permiten validar rápido.
 
-![Guía rápida: kernels automáticos con systemd-boot en Arch Linux](/images/telegram/photo_264@20-12-2025_15-16-11.jpg)
+*Nota: revisa que `mkinitcpio-systemd-tool` esté disponible en los repos oficiales o en AUR, y que el comando `kernel-install` de tu versión acepte la sintaxis usada.*
+
+![Kernels automáticos con systemd-boot en Arch Linux](/images/telegram/photo_264@20-12-2025_15-16-11.jpg)

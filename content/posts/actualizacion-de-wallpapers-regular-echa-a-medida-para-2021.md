@@ -1,9 +1,11 @@
 ---
-title: "Actualización de wallpapers regular echa a medida para la comunidad GNU & bsd"
+title: "Wallpapers a medida para la comunidad GNU y BSD"
 date: 2021-04-18T16:57:17-06:00
-draft: true
-tags: ["notas"]
+draft: false
+tags: ["wallpapers", "gnu", "bsd", "telegram"]
 categories: ["notas"]
-summary: "ACTUALIZACIÓN DE WALLPAPERS REGULAR ECHA A MEDIDA PARA LA COMUNIDAD GNU & BSD https://t.me/uwudesk"
+summary: "Canal de Telegram con fondos de pantalla hechos a medida para la comunidad GNU y BSD, con actualizaciones regulares."
 ---
-[https://t.me/uwudesk](https://t.me/uwudesk)
+Si te gustan los fondos de pantalla, en [t.me/uwudesk](https://t.me/uwudesk) van publicando wallpapers hechos a medida para la comunidad GNU y BSD, con actualizaciones regulares.
+
+Pásate y échale un ojo.

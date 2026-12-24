@@ -1,29 +1,41 @@
 ---
-title: "Instalar drivers broadcom WIFI MacBook pro 2011 (bcm5974) en openSUSE aeon"
+title: "Instalar el driver WiFi Broadcom en un MacBook Pro 2011 con openSUSE Aeon"
 date: 2024-08-19T22:36:11-06:00
-draft: true
-tags: ["terminal", "macos"]
+draft: false
+tags: ["broadcom", "wifi", "macbook", "aeon", "opensuse"]
 categories: ["guias"]
-summary: "INSTALAR DRIVERS BROADCOM WIFI MACBOOK PRO 2011 (BCM5974) EN OPENSUSE AEON shell sudo transactional-update shell…"
+summary: "Cómo instalar broadcom-wl desde Packman en Aeon para que funcione el WiFi de un MacBook Pro de 2011."
 ---
-```shell
+## Abrir el shell transaccional
+
+Aeon es inmutable, así que los cambios se hacen dentro de un shell de `transactional-update`:
+
+```bash
 sudo transactional-update shell
 ```
 
-```shell
+## Agregar el repositorio de Packman
+
+El driver `broadcom-wl` no está en los repos oficiales; viene de Packman Essentials:
+
+```bash
 sudo zypper ar -cfp 90 'https://ftp.gwdg.de/pub/linux/misc/packman/suse/openSUSE_Tumbleweed/Essentials/' packman-essentials
 ```
 
-```shell
+## Instalar el driver
+
+```bash
 sudo zypper in broadcom-wl
 ```
 
-```shell
+## Salir y reiniciar
+
+```bash
 exit
 ```
 
-```shell
+```bash
 sudo transactional-update reboot
 ```
 
-Fuente: [es.opensuse.org/Repositorios_comunitarios](es.opensuse.org/Repositorios_comunitarios)
+Fuente: [es.opensuse.org/Repositorios_comunitarios](https://es.opensuse.org/Repositorios_comunitarios)

@@ -1,39 +1,42 @@
 ---
-title: "Instalar gnome38 minimal en FreeBSD 13"
+title: "Instalar GNOME minimal en FreeBSD sin arrastrar medio sistema"
 date: 2021-04-30T03:00:06-06:00
-draft: true
-tags: ["arch", "freebsd", "terminal", "gnome", "x11"]
+draft: false
+tags: ["freebsd", "gnome", "bsd", "guia"]
 categories: ["guias"]
-summary: "INSTALAR GNOME38 MINIMAL EN FREEBSD 13 ● Preferentemente en una instalación nueva del sistema, instalar los…"
+summary: "Guía breve para instalar GNOME minimal en FreeBSD: paquetes, rc.conf y fstab, con el consumo de recursos que puedes esperar."
 ---
-● Preferentemente en una instalación nueva del sistema, instalar los siguientes paquetes:
+## Antes de empezar
 
-```
-doas pkg install gdm xorg gnome3-lite
+Lo más recomendable es hacerlo sobre una instalación limpia del sistema. Con eso listo, instala los paquetes del escritorio:
+
+```bash
+doas pkg install gdm xorg gnome-lite
 ```
 
-● Al termino de la instalación de los paquetes anteriores , deberá de agregar las siguientes lineas al archivo /etc/rc.conf
+## Configurar el arranque
 
-```
+Al terminar la instalación de los paquetes, agrega estas líneas a `/etc/rc.conf`:
+
+```bash
 doas nvim /etc/rc.conf
 
 dbus_enable="YES"
-hald_enable="YES"
 moused_enable="YES"
 gdm_enable="YES"
 gnome_enable="YES"
 ```
 
-● Asi mismo al archivo /etc/fstab
+Y en `/etc/fstab`:
 
-```
+```bash
 doas nvim /etc/fstab
 
 proc /proc procfs rw 0 0
 ```
 
-**NOTA:** Debe tener previamente instalado doas y neovim para poder instalar paquetes desde su usuario.
+**NOTA:** necesitas tener instalados `doas` y `neovim` de antemano para poder instalar paquetes desde tu usuario.
 
-**PD.** Personalmente instale gnome-terminal para estar mas cómodo. Esta instalación mínima consume 1GB, aunque para los BSD 1GB es como si fuese 350MB.
+**PD.** Yo le agregué `gnome-terminal` porque me resulta más cómodo. Esta instalación mínima consume alrededor de 1 GB, aunque en los BSD 1 GB se siente como si fueran 350 MB.
 
-![Instalar gnome38 minimal en FreeBSD 13](/images/telegram/photo_49@30-04-2021_03-00-06.jpg)
+![Instalar GNOME minimal en FreeBSD sin arrastrar medio sistema](/images/telegram/photo_49@30-04-2021_03-00-06.jpg)

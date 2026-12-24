@@ -1,44 +1,70 @@
 ---
-title: "Spotify con adblock en Fedora silverblue"
+title: "Spotify con adblock en Fedora Silverblue"
 date: 2021-09-06T15:04:02-06:00
-draft: true
-tags: ["fedora", "terminal", "audio", "video", "git"]
+draft: false
+tags: ["fedora", "silverblue", "spotify", "adblock", "toolbox"]
 categories: ["guias"]
-summary: "SPOTIFY CON ADBLOCK EN FEDORA SILVERBLUE Entramos a toolbox y instalamos lo necesario toolbox enter sudo dnf install…"
+summary: "Guía para compilar e instalar un bloqueador de anuncios para Spotify en Fedora Silverblue usando Toolbox."
 ---
-* Entramos a toolbox y instalamos lo necesario
+## Preparar Toolbox e instalar dependencias
 
+Primero, entra a un contenedor Toolbox:
+
+```bash
+toolbox enter
 ```
-toolbox enter 
 
-sudo dnf install -y flatpak make gcc && flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo && sudo dnf install -y git wget tar && sudo dnf groupinstall -y "Development-Tools"
+Dentro, instala las herramientas necesarias y añade Flathub:
+
+```bash
+sudo dnf install -y flatpak make gcc git wget tar
+flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+sudo dnf groupinstall -y "Development-Tools"
 ```
 
-`git clone https://github.com/abba23/spotify-adblock-linux.git && cd spotify-adblock-linux && wget -O cef.tar.bz2 https://cef-builds.spotifycdn.com/cef_binary_88.1.6%2Bg4fe33a1%2Bchromium-88.0.4324.96_linux64_minimal.tar.bz2 && tar -xf cef.tar.bz2 --wildcards '*/include' --strip-components=1 && make && sudo make install` 
+## Compilar spotify-adblock
 
-* Instalamos spotify 
+Clona el repositorio y compila el bloqueador:
 
-`flatpak install flathub com.spotify.Client -y && mkdir -p ~/.spotify-adblock && cp spotify-adblock.so ~/.spotify-adblock && flatpak override --user --filesystem="~/.spotify-adblock/spotify-adblock.so" com.spotify.Client`
-
-* Haremos el launcher
-
-sal de toolbox 
-
-`logout`
-
-abre nautilus y vete a .local/share/applications , dentro de la carpeta click segundo abrir terminal y escribe...
-
+```bash
+git clone https://github.com/abba23/spotify-adblock-linux.git
+cd spotify-adblock-linux
+wget -O cef.tar.bz2 https://cef-builds.spotifycdn.com/cef_binary_88.1.6%2Bg4fe33a1%2Bchromium-88.0.4324.96_linux64_minimal.tar.bz2
+tar -xf cef.tar.bz2 --wildcards '*/include' --strip-components=1
+make
+sudo make install
 ```
+
+## Instalar Spotify y configurar el bloqueador
+
+Instala Spotify desde Flathub y copia la biblioteca compilada:
+
+```bash
+flatpak install flathub com.spotify.Client -y
+mkdir -p ~/.spotify-adblock
+cp spotify-adblock.so ~/.spotify-adblock
+flatpak override --user --filesystem="~/.spotify-adblock/spotify-adblock.so" com.spotify.Client
+```
+
+## Crear el lanzador personalizado
+
+Sal de Toolbox:
+
+```bash
+logout
+```
+
+Abre el gestor de archivos y ve a `~/.local/share/applications`. Allí, abre una terminal y crea el archivo:
+
+```bash
 nano Spotify-adblock.desktop
 ```
 
-adentro pegaras esto...
+Pega el siguiente contenido:
 
-```
+```ini
 [Desktop Entry]
-```
-
-`Type=Application
+Type=Application
 Name=Spotify (adblock)
 GenericName=Music Player
 Icon=com.spotify.Client
@@ -47,15 +73,20 @@ Terminal=false
 MimeType=x-scheme-handler/spotify;
 Categories=Audio;Music;Player;AudioVideo;
 StartupWMClass=spotify
-
-ctrl + o`
-
-(((SI NO QUIERES EJECUTABLE PUEDES EJECUTAR DESDE LA TERMINAL CON ESTE COMANDO))))
-
 ```
+
+Guarda con `Ctrl+O` y cierra con `Ctrl+X`.
+
+Si prefieres no crear el lanzador, puedes ejecutar Spotify con el bloqueador directamente desde la terminal:
+
+```bash
 flatpak run --file-forwarding --command=sh com.spotify.Client -c 'eval "$(sed s#LD_PRELOAD=#LD_PRELOAD=$HOME/.spotify-adblock/spotify-adblock.so:#g /app/bin/spotify)"' @@u %U @@
 ```
 
-Listo!!!!! ❤️ spotify con adblock!! ( tendras dos spotify usa el que dice adblock el otro lo puedes poner en una carpeta para que no estorbe) 
+¡Listo! Tendrás dos entradas de Spotify: usa la que dice "adblock". La otra puedes moverla a una carpeta para que no estorbe.
 
-psd: como esta en toolbox ejecutandose... para actualizar el flatpak deberas entrar manualmente a toobox y actualizar por comandos `flatpak update`.
+**Nota:** Como el bloqueador se ejecuta dentro de Toolbox, para actualizar el flatpak de Spotify deberás entrar manualmente a Toolbox y ejecutar:
+
+```bash
+flatpak update
+```

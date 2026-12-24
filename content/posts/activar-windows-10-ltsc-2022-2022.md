@@ -1,20 +1,22 @@
 ---
-title: "Activar Windows 10 ltsc 2022"
+title: "Activar Windows 10 LTSC 2022 con KMS"
 date: 2022-10-03T17:44:07-06:00
-draft: true
-tags: ["arch", "audio", "windows", "multimedia"]
+draft: false
+tags: ["windows", "ltsc", "kms", "activacion"]
 categories: ["guias"]
-summary: "ACTIVAR WINDOWS 10 LTSC 2022 Descargar .iso oficial:…"
+summary: "Pasos para activar Windows 10 LTSC con un servidor KMS, reemplazando archivos de licencia y ejecutando comandos slmgr."
 ---
-Descargar .iso oficial:
+Esta es una guía para activar Windows 10 LTSC usando un servidor KMS. Está pensada para laboratorio o pruebas; si puedes, usa una licencia legal.
+
+Descarga la ISO oficial:
 [microsoft.com/es-es/evalcenter/download-windows-10-enterprise](microsoft.com/es-es/evalcenter/download-windows-10-enterprise)
 
-Descomprimir el archivo y reemplazar en el directorio:
-C:\Windows\System32\spp\tokens\skus
+Descomprime el archivo y reemplaza en el directorio:
+`C:\Windows\System32\spp\tokens\skus`
 
-Abrir cmd como administrador y escribir lo siguiente:
+Abre cmd como administrador y ejecuta:
 
-```
+```bash
 cscript.exe %windir%\system32\slmgr.vbs /rilc
 
 cscript.exe %windir%\system32\slmgr.vbs /upk >nul 2>&1
@@ -30,12 +32,14 @@ cscript.exe %windir%\system32\slmgr.vbs /skms kms.teevee.asia
 cscript.exe %windir%\system32\slmgr.vbs /ato
 ```
 
-Reiniciar ordenador...
+Reinicia el ordenador.
 
-Link de archivo:
+Link del archivo:
 [https://onedrive.live.com/?authkey=%21AFr%2DOGyoRjGWvu4&cid=63E5C4E711A3580D&id=63E5C4E711A3580D%21292&parId=root&action=locate](https://onedrive.live.com/?authkey=%21AFr%2DOGyoRjGWvu4&cid=63E5C4E711A3580D&id=63E5C4E711A3580D%21292&parId=root&action=locate)
 
 Tutorial:
 [youtube.com/watch?v=Dju5xb-MZEc](youtube.com/watch?v=Dju5xb-MZEc)
 
-![Activar Windows 10 ltsc 2022](/images/telegram/photo_190@03-10-2022_17-44-07.jpg)
+*Actualizado (2026): El servidor KMS `kms.teevee.asia` puede estar caído; verifica antes de usarlo. La ISO oficial puede haber cambiado. Windows 10 LTSC 2021 es la versión más común; "2022" puede ser un error.*
+
+![Activar Windows 10 LTSC 2022 con KMS](/images/telegram/photo_190@03-10-2022_17-44-07.jpg)

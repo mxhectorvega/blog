@@ -1,13 +1,17 @@
 ---
-title: "Gradience una herramienta en FLATPAK que cambia los colores GNOME 43"
+title: "Gradience: cambia los colores de GNOME 43 con Flatpak"
 date: 2023-01-05T17:20:51-06:00
-draft: true
-tags: ["gnome", "git"]
+draft: false
+tags: ["GNOME", "Flatpak", "temas", "Gradience"]
 categories: ["notas"]
-summary: "GRADIENCE UNA HERRAMIENTA EN FLATPAK QUE CAMBIA LOS COLORES GNOME 43 No solo cambia los colores del tema GTK4 que…"
+summary: "Gradience permite personalizar los colores de GNOME 43, incluyendo GTK4 y GTK3, para mantener una apariencia coherente."
 ---
-No solo cambia los colores del tema GTK4 que viene con GNOME43 si no que también cambia los GTK3 para que todo tenga una bonita armonía.
+## Qué es Gradience
+
+Gradience es una herramienta que puedes instalar como Flatpak y que sirve para cambiar los colores del tema en GNOME 43. No se limita solo al tema GTK4 que viene por defecto: también ajusta GTK3, para que la apariencia se mantenga coherente en todo el escritorio.
+
+Puedes encontrarla aquí:
 
 [https://github.com/GradienceTeam/Gradience](https://github.com/GradienceTeam/Gradience)
 
-![Gradience una herramienta en FLATPAK que cambia los colores GNOME 43](/images/telegram/photo_204@05-01-2023_17-20-51.jpg)
+![Gradience: cambia los colores de GNOME 43 con Flatpak](/images/telegram/photo_204@05-01-2023_17-20-51.jpg)

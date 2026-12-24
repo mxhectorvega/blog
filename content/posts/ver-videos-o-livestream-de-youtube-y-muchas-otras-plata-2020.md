@@ -1,25 +1,35 @@
 ---
-title: "Ver vídeos o livestream de YouTube y muchas otras plataformas en MPV (reproductor de"
+title: "Ver YouTube y otras plataformas en MPV"
 date: 2020-10-04T23:42:14-06:00
-draft: true
-tags: ["terminal", "multimedia"]
+draft: false
+tags: ["mpv", "yt-dlp", "youtube", "terminal"]
 categories: ["guias"]
-summary: "VER VÍDEOS O LIVESTREAM DE YOUTUBE Y MUCHAS OTRAS PLATAFORMAS EN MPV (REPRODUCTOR DE VÍDEO) Ejecutar la siguiente…"
+summary: "Reproducir vídeos y livestreams en MPV eligiendo formato, o descargarlos con yt-dlp."
 ---
-Ejecutar la siguiente linea en terminal si conoce el formato de vídeo en el que se va a reproducir:
+## Reproducir directamente en MPV
 
-```
+Si ya sabes en qué calidad lo quieres ver:
+
+```bash
 mpv --ytdl-format=360p <link>
 ```
 
-O si no conoce el formato solo escribir en la terminal:
+## Si no sabes el formato
 
-```
-mpv youtube-dl <link>
+Basta con pasarle el enlace a mpv, que ya se encarga de resolverlo:
+
+```bash
+mpv <link>
 ```
 
-Si quiere descargarlo:
+## Si lo que quieres es descargarlo
 
+Primero lista los formatos disponibles:
+
+```bash
+yt-dlp -F <link>
 ```
-youtube-dl -F <link>
-```
+
+Y luego bajas el que te interese con `yt-dlp -f <id> <link>`.
+
+*Actualizado (2026): `youtube-dl` está prácticamente abandonado y hoy se usa `yt-dlp`. MPV ya lo utiliza internamente, así que no hace falta indicarle nada. En la entrada original aparecía `mpv youtube-dl <link>`, que no es correcto: mpv interpretaría `youtube-dl` como un archivo.*

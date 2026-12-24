@@ -1,11 +1,10 @@
 ---
-title: "Caray me quedé sin computadora"
+title: "Me quedé sin computadora: ¿alguna laptop en donación?"
 date: 2022-05-09T20:38:12-06:00
-draft: true
-tags: ["debian"]
+draft: false
+tags: ["personal", "donaciones"]
 categories: ["notas"]
-summary: "Caray me quedé sin computadora Alguna donación de una laptop para el suscrito??? En caso de estar en posibilidades,…"
+summary: "Petición personal: si alguien tiene una laptop en donación, me cuenta para ver el modo de envío."
 ---
-Alguna donación de una laptop para el suscrito???
-
-En caso de estar en posibilidades, contarme para ver el modo de envío.
+## Situación
+Me quedé sin computadora. Si alguien tiene una laptop en donación y está en posibilidades, que me escriba para ver el modo de envío. Cualquier ayuda se agradece.

@@ -1,11 +1,13 @@
 ---
-title: "Hyprland, wayfire, Sway y Waybar update dotfiles"
+title: "Actualización de dotfiles: Hyprland, Wayfire, Sway y Waybar"
 date: 2024-04-25T21:35:29-06:00
-draft: true
-tags: ["wayland", "git", "dotfiles"]
+draft: false
+tags: ["dotfiles", "hyprland", "wayland", "linux"]
 categories: ["notas"]
-summary: "HYPRLAND, WAYFIRE, SWAY Y WAYBAR UPDATE DOTFILES: https://github.com/mxhectorvega/hyprland"
+summary: "Nueva tanda de dotfiles publicada en el repositorio, con configuraciones para Hyprland, Wayfire, Sway y Waybar."
 ---
-[https://github.com/mxhectorvega/hyprland](https://github.com/mxhectorvega/hyprland)
+Ya está arriba la nueva tanda de dotfiles para Hyprland, Wayfire, Sway y Waybar. Todo vive en el mismo repositorio:
 
-![Hyprland, wayfire, Sway y Waybar update dotfiles](/images/telegram/photo_247@25-04-2024_21-35-29.jpg)
+https://github.com/mxhectorvega/hyprland
+
+![Actualización de dotfiles: Hyprland, Wayfire, Sway y Waybar](/images/telegram/photo_247@25-04-2024_21-35-29.jpg)

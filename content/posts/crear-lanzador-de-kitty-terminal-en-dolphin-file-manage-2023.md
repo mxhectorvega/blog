@@ -1,29 +1,31 @@
 ---
-title: "Crear lanzador de Kitty terminal en dolphin file manager Arch Linux (menu contextual)."
+title: "Lanzador de Kitty en el menú contextual de Dolphin (Plasma 6)"
 date: 2023-11-26T14:44:24-06:00
-draft: true
-tags: ["arch", "terminal", "kde"]
+draft: false
+tags: ["kde", "plasma", "dolphin", "kitty", "linux"]
 categories: ["guias"]
-summary: "CREAR LANZADOR DE KITTY TERMINAL EN DOLPHIN FILE MANAGER ARCHLINUX (MENU CONTEXTUAL). Crear el directorio: mkdir -p…"
+summary: "Añade una entrada 'Open Kitty Here' al menú contextual de Dolphin para abrir la terminal en la carpeta actual."
 ---
-Crear el directorio:
+En Plasma 6 los menús contextuales de Dolphin cambiaron de sitio y de formato. Este lanzador añade una entrada "Open Kitty Here" al hacer clic derecho sobre una carpeta, para abrir la terminal directamente en ese directorio.
 
-```
-mkdir -p $HOME/.local/share/kservices5/ServiceMenus
-```
+## Crear el directorio
 
-Crear un archivo:
-
-```
-nano $HOME/.local/share/kservices5/ServiceMenus/openKittyHere.desktop
+```bash
+mkdir -p $HOME/.local/share/kio/servicemenus
 ```
 
-Que contenga:
+## Crear el archivo
 
+```bash
+nano $HOME/.local/share/kio/servicemenus/openKittyHere.desktop
 ```
+
+Con este contenido:
+
+```ini
 [Desktop Entry]
 Type=Service
-ServiceTypes=KonqPopupMenu/Plugin
+X-KDE-ServiceTypes=KonqPopupMenu/Plugin
 MimeType=inode/directory;
 Actions=openKittyHere;
 X-KDE-Priority=TopLevel
@@ -35,3 +37,7 @@ Name=Open Kitty Here
 Icon=utilities-terminal
 Comment=Opens a terminal at the current folder
 ```
+
+Guarda y reinicia Dolphin (`kquitapp6 dolphin`) para que tome el cambio.
+
+*Actualizado (2026): en Plasma 6 la ruta es `~/.local/share/kio/servicemenus` y la clave `ServiceTypes` pasó a llamarse `X-KDE-ServiceTypes`. Si sigues en Plasma 5, usa `~/.local/share/kservices5/ServiceMenus` con `ServiceTypes`.*

@@ -1,15 +1,16 @@
 ---
-title: "Código javascript (js) para dejar de seguir (unfollow) masivamente a todos los usuarios"
+title: "Script de JavaScript para dejar de seguir a todos en X (Twitter)"
 date: 2023-12-09T17:32:53-06:00
-draft: true
-tags: ["git"]
+draft: false
+tags: ["javascript", "twitter", "x", "automatizacion"]
 categories: ["guias"]
-summary: "CÓDIGO JAVASCRIPT (JS) PARA DEJAR DE SEGUIR (UNFOLLOW) MASIVAMENTE A TODOS LOS USUARIOS EN TWITTER CON CUALQUIER…"
+summary: "Un script de consola que hace scroll y unfollow masivo en X (antes Twitter), con el código completo y las advertencias de siempre."
 ---
-Ingresar al apartado de tu perfil twitter "siguiendo":
-[twitter.com/mxhectorvega/following](twitter.com/mxhectorvega/following)
+Entra a la sección de seguidos de tu perfil:
 
-Coloca el siguiente código en la consola del navegador (F12 en su mayoría).
+[https://twitter.com/mxhectorvega/following](https://twitter.com/mxhectorvega/following)
+
+Abre la consola del navegador (F12 en la mayoría) y pega este código:
 
 ```javascript
 (() => {
@@ -72,3 +73,5 @@ Coloca el siguiente código en la consola del navegador (F12 en su mayoría).
 ```
 
 **Fuente:** [https://gist.github.com/JamieMason/7580315](https://gist.github.com/JamieMason/7580315)
+
+Ojo: el script va haciendo scroll y clic por lotes, así que déjalo correr y no cierres la pestaña a media faena.

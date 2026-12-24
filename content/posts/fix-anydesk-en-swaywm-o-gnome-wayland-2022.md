@@ -1,30 +1,42 @@
 ---
-title: "Fix AnyDesk en swaywm o GNOME Wayland"
+title: "Hacer funcionar AnyDesk en Sway o GNOME con Wayland"
 date: 2022-01-07T01:29:31-06:00
-draft: true
-tags: ["terminal", "gnome", "wayland"]
+draft: false
+tags: ["anydesk", "sway", "gnome", "wayland", "linux"]
 categories: ["guias"]
-summary: "Fix AnyDesk en SwayWM o Gnome Wayland En caso de usar gnome wayland: sudo vim /etc/gdm/custom.conf agregar después…"
+summary: "Ajustes de autologin que uso para que AnyDesk funcione cuando la sesión corre sobre Wayland."
 ---
-En caso de usar gnome wayland:
+## AnyDesk sobre Wayland
 
-```
+AnyDesk da problemas cuando la sesión corre sobre Wayland. Estos son los ajustes que uso para dejarlo funcionando.
+
+### GNOME con Wayland
+
+Edita la configuración de GDM:
+
+```bash
 sudo vim /etc/gdm/custom.conf
 ```
 
-agregar después de la **[daemon]**
+Y agrega, justo debajo de la sección `[daemon]`:
 
-```
+```bash
 AutomaticLoginEnable=true
 AutomaticLogin=$USERNAME
 ```
 
-En caso de usar sway puro:
+### Sway puro
 
+```bash
+nano ~/.bash_profile
 ```
-nano ~/bash_profile
 
+Con el mismo bloque:
+
+```bash
 [daemon]
 AutomaticLoginEnable=true
 AutomaticLogin=$USERNAME
 ```
+
+Reinicia la sesión para que tome los cambios.

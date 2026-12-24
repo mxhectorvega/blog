@@ -1,15 +1,18 @@
 ---
-title: "Código javascript (js) para de-suscribirte (unsubscribe)masivamente de todos los"
+title: "Cómo desuscribirte en masa de canales de YouTube con JavaScript"
 date: 2023-12-01T19:32:36-06:00
-draft: true
-tags: ["git", "multimedia"]
+draft: false
+tags: ["youtube", "javascript", "navegador", "trucos"]
 categories: ["guias"]
-summary: "CÓDIGO JAVASCRIPT (JS) PARA DE-SUSCRIBIRTE (UNSUBSCRIBE)MASIVAMENTE DE TODOS LOS CANALES EN YOUTUBE CON CUALQUIER…"
+summary: "Script que corre en la consola del navegador y va desuscribiéndose de todos tus canales de YouTube uno por uno."
 ---
-Ingresar al apartado de suscripciones de su cuenta google en youtube:
-[youtube.com/feed/channels](youtube.com/feed/channels)
+Hay una forma bastante bruta de limpiar tu lista de suscripciones de YouTube: un script que corre en la consola del navegador y va pulsando el botón de notificaciones de cada canal, luego "Desuscribirse" y confirma el diálogo. Es rápido, pero no tiene vuelta atrás, así que piénsalo antes de lanzarlo.
 
-Coloca el siguiente cogido en la consola del navegador (F12 en su mayoría).
+## Pasos
+
+1. Entra a tu lista de suscripciones: [youtube.com/feed/channels](youtube.com/feed/channels)
+2. Abre la consola del navegador (normalmente con F12).
+3. Pega el siguiente código y dale Enter.
 
 ```javascript
 var i=0;
@@ -31,5 +34,7 @@ function myTimer(){
     i++;
 }
 ```
+
+Si el script no avanza, sube los milisegundos de los temporizadores: YouTube tarda más en pintar el menú según tu conexión.
 
 **Fuente:** [github.com/kejioz/yt-mass-unsubscribe](github.com/kejioz/yt-mass-unsubscribe)

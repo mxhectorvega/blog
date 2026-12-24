@@ -1,73 +1,51 @@
 ---
-title: "Tmux comandos básicos"
+title: "Comandos básicos de tmux"
 date: 2021-06-07T21:53:57-06:00
-draft: true
-tags: ["terminal"]
+draft: false
+tags: ["tmux", "terminal", "linux", "atajos"]
 categories: ["guias"]
-summary: "TMUX COMANDOS BÁSICOS En tmux los comandos por defecto los que no estan acostumbrados suelen ser medio complicado y…"
+summary: "Guía de atajos esenciales de tmux para quien parte de cero: sesiones, ventanas y paneles."
 ---
-* En tmux los comandos por defecto los que no estan acostumbrados suelen ser medio complicado y difícil de entender asi que está guía está direccionada a las personas que sabes cero de tmux.
+En tmux los atajos por defecto pueden resultar confusos si nunca lo has usado, así que esta guía es para quien parte de cero.
 
-**NOTAS**
+**Nota:** cuando hablemos del **prefijo** nos referimos a `Ctrl + b`, el prefijo por defecto de tmux.
 
-*Cada vez que hablemos de `( prefijo )` en la guia nos referimos a este comando `( ctrl + shift + b )`
+## Gestión de ventanas (modo novato)
 
-* Gestion de ventanas (MODO NUB):
+`(prefijo) + (Shift + ?)` te muestra un menú con las acciones disponibles y qué tecla pulsar para cada una.
 
-- `( prefijo ) + ( SHIFT +  <> )`
+## Gestión de ventanas (modo pro)
 
-te aparecerá un pequeño menu
-donde te dirá que apretar para ejecutar diferentes acciones.
- 
------------------------------------------
+`(prefijo)` + ...
 
-* Gestion de ventanas (MODO PRO HACKER)
+## Comandos de sesión
 
-- `(prefijo)`  + ........
+- `(Shift + S)`: lista de sesiones.
+- `($)`: renombra la sesión actual.
+- `(Shift + D)`: separa la sesión actual.
+- `(?)`: muestra la página de ayuda de tmux.
 
-* Comandos de sesión
+## Comandos de ventana
 
-`( SHIFT + S )` : Lista de sesiones.
+- `(Shift + C)`: crea una ventana nueva.
+- `(,)`: renombra la ventana actual.
+- `(Shift + W)`: lista las ventanas.
+- `(Shift + N)`: pasa a la siguiente ventana.
+- `(Shift + P)`: va a la ventana anterior.
+- `(0 a 9)`: salta al número de ventana indicado.
 
-`( $ )` : Cambiar el nombre de la sesión actual.
+## Comandos de panel
 
-`( SHIFT + D )` : Separar sesión actual.
+- `(%)`: crea una división horizontal.
+- `(")`: crea una división vertical.
+- `(Shift + H)` o flecha izquierda: muévete al panel de la izquierda.
+- `(Shift + I)` o flecha derecha: muévete al panel de la derecha.
+- `(Shift + J)` o flecha abajo: muévete al panel de abajo.
+- `(Shift + K)` o flecha arriba: muévete al panel de arriba.
+- `(Shift + Q)`: muestra brevemente los números de los paneles.
+- `(Shift + O)`: recorre los paneles en orden; cada pulsación te lleva al siguiente.
+- `(})`: intercambia la posición del panel actual con el siguiente.
+- `({)`: intercambia la posición del panel actual con el anterior.
+- `(Shift + X)`: cierra el panel actual.
 
-`( ? )` : Muestra la página de ayuda en tmux.
-
-* Comandos de ventana
-
-`( SHIFT + C )` : Crear una nueva ventana.
-
-`( , )` : Cambia el nombre de la ventana actual.
-
-`( SHIFT + W )` : Lista las ventanas.
-
-`( SHIFT + N )` : pasar a la siguiente ventana.
-
-`( SHIFT + P )` : Ir a la ventana anterior.
-
-`( 0 a 9 )` : mover al número de ventana especificado.
-Comandos del panel
-
-`( % )` : Crea una división horizontal.
-
-`( “ )` : Crea una división vertical.
-
-`( SHIFT + H ) o ( flecha izquierda )` : muévete al panel de la izquierda.
-
-`( SHIFT + I ) o ( flecha derecha )` : muévete al panel de la derecha.
-
-`( SHIFT + J ) o ( flecha hacia abajo )` : muévete al panel de abajo.
-
-`( SHIFT + K ) o ( flecha arriba )` : muévete al panel de arriba.
-
-`( SHIFT + Q )` : Muestra brevemente los números de los paneles.
-
-`( SHIFT + O )` : puedes moverte por los paneles en orden. Cada pulsación te lleva a la siguiente, hasta que recorras todas ellas.
-
-`( } )` : Intercambia la posición del panel actual con el siguiente.
-
-`( { )` : Intercambia la posición del panel actual con el anterior.
-
-`( SHIFT + X )` : cierra el panel actual.
+*Actualizado (2026): el prefijo por defecto de tmux es `Ctrl + b`, no `Ctrl + Shift + b`. Si tu configuración usa otro, ajústalo en tu `~/.tmux.conf`.*

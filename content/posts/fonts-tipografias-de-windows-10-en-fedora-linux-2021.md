@@ -1,26 +1,33 @@
 ---
-title: "Fonts (tipografías) de Windows 10 en Fedora Linux"
+title: "Tipografías de Windows 10 en Fedora Linux"
 date: 2021-04-26T20:52:52-06:00
-draft: true
-tags: ["arch", "fedora", "windows", "git"]
+draft: false
+tags: ["fedora", "fuentes", "tipografías", "linux"]
 categories: ["guias"]
-summary: "FONTS (TIPOGRAFÍAS) DE WINDOWS 10 EN FEDORA LINUX Descarga el archivo que contiene las tipografías mas importantes…"
+summary: "Clonar un repo con las fuentes más usadas de Windows 10 e instalarlas en Fedora, con el paso extra para refrescar la caché."
 ---
-Descarga el archivo que contiene las tipografías mas importantes que se usan en Windows 10:
+## Fuentes de Windows 10 en Fedora
 
-```
+Clona el repositorio con las tipografías más usadas en Windows 10:
+
+```bash
 git clone https://github.com/mxhectorvega/FontsWin10
 ```
 
-Copiar las tipografías a el directorio ~/.local/share/fonts
+Copia las fuentes al directorio `~/.local/share/fonts`:
 
+```bash
+cp -R Descargas/FontsWin10/* ~/.local/share/fonts
 ```
-cp -R Descargas/FontsWin10/* .local/share/fonts
+
+Si el directorio no existe, créalo primero:
+
+```bash
+mkdir -p ~/.local/share/fonts
 ```
 
-En caso de no existir el directorio deberá de crearlo:
-`mkdir ~/.local/share/fonts` 
+**Nota:** puedes saltarte el paso de copiar y agregarlas con Font Manager (opcional).
 
-**NOTA:** puede saltarse el paso de copiar al directorio agregando con "Font-Manager" (opcional)
+*Actualizado (2026): después de copiar las fuentes conviene refrescar la caché con `fc-cache -f -v` para que el sistema las detecte sin reiniciar.*
 
-![Fonts (tipografías) de Windows 10 en Fedora Linux](/images/telegram/photo_45@26-04-2021_20-52-52.jpg)
+![Tipografías de Windows 10 en Fedora Linux](/images/telegram/photo_45@26-04-2021_20-52-52.jpg)

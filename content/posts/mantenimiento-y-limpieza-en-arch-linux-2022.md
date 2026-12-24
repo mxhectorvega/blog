@@ -1,69 +1,69 @@
 ---
 title: "Mantenimiento y limpieza en Arch Linux"
 date: 2022-01-17T08:03:19-06:00
-draft: true
-tags: ["arch"]
+draft: false
+tags: ["arch linux", "mantenimiento", "limpieza", "pacman", "systemd"]
 categories: ["guias"]
-summary: "Mantenimiento y Limpieza en Arch Linux Actualizar lista de MirrorList sudo reflector --verbose --latest 10…"
+summary: "Rutina de mantenimiento para Arch: refrescar mirrors, actualizar, limpiar cachés de pacman y yay, quitar huérfanos y revisar servicios de systemd."
 ---
-Actualizar lista de MirrorList**
+## Actualizar la lista de mirrors
 
-```
+```bash
 sudo reflector --verbose --latest 10 --protocol https --sort rate --save /etc/pacman.d/mirrorlist
 ```
 
-**Actualizar Sistema**
+## Actualizar el sistema
 
-```
+```bash
 sudo pacman -Syu ; yay -Syu
 ```
 
-**Eliminar cache de descargas de programas**
+## Eliminar la caché de descargas de programas
 
-```
+```bash
 du -sh /var/cache/pacman/pkg/
 du -sh ~/.cache/yay
 sudo pacman -Scc
 yay -Scc
 ```
 
-**Eliminar paquetes huerfanos**
+## Eliminar paquetes huérfanos
 
-```
+```bash
 sudo pacman -Rns $(pacman -Qdtq)
 ```
 
-**Eliminar cache**
+## Limpiar la caché de usuario
 
-```
-du -sh .cache
-rm -rf .cache/*
-```
-
-**Eliminar configuraciones (cuidado)**
-
-```
-du -sh .config
+```bash
+du -sh ~/.cache
+rm -rf ~/.cache/*
 ```
 
-**Revisar servicios de systemD**
+## Revisar configuraciones (con cuidado)
 
+```bash
+du -sh ~/.config
 ```
+
+## Revisar servicios de systemd
+
+```bash
 systemctl --failed
 sudo journalctl -p 3 -xb
 ```
 
-**Eliminar registro de journal**
+## Eliminar el registro del journal
 
-```
+```bash
 du -sh /var/log/journal
-rm -rf /var/log/journal/*
+sudo rm -rf /var/log/journal/*
 ```
 
-**Finalmente pueden instalar BleachBit (opcional)**
+## Opcional: BleachBit
 
-```
+```bash
 sudo pacman -S bleachbit
 ```
 
-#limpieza
+*Actualizado (2026): `yay -Syu` ya actualiza también los paquetes oficiales, así que el `sudo pacman -Syu` previo es redundante (no hace daño, pero sobra). Para el journal conviene más `sudo journalctl --vacuum-time=2weeks` o `--vacuum-size=200M` que borrar la carpeta a mano. Y si no tienes huérfanos, `pacman -Rns $(pacman -Qdtq)` truena con un error; mejor usa `pacman -Qdtq | sudo pacman -Rns -`.*

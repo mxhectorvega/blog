@@ -1,22 +1,31 @@
 ---
-title: "Comprobar que tu sistema bajo GNU Linux cuenta con aceleración grafica"
+title: "Comprobar aceleración gráfica en GNU/Linux"
 date: 2023-01-17T12:47:22-06:00
-draft: true
-tags: ["arch"]
+draft: false
+tags: ["Linux", "gráficos", "Arch", "mesa-utils"]
 categories: ["guias"]
-summary: "COMPROBAR QUE TU SISTEMA BAJO GNU LINUX CUENTA CON ACELERACIÓN GRAFICA: Arch: sudo pacman -S glxinfo glxinfo | grep…"
+summary: "Cómo verificar la aceleración gráfica en Arch Linux usando glxinfo y glxgears, instalados desde mesa-utils."
 ---
-Arch:
+## Arch Linux
 
-```
-sudo pacman -S glxinfo
-glxinfo | grep direct 
+En Arch, el paquete que incluye `glxinfo` y `glxgears` es `mesa-utils`. Instálalo con:
+
+```bash
+sudo pacman -S mesa-utils
 ```
 
-o de un modo grafico con:
+Luego comprueba la aceleración directa con:
 
+```bash
+glxinfo | grep direct
 ```
+
+También puedes hacer una prueba gráfica con:
+
+```bash
 glxgears
 ```
 
-![Comprobar que tu sistema bajo GNU Linux cuenta con aceleración grafica](/images/telegram/photo_205@17-01-2023_12-47-22.jpg)
+*Actualizado (2026): en Arch el paquete correcto es `mesa-utils`, que provee `glxinfo` y `glxgears`; antes se mencionaba `glxinfo` como paquete.*
+
+![Comprobar aceleración gráfica en GNU/Linux](/images/telegram/photo_205@17-01-2023_12-47-22.jpg)

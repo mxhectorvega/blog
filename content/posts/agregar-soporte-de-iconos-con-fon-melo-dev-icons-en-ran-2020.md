@@ -1,19 +1,25 @@
 ---
-title: "Agregar soporte de iconos con fon melo dev-icons en ranger clonado en Arch Linux"
+title: "Iconos en ranger con ranger_devicons en Arch Linux"
 date: 2020-10-05T00:11:38-06:00
-draft: true
-tags: ["arch", "terminal", "git"]
+draft: false
+tags: ["arch linux", "ranger", "terminal", "plugins"]
 categories: ["guias"]
-summary: "AGREGAR SOPORTE DE ICONOS CON FON MELO DEV-ICONS EN RANGER CLONADO EN ARCH LINUX 1. Clonar repositorio y copiar…"
+summary: "Cómo clonar el plugin ranger_devicons y activar los iconos en ranger con una sola línea en rc.conf."
 ---
-1. Clonar repositorio y copiar configuraciones al directorio ranger
+Ranger se ve mucho más agradable cuando muestra iconos junto a cada archivo. Con el plugin **ranger_devicons** esto toma menos de un minuto.
 
-```
+## Clonar el plugin en la carpeta de ranger
+
+```bash
 git clone https://github.com/alexanderjeurissen/ranger_devicons ~/.config/ranger/plugins/ranger_devicons
 ```
 
-2. Agregar el soporte de iconos en ranger
+## Activar el modo de iconos
 
-```
+Agrega la línea al final de tu `rc.conf`:
+
+```bash
 echo "default_linemode devicons" >> $HOME/.config/ranger/rc.conf
 ```
+
+Con eso, la próxima vez que abras ranger ya verás los iconos en el listado de archivos.

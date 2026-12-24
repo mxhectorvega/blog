@@ -1,23 +1,46 @@
 ---
-title: "Actualización del script amigable automatizado que instala Arch Linux con brtfs"
+title: "Script automatizado para instalar Arch Linux con Btrfs"
 date: 2021-09-21T18:55:58-06:00
-draft: true
-tags: ["arch", "terminal", "gnome", "audio", "python"]
+draft: false
+tags: ["archlinux", "btrfs", "script", "instalacion", "guia"]
 categories: ["guias"]
-summary: "Actualización del Script amigable automatizado que instala ArchLinux con Brtfs, Pipewire, Paru y Gnome Lite: 1.…"
+summary: "Guía para usar el script archmx que instala Arch Linux con Btrfs de forma automatizada."
 ---
-1. Iniciar en modo uefi o bios con el LiveUSB de ArchLinux
-2. loadkeys es (o segun la distribución del teclado la-latin1, es, en, us)
-3. `bash <(curl -L is.gd/archmx)`
-4. Seleccionar la unidad conectada donde se instalara ejemplo: /dev/sdx:
-5. Ingrese una contraseña root:
-6. Ingrese un nombre de usuario estándar:
-7. Ingrese una contraseña para el usuario estándar:
-8. Ingrese un nombre para el equipo:
-9. Ingrese localización del idioma ejemplo `es_MX.UTF-8 o es_AR.UTF-8`
+## Requisitos previos
 
-Nota: Despues de la instalacion para cargar las configuraciones de Kitty, Ranger, Neovim, ZSH y un gestor de extenciones para gnome debe de hacer `bash <(curl -L is.gd/dotsmx)`
+Inicia tu equipo con el LiveUSB de Arch Linux en modo UEFI o BIOS. Luego configura la distribución del teclado:
 
-**Creditos:** [youtube.com/mxhectorvega](http://youtube.com/mxhectorvega)
+```bash
+loadkeys es
+```
 
-![Actualización del script amigable automatizado que instala Arch Linux con brtfs](/images/telegram/photo_81@21-09-2021_18-55-58.jpg)
+Puedes usar `la-latin1`, `es`, `en`, `us` según tu teclado.
+
+## Ejecutar el script de instalación
+
+Ejecuta el script automatizado:
+
+```bash
+bash <(curl -L is.gd/archmx)
+```
+
+El script te pedirá los siguientes datos:
+
+1. Selecciona la unidad donde se instalará (ejemplo: `/dev/sdx`).
+2. Ingresa una contraseña para root.
+3. Ingresa un nombre de usuario estándar.
+4. Ingresa una contraseña para ese usuario.
+5. Ingresa un nombre para el equipo.
+6. Ingresa la localización del idioma (ejemplo: `es_MX.UTF-8` o `es_AR.UTF-8`).
+
+## Configuración post-instalación
+
+Después de la instalación, para cargar las configuraciones de Kitty, Ranger, Neovim, ZSH y un gestor de extensiones para GNOME, ejecuta:
+
+```bash
+bash <(curl -L is.gd/dotsmx)
+```
+
+**Créditos:** [youtube.com/mxhectorvega](http://youtube.com/mxhectorvega)
+
+![Script automatizado para instalar Arch Linux con Btrfs](/images/telegram/photo_81@21-09-2021_18-55-58.jpg)

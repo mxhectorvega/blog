@@ -1,19 +1,27 @@
 ---
-title: "Contabilizar paquetes instalados (distribuciones con RPM)"
+title: "Contar y buscar paquetes RPM instalados"
 date: 2024-08-20T17:36:12-06:00
-draft: true
-tags: ["terminal"]
+draft: false
+tags: ["rpm", "linux", "opensuse", "terminal"]
 categories: ["guias"]
-summary: "CONTABILIZAR PAQUETES INSTALADOS (DISTRIBUCIONES CON RPM) Contar cantidad de paquetes RPM instlados: shell rpm -qa |…"
+summary: "Dos comandos rápidos con rpm -qa para saber cuántos paquetes tienes instalados y para buscar uno en específico."
 ---
-Contar cantidad de paquetes RPM instlados:
+## Contar los paquetes instalados
 
-```shell
+Para saber cuántos paquetes RPM tienes en el sistema:
+
+```bash
 rpm -qa | wc -l
 ```
 
-Tambien se puede ocupar para buscar paquetes:
+`rpm -qa` lista todos los paquetes y `wc -l` cuenta las líneas, que es lo mismo que contar los paquetes.
 
-```shell
+## Buscar un paquete en específico
+
+La misma lista sirve para filtrar con `grep`:
+
+```bash
 rpm -qa | grep "nano"
 ```
+
+Así confirmas si algo está instalado o qué versión traes. Funciona igual en openSUSE, Fedora, RHEL y cualquier distro que use RPM.

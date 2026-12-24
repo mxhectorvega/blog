@@ -1,42 +1,53 @@
 ---
-title: "Instalación gnome40 minimal en Fedora everything 34 consumiendo 500mb"
+title: "Instalar GNOME minimal en Fedora Everything sin inflar el sistema"
 date: 2021-04-27T23:10:38-06:00
-draft: true
-tags: ["fedora", "terminal", "gnome", "virtualizacion", "redes"]
+draft: false
+tags: ["fedora", "gnome", "linux", "guia"]
 categories: ["guias"]
-summary: "INSTALACIÓN GNOME40 MINIMAL EN FEDORA EVERYTHING 34 CONSUMIENDO 500MB ● Descargar la .iso mas actual de Fedora…"
+summary: "Guía para dejar un Fedora con GNOME funcional instalando solo lo necesario, desde la ISO de Fedora Everything hasta el arranque gráfico."
 ---
-● Descargar la .iso mas actual de Fedora Everything [https://alt.fedoraproject.org](https://alt.fedoraproject.org)
+## Qué vamos a hacer
 
-● Preparar en una USB para colorar ahí dentro el SO.
+Dejar un Fedora con GNOME funcional, pero sin cargar todo lo que trae una instalación completa. La idea es quedarnos con lo mínimo y que el sistema arranque ligero.
 
-● El modo de instalación es gráfico por lo que deberá seleccionar una instalación personalizada para Usted, en caso de instalarlo en una VM deberá de seleccionar en la seccion Software adicional [X] Agentes invitados.
+### 1. Descargar la ISO
 
-● Después de finalizar la instalación debe de instalar los paquetes básicos de compatibilidad antes de instalar el entorno de escritorio:
+Baja la imagen más reciente de **Fedora Everything** desde [https://alt.fedoraproject.org](https://alt.fedoraproject.org) y prepárala en una USB para poder instalar el sistema desde ahí.
 
-```
+### 2. Instalación
+
+El instalador es gráfico, así que elige una instalación personalizada. Si lo haces en una máquina virtual, no olvides marcar en *Software adicional* la casilla **[X] Agentes invitados**.
+
+### 3. Paquetes base
+
+Antes de tocar el escritorio, instala la compatibilidad básica:
+
+```bash
 sudo dnf install @base-x
-sudo dnf groupinstall multimedia
-sudo dnf groupinstall hardware-support
+sudo dnf group install multimedia
+sudo dnf group install hardware-support
 ```
 
-●  Ahora instalara el entorno de escritorio en este caso Gnome40 minimal:
+### 4. El escritorio
 
-```
-sudo dnf install gdm gnome-session gnome-shell gnome-
-control-center gnome-software gnome-terminal nautilus
+Ahora sí, el entorno minimal:
+
+```bash
+sudo dnf install gdm gnome-session gnome-shell gnome-control-center gnome-software gnome-terminal nautilus
 ```
 
-● Después tendrá que activar el inicio de sesión gnome:
+### 5. Arrancar en modo gráfico
 
-```
+```bash
 sudo systemctl set-default graphical.target
 ```
 
-● Los repositorios **Testing, Fusion y Privativos** puede activarlos via terminal o desde la config en la misma tienda de software Gnome:
+### 6. Repositorios
 
-● Debe tomar en cuenta que también de la misma manera del punto anterior se puede agregar repositorios Flatpak Estables y Betas ya que Fedora Everything 34 viene listo para poder instalar esos paquetes (en caso de que así lo decida).
+Los repos **Testing, Fusion y Privativos** los puedes activar desde la terminal o desde la configuración de la propia tienda de software de GNOME. De la misma forma puedes agregar los repos de Flatpak (estables y betas), ya que Fedora Everything viene listo para instalar esos paquetes si así lo decides.
 
-**NOTA:** Normalmente estas instalaciones se hacen con cable de red ya que no se cuenta de primera mano los drivers de wifi en caso de ser un computador portátil (en caso de que detectase los drivers de su wifi de manera automática tendrá que instalar el paquete nmtui para la gestión de las redes inalambricas).
+**NOTA:** normalmente estas instalaciones se hacen con cable de red, porque de entrada no se cuentan con los drivers de wifi en un portátil. Si tu wifi se detecta automáticamente, instala el paquete `nmtui` (NetworkManager-tui) para gestionar las redes inalámbricas.
 
 **CREDITOS:** @darch7 @mxhectorvega
+
+*Actualizado (2026): Fedora 34 y GNOME 40 ya están fuera de soporte; usa la versión actual de Fedora Everything y de GNOME. También cambié `dnf groupinstall` por `dnf group install`, que es la forma vigente (la anterior sigue funcionando pero está deprecada).*

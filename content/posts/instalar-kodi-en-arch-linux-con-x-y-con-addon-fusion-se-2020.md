@@ -1,39 +1,51 @@
 ---
-title: "Instalar Kodi en Arch Linux con x y con addon fusion (series, películas y documentales"
+title: "Instalar Kodi en Arch Linux con el addon Fusion para series y películas"
 date: 2020-10-04T23:57:44-06:00
-draft: true
-tags: ["arch", "terminal", "x11", "video", "multimedia"]
+draft: false
+tags: ["arch linux", "kodi", "multimedia", "addons"]
 categories: ["guias"]
-summary: "INSTALAR KODI EN ARCH LINUX CON X Y CON ADDON FUSION (SERIES, PELÍCULAS Y DOCUMENTALES DE PLATAFORMAS NETFLIX, PRIME…"
+summary: "Guía paso a paso para instalar Kodi en Arch y dejarlo con el addon Fusion: repositorio, zip del asistente y limpieza previa. Todo el contenido es streaming, nada offline."
 ---
-1. Instalar kodi desde terminal:
+Kodi es de esos programas que instalas una vez y ya no sueltas. Esta es la ruta que seguí para dejarlo funcionando en Arch con el addon Fusion.
 
-```
+## Instalar Kodi
+
+```bash
 sudo pacman -S kodi-x11
 ```
 
-2. En configuraciones agregar soporte para contenido no confiable.
+## Habilitar contenido no confiable
 
-3. Agregar repositorio en en kodi:
+En los ajustes de Kodi hay que activar el soporte para contenido no confiable (orígenes desconocidos). Sin eso no te deja instalar nada que venga de fuera del repositorio oficial.
+
+## Agregar el repositorio de Fusion
+
+Dentro de Kodi, en el gestor de archivos, agrega esta fuente:
 
 ```
-http://repositorio.fusionorg.net/ 
+http://repositorio.fusionorg.net/
 ```
 
-4. instalar desde gestor de addons en kodi.
+## Instalar el addon
+
+Desde el gestor de addons, entra a la ruta del zip:
 
 ```
 /Wizard Fusion Org/plugin.program.fusion.zip
 ```
 
-5. El addon lanzara automáticamente donde el indicará:
+## Ejecutar el asistente
+
+El addon se lanza solo y te va a pedir que elijas:
 
 ```
 Limpiar e instalar
 ```
 
-6. Esperar y luego reiniciar kodi cuando termine la instalación.
+Espera a que termine y reinicia Kodi cuando acabe.
 
-7. Disfrutar
+## Listo
 
-Nota: todo el contenido es streaming no offline.
+A disfrutar. Ojo: todo el contenido es streaming, nada queda en disco.
+
+**Aviso:** el repositorio de Fusion ya no existe, el proyecto se discontinuó hace años, así que hoy esa URL no te va a servir. Dejo la guía como referencia histórica.

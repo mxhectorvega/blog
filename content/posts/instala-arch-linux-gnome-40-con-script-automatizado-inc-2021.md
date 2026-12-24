@@ -1,21 +1,31 @@
 ---
-title: "Instala Arch Linux GNOME 40 con script automatizado (incluye sterminal)."
+title: "Instalar Arch Linux con GNOME usando un script automatizado"
 date: 2021-04-22T21:04:30-06:00
-draft: true
-tags: ["arch", "gnome", "git"]
+draft: false
+tags: ["arch linux", "gnome", "instalación", "script", "linux"]
 categories: ["guias"]
-summary: "INSTALA ARCHLINUX GNOME 40 CON SCRIPT AUTOMATIZADO (INCLUYE STERMINAL). Con el LiveUSB de ArchLinux mas reciente…"
+summary: "Cómo instalé Arch Linux con GNOME desde el LiveUSB usando un script propio que pregunta lo mínimo: unidad, contraseñas, usuario, idioma y teclado."
 ---
-Con el LiveUSB de ArchLinux mas reciente escribe lo siguiente:
+Tenía pendiente documentar cómo instalé Arch Linux con GNOME usando un script que armé para no repetir todo el proceso a mano. Esto es lo que hago.
 
-`loadkeys es`
+## Arrancar el LiveUSB
 
+Con el LiveUSB de Arch Linux más reciente, lo primero es poner el teclado en español:
+
+```bash
+loadkeys es
 ```
+
+## Ejecutar el script
+
+```bash
 curl https://mxhectorvega.github.io/gnome > gnome ; sh gnome
 ```
 
-Selecciona la unidad donde instalaras ejemplo /dev/sda y escibe lo que te valla pidiendo: contraseña del admin, usuario, contraseña de usuaio, idioma y teclado.
+El script te va guiando. Primero eliges la unidad donde vas a instalar (por ejemplo `/dev/sda`) y después contestas lo que te vaya pidiendo: contraseña del administrador, nombre de usuario, contraseña del usuario, idioma y distribución de teclado.
 
-**NOTA:** La instalacion dependerá de la velocidad de tu conexión normalmente con 100mb dura 13 minutos en una pc i5 1.7Hz, 8ddr3 y HDD.
+## Cuánto tarda
 
-![Instala Arch Linux GNOME 40 con script automatizado (incluye sterminal).](/images/telegram/photo_43@22-04-2021_21-04-30.jpg)
+Depende de tu conexión. Con 100 Mbps, en una máquina con i5 a 1.7 GHz, 8 GB de RAM y disco duro, tardó unos 13 minutos.
+
+![Instalar Arch Linux con GNOME usando un script automatizado](/images/telegram/photo_43@22-04-2021_21-04-30.jpg)

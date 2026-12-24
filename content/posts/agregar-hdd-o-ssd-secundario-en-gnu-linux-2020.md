@@ -1,52 +1,55 @@
 ---
-title: "Agregar HDD o SSD secundario en GNU Linux"
+title: "Cómo agregar un HDD o SSD secundario en GNU/Linux"
 date: 2020-10-04T23:06:16-06:00
-draft: true
-tags: ["arch", "terminal"]
+draft: false
+tags: ["linux", "almacenamiento", "fstab", "discos"]
 categories: ["guias"]
-summary: "AGREGAR HDD O SSD SECUNDARIO EN GNU LINUX 1. Sacar listado de discos instalados y sus particiones: shell sudo fdisk…"
+summary: "Pasos para montar automáticamente un disco secundario editando /etc/fstab."
 ---
-1. Sacar listado de discos instalados y sus particiones:
+## Agregar un disco secundario
 
-```shell
+Cuando instalas un segundo disco (HDD o SSD) en GNU/Linux, lo normal es que no se monte solo. Estos son los pasos que sigo para dejarlo montado automáticamente.
+
+### 1. Ver los discos y sus particiones
+
+```bash
 sudo fdisk -l
 ```
 
-2. Mostrar el UUID de la partición a montar automático
+### 2. Obtener el UUID de la partición
 
-```shell
+```bash
 lsblk -no UUID /dev/sdb
 ```
 
-3. Mostrará como resultado el UUID copiar y pegar mas adelante:
+### 3. Copiar el UUID
+
+El comando anterior devuelve algo como:
 
 ```
 7c68fc70-4e11-49cd-87d4-e407893a02c2
 ```
 
-4. Crear directorio:
+### 4. Crear el punto de montaje
 
-```shell
+```bash
 sudo mkdir -p /media/datos
 ```
 
-5. Editar archivo fstab con su editor de texto favorito:
+### 5. Editar /etc/fstab
 
-```shell
+```bash
 sudo nano /etc/fstab
 ```
 
-6. Introducir al final de las lineas el siguiente texto: UUID y formato de la partición  NTFS, EXT4, XFAT, VFAT, BRTFS, etc:
+### 6. Agregar la línea al final
 
-```shell
+Con el UUID y el formato de la partición (NTFS, ext4, exFAT, vfat, btrfs, etc.):
+
+```bash
 UUID=7c68fc70-4e11-49cd-87d4-e407893a02c2 /media/datos btrfs defaults,nofail 0 2
 ```
 
-```
+### 7. Guardar y reiniciar
 
-```
-
-7. Guardar cambios y reiniciar.
-
-Nota:
-A partir de ese reinicio del sistema, el disco dudo se montara automáticamente sin necesidad de tocar nada.
+**Nota:** a partir de ese reinicio, el disco se montará automáticamente sin que tengas que hacer nada más.

@@ -1,19 +1,21 @@
 ---
-title: "Sober roblox en Linux (solo FLATPAK)"
+title: "Sober: Roblox en Linux solo con Flatpak"
 date: 2025-01-02T23:19:10-06:00
-draft: true
-tags: ["terminal", "juegos", "windows"]
+draft: false
+tags: ["linux", "roblox", "flatpak", "sober", "gaming"]
 categories: ["guias"]
-summary: "SOBER ROBLOX EN LINUX (SOLO FLATPAK) Sober, es un puerto no oficial de Roblox en Linux. Sin emuladores ni máquinas…"
+summary: "Sober es un puerto no oficial de Roblox para Linux que no necesita emuladores ni máquinas virtuales, y rinde hasta el doble que en Windows nativo."
 ---
-*Sober, es un puerto no oficial de Roblox en Linux. Sin emuladores ni máquinas virtuales. Hasta el doble de la actuación de Windows nativa.*
+**Sober** es un puerto no oficial de Roblox para Linux, hecho por el equipo de VinegarHQ. No necesita emuladores ni máquinas virtuales, y en muchos casos rinde hasta el doble que en Windows nativo.
 
-Instalación:
+## Instalación
 
-```shell
+```bash
 flatpak install -y https://sober.vinegarhq.org/sober.flatpakref
 ```
 
-Fuente: [sober.vinegarhq.org](sober.vinegarhq.org)
+Con eso queda listo; después lo puedes abrir desde el menú de aplicaciones como cualquier otro Flatpak.
 
-![Sober roblox en Linux (solo FLATPAK)](/images/telegram/photo_255@02-01-2025_23-19-10.jpg)
+Fuente: [sober.vinegarhq.org](https://sober.vinegarhq.org)
+
+![Sober: Roblox en Linux solo con Flatpak](/images/telegram/photo_255@02-01-2025_23-19-10.jpg)

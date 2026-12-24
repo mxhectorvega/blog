@@ -1,23 +1,38 @@
 ---
-title: "Instalar wps office en español y diccionario español"
+title: "Instalar WPS Office en español y su diccionario"
 date: 2021-05-10T21:17:00-06:00
-draft: true
-tags: ["arch"]
+draft: false
+tags: ["arch", "wps-office", "aur", "ofimatica"]
 categories: ["guias"]
-summary: "Instalar Wps Office en español y diccionario Español: yay -S wps-office ttf-wps-fonts --noeditmenu --noconfirm…"
+summary: "Instalar WPS Office desde AUR en Arch y agregarle a mano la interfaz y el diccionario en español."
 ---
-`yay -S wps-office ttf-wps-fonts --noeditmenu --noconfirm --needed`
+WPS Office es una alternativa ligera a LibreOffice y a Microsoft Office. En Arch se instala desde AUR, pero el paquete base viene en inglés: hay que agregarle a mano el idioma y el diccionario en español.
 
-Debes tener instalado unzip para descomprimir:
-`unzip wps-español.zip
+## Instalar WPS Office
 
-sudo cp -r interfaz/es_ES/  /usr/lib/office6/mui/
+bash
+yay -S wps-office ttf-wps-fonts --noeditmenu --noconfirm --needed
 
-cp -r diccionario/es_ES/   ~/.local/share/Kingsoft/office6/dicts/`
 
-Carpeta para guardar tipografias para nuestro usuario
+`ttf-wps-fonts` trae las tipografías que WPS necesita para no romper los documentos.
 
-`~/.local/share/fonts/`
+## Traducir la interfaz y el diccionario
 
-Vídeo demostración:
-[https://youtu.be/DBIfHsL7AHY](https://youtu.be/DBIfHsL7AHY)
+Necesitas tener `unzip` instalado. Descomprime el paquete de español y copia las carpetas:
+
+bash
+unzip wps-español.zip
+
+sudo cp -r interfaz/es_ES/ /usr/lib/office6/mui/
+cp -r diccionario/es_ES/ ~/.local/share/Kingsoft/office6/dicts/
+
+
+## Tipografías para tu usuario
+
+Si quieres agregar fuentes propias, van en:
+
+bash
+~/.local/share/fonts/
+
+
+Vídeo con la demostración: [https://youtu.be/DBIfHsL7AHY](https://youtu.be/DBIfHsL7AHY)

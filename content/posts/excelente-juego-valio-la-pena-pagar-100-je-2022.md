@@ -1,13 +1,15 @@
 ---
-title: "Excelente juego valió la pena pagar $100 je..."
+title: "The True Ingredients: un juego que valió los $100"
 date: 2022-07-05T19:21:03-06:00
-draft: true
-tags: ["juegos", "windows", "macos"]
+draft: false
+tags: ["juegos", "linux", "itch.io", "indie"]
 categories: ["notas"]
-summary: "Excelente juego valió la pena pagar $100 je... NOTA: Nativo para linux, macOS y windows.…"
+summary: "Un juego indie que valió cada peso: tiene versión nativa para Linux, macOS y Windows."
 ---
-NOTA:** Nativo para linux, macOS y windows.
+## The True Ingredients
 
-[https://renderpi.itch.io/the-true-ingredients](https://renderpi.itch.io/the-true-ingredients)
+Un juego que valió cada peso de los $100 que pagué. Tiene versión nativa para Linux, macOS y Windows.
 
-![Excelente juego valió la pena pagar $100 je...](/images/telegram/photo_164@05-07-2022_19-21-03.jpg)
+**Enlace:** [https://renderpi.itch.io/the-true-ingredients](https://renderpi.itch.io/the-true-ingredients)
+
+![The True Ingredients: un juego que valió los $100](/images/telegram/photo_164@05-07-2022_19-21-03.jpg)

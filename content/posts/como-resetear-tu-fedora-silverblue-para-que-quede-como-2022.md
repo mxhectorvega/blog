@@ -1,11 +1,17 @@
 ---
-title: "Como resetear tu Fedora silverblue para que quede como recien instalado"
+title: "Cómo resetear Fedora Silverblue y dejarlo como recién instalado"
 date: 2022-08-25T20:32:23-06:00
-draft: true
-tags: ["fedora"]
+draft: false
+tags: ["fedora", "silverblue", "rpm-ostree"]
 categories: ["guias"]
-summary: "COMO RESETEAR TU FEDORA SILVERBLUE PARA QUE QUEDE COMO RECIEN INSTALADO Este comando quita todo los programas…"
+summary: "Con rpm-ostree reset borras todo lo instalado por rpm, incluidos RPM Fusion, y conservas tus flatpaks."
 ---
-* Este comando quita todo los programas instalados inluidos los repos fusion y todo lo que sea rpm, lo unico que mantiene son los repos flatpak
+## Deja tu Silverblue como recién instalado
 
-`rpm-ostree reset`
+Si ya llenaste de capas tu **Fedora Silverblue** y quieres volver al estado limpio, este comando es la solución:
+
+```bash
+rpm-ostree reset
+```
+
+Quita todos los programas instalados por rpm, incluidos los repos de RPM Fusion y cualquier override. Lo único que conserva son los flatpaks, así que no pierdes tus apps del día a día.

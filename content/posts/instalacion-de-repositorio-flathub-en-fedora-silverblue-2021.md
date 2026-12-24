@@ -1,19 +1,35 @@
 ---
-title: "Instalación de repositorio FLATHUB en Fedora silverblue 35"
+title: "Cómo añadir el repositorio Flathub en Fedora Silverblue"
 date: 2021-09-23T17:52:39-06:00
-draft: true
-tags: ["fedora", "terminal", "gnome", "multimedia"]
+draft: false
+tags: ["fedora", "silverblue", "flatpak", "flathub", "guia"]
 categories: ["guias"]
-summary: "Instalación de repositorio Flathub en Fedora SilverBlue 35 1. Abrir una terminal. 2. Copiar y pegar: flatpak…"
+summary: "Guía rápida para habilitar Flathub en Fedora Silverblue y empezar a instalar aplicaciones flatpak."
 ---
-1. Abrir una terminal.
+## Añadir Flathub paso a paso
 
-2. Copiar y pegar: `flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo`
+Abre una terminal en tu Fedora Silverblue. Luego ejecuta el siguiente comando para agregar el repositorio Flathub:
 
-3. Escribir nuestra contraseña
+```bash
+flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+```
 
-Ahora podrás instalar software disponible de Fathub estable ya sea desde GnomeSoftware o desde la terminal con el comando `flatpak install nombre_del_paquete` 
+Te pedirá tu contraseña de usuario. Escríbela y presiona Enter.
+
+Una vez hecho esto, podrás instalar aplicaciones desde Flathub usando GNOME Software o desde la terminal con:
+
+```bash
+flatpak install nombre_del_paquete
+```
+
+Por ejemplo, para instalar Spotify:
+
+```bash
+flatpak install flathub com.spotify.Client
+```
 
 Créditos: [youtube.com/mxhectorvega](youtube.com/mxhectorvega)
 
-![Instalación de repositorio FLATHUB en Fedora silverblue 35](/images/telegram/photo_86@23-09-2021_17-52-39.jpg)
+*Actualizado (2026): El comando sigue siendo el mismo en versiones actuales de Fedora Silverblue. La versión 35 ya no tiene soporte.*
+
+![Cómo añadir el repositorio Flathub en Fedora Silverblue](/images/telegram/photo_86@23-09-2021_17-52-39.jpg)

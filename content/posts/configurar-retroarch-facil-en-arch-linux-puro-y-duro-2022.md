@@ -1,22 +1,26 @@
 ---
-title: "Configurar RetroArch fácil en Arch Linux puro y duro."
+title: "Configurar RetroArch fácil en Arch Linux puro y duro"
 date: 2022-02-16T13:48:31-06:00
-draft: true
-tags: ["arch", "juegos"]
+draft: false
+tags: ["arch linux", "retroarch", "emuladores", "libretro"]
 categories: ["guias"]
-summary: "Configurar retroarch 👾 fácil en ArchLinux puro y duro. ● Instale retro arch desde los repos oficiales pacman: sudo…"
+summary: "Instalar RetroArch desde los repos oficiales, ajustar el retroarch.cfg y bajar núcleos desde el actualizador en línea."
 ---
-● Instale retro arch desde los repos oficiales pacman:
+## Instalar RetroArch
 
-```
+```bash
 sudo pacman -S retroarch
 ```
 
-● Cliqueamos en el icono del software instalado para que se creen los directorios y archivos de configuración genéricos, ahora cerramos retroarch.
+## Primer arranque
 
-● Reemplace el contenido de las lineas de código **13, 112, 2781 y 2836**  del archivo ~/.config/retroarch/retroarch.cfg
+Abre RetroArch una vez desde el menú de aplicaciones y ciérralo. Ese primer arranque es el que crea los directorios y el archivo de configuración genérico en `~/.config/retroarch/`.
 
-```
+## Ajustar el archivo de configuración
+
+Ahora edita `~/.config/retroarch/retroarch.cfg` y busca estas claves para dejarlas así:
+
+```bash
 assets_directory = "~/.config/retroarch/assets"
 core_updater_show_experimental_cores = "true"
 libretro_directory = "~/.config/retroarch/cores"
@@ -24,10 +28,29 @@ libretro_info_path = "~/.config/retroarch/cores/info"
 menu_show_core_updater = "true"
 ```
 
-● Ahora abrimos de nuevo retroarch y cliqueamos en el menú actualizador en linea / Actualizador de recursos, esperamos el proceso de instalación
+Un truco para no pelearte con el editor:
 
-● De igual modo actualizar la información de los núcleos cliqueando en Actualizar archivos de información de núcleos
+```bash
+sed -i 's|^assets_directory.*|assets_directory = "~/.config/retroarch/assets"|' ~/.config/retroarch/retroarch.cfg
+```
 
-● Vuala ya tenemos disponibles núcleos (emuladores) para poder descargarlo y ejecutarlos para los juegos clásicos de distintas
+## Actualizar desde el propio RetroArch
 
-![Configurar RetroArch fácil en Arch Linux puro y duro.](/images/telegram/photo_128@16-02-2022_13-48-31.jpg)
+Vuelve a abrir RetroArch y entra al menú **Actualizador en línea**:
+
+- **Actualizador de recursos** para bajar los assets.
+- **Actualizar archivos de información de núcleos** para que aparezcan los cores disponibles.
+
+Con eso ya puedes descargar los núcleos (emuladores) y empezar a jugar tus clásicos.
+
+## Alternativa en Arch
+
+Si prefieres tener los cores como paquetes del sistema, en los repos oficiales hay varios `libretro-*`:
+
+```bash
+pacman -Ss libretro
+```
+
+*Actualizado (2026): los números de línea del `retroarch.cfg` ya no coinciden con los de 2022, así que mejor busca las claves por nombre. El resto del flujo (actualizador en línea y cores) sigue igual.*
+
+![Configurar RetroArch fácil en Arch Linux puro y duro](/images/telegram/photo_128@16-02-2022_13-48-31.jpg)

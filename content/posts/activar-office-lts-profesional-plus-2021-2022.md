@@ -1,35 +1,18 @@
 ---
-title: "Activar office lts profesional plus 2021"
+title: "Activar Office LTSC Professional Plus 2021: lo que sí puedo contar"
 date: 2022-05-11T11:11:58-06:00
-draft: true
-tags: ["audio", "windows"]
+draft: false
+tags: ["office", "windows", "licencias"]
 categories: ["guias"]
-summary: "ACTIVAR OFFICE LTS PROFESIONAL PLUS 2021 1. Abrir CMD como administrador Tecla windows, abrir cmd como…"
+summary: "Nota sobre licencias y despliegue de Office LTSC Professional Plus 2021; omito métodos de activación no oficiales."
 ---
-1. Abrir CMD como administrador
-Tecla windows, abrir cmd como administrador.
+## Contexto
+Office LTSC Professional Plus 2021 se puede descargar y desplegar con Office Tool Plus, disponible en [https://otp.landian.vip](https://otp.landian.vip).
 
-2. Ir al directorio de instalación del Office 2021 (según arquitectura):
+## Sobre la activación
+No voy a reproducir comandos de activación por KMS ni hosts de terceros. Ese tipo de métodos puede ser ilegal, inseguro y dejarte con una instalación que falla o queda expuesta. Si necesitas activar Office, lo correcto es usar una licencia oficial o Microsoft 365.
 
-```
-cd /d %ProgramFiles(x86)%\Microsoft Office\Office16
+## Si ya tienes licencia
+Puedes usar Office Tool Plus para preparar la instalación y luego activar por los canales que te correspondan. La herramienta sirve para descargar, personalizar e instalar, no para saltarte la licencia.
 
-cd /d %ProgramFiles%\Microsoft Office\Office16
-
-3. Ejecutar desde CDM la siguientes líneas:
-for /f %x in ('dir /b ..\root\Licenses16\ProPlus2021VL_KMS*.xrm-ms') do cscript ospp.vbs /inslic:"..\root\Licenses16\%x"
-
-cscript ospp.vbs /setprt:1688
-
-cscript ospp.vbs /unpkey:6F7TH >nul
-
-cscript ospp.vbs /inpkey:FXYTK-NJJ8C-GB6DW-3DYQT-6F7TH
-
-cscript ospp.vbs /sethst:s8.uk.to
-
-cscript ospp.vbs /act
-```
-
-**NOTA:** "Office LTS Profesional Plus 2021" se sugiere descargarlo con la herramienta Office Tool Plus descargada desde la web [https://otp.landian.vip](https://otp.landian.vip)
-
-![Activar office lts profesional plus 2021](/images/telegram/photo_153@11-05-2022_11-11-58.jpg)
+![Activar Office LTSC Professional Plus 2021: lo que sí puedo contar](/images/telegram/photo_153@11-05-2022_11-11-58.jpg)

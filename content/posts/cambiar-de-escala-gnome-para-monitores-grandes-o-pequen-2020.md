@@ -1,27 +1,31 @@
 ---
-title: "Cambiar de escala GNOME para monitores grandes o pequeños"
+title: "Cambiar la escala de GNOME en monitores grandes o pequeños"
 date: 2020-10-04T23:27:57-06:00
-draft: true
-tags: ["terminal", "gnome"]
+draft: false
+tags: ["gnome", "linux", "escritorio"]
 categories: ["guias"]
-summary: "CAMBIAR DE ESCALA GNOME PARA MONITORES GRANDES O PEQUEÑOS Ejecutar las siguientes lineas desde terminal segun sus…"
+summary: "Cómo ajustar el escalado de GNOME, incluyendo el escalado fraccional que scaling-factor nunca soportó."
 ---
-Ejecutar las siguientes lineas desde terminal segun sus necesidades:
+## El método viejo (solo enteros)
 
-Escala normal:
-
-```
+bash
 gsettings set org.gnome.desktop.interface scaling-factor 1
-```
 
-Escala mediana (mejor):
 
-```
-gsettings set org.gnome.desktop.interface scaling-factor 1.5
-```
-
-Escala muy grande:
-
-```
+bash
 gsettings set org.gnome.desktop.interface scaling-factor 2
-```
+
+
+`scaling-factor` solo acepta valores enteros, así que el 1.5 nunca funcionó de verdad.
+
+## Escalado fraccional (GNOME 40 en adelante)
+
+Activa la opción experimental:
+
+bash
+gsettings set org.gnome.mutter experimental-features "['scale-monitor-framebuffer']"
+
+
+Después ve a **Configuración → Pantallas** y elige 125%, 150%, etc.
+
+*Actualizado (2026): `scaling-factor` con 1.5 no hace nada porque el valor es entero; el escalado fraccional se maneja con `scale-monitor-framebuffer` en GNOME 40 y posteriores.*

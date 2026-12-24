@@ -1,9 +1,13 @@
 ---
-title: "Santogrial"
+title: "El santo grial: bajar el consumo de RAM en un inicio limpio"
 date: 2022-05-07T13:24:32-06:00
-draft: true
-tags: ["impresora"]
+draft: false
+tags: ["linux", "ram", "rendimiento"]
 categories: ["guias"]
-summary: "santogrial Bajando los consumos generales en un inicio de sesión fresco de 200 a 400mb, con servicios activos de…"
+summary: "Bajé el consumo inicial dejándolo entre 200 y 400 MB con servicios de impresoras, Bluetooth y máquinas virtuales activos, para dejar más RAM al navegador y la ofimática."
 ---
-Bajando los consumos generales en un inicio de sesión fresco de 200 a 400mb, con servicios activos de impresoras, bluethoth y maquinas virtuales, dejado el resto disponible de memoria RAM para e uso de navegador, ofimática y otras aplicaciones del usuario.
+## La meta
+Bajar el consumo general en un inicio de sesión limpio. La idea era dejarlo entre 200 y 400 MB con servicios activos de impresoras, Bluetooth y máquinas virtuales, y dejar el resto de la RAM libre para el navegador, la ofimática y lo que use el usuario.
+
+## Lo que busco
+No se trata de romper el sistema, sino de quitar grasa sin perder lo que necesito. Cuando el escritorio arranca ligero, todo se siente más ágil.

@@ -1,13 +1,24 @@
 ---
-title: "Cambiar la hora y fecha según horario local en Arch Linux"
+title: "Cambiar la zona horaria en Arch Linux"
 date: 2020-10-04T23:29:07-06:00
-draft: true
-tags: ["arch", "terminal"]
+draft: false
+tags: ["arch linux", "linux", "terminal"]
 categories: ["guias"]
-summary: "CAMBIAR LA HORA Y FECHA SEGÚN HORARIO LOCAL EN ARCH LINUX Ejecutar la siguiente linea en terminal: timedatectl…"
+summary: "Ajusta la hora y fecha al horario local en Arch con timedatectl y reinicia el servicio de sincronización."
 ---
-Ejecutar la siguiente linea en terminal:
+## Ajusta la zona horaria
 
-```
+bash
 timedatectl set-timezone "America/Mexico_City" && systemctl restart systemd-timesyncd
-```
+
+
+Cambia `America/Mexico_City` por tu zona. Puedes ver las disponibles con:
+
+bash
+timedatectl list-timezones
+
+
+## Verifica que quedó bien
+
+bash
+timedatectl

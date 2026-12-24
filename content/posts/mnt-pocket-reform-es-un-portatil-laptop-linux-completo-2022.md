@@ -1,15 +1,19 @@
 ---
-title: "Mnt pocket reform es un portátil (laptop) Linux completo en 17 centímetros (framework)"
+title: "MNT Pocket Reform: una laptop Linux modular de bolsillo"
 date: 2022-10-06T19:30:54-06:00
-draft: true
-tags: ["debian"]
+draft: false
+tags: ["linux", "hardware", "open source", "mnt"]
 categories: ["guias"]
-summary: "MNT Pocket Reform es un portátil (laptop) Linux completo en 17 centímetros (framework) MNT Pocket Reform es una mini…"
+summary: "La MNT Pocket Reform es una mini laptop Linux modular, de código abierto, con teclado mecánico ortolineal y trackball."
 ---
-MNT Pocket Reform es una mini computadora portátil extremadamente compacta y con todas las funciones que es modular, actualizable, reciclable y reutilizable. Como hardware y software de código abierto, ejemplifica los principios de MNT al tiempo que proporciona abundante conectividad y una agradable experiencia de escritura gracias a un teclado mecánico cómodo y ortolineal y un trackball en miniatura. Pocket Reform cuenta con una robusta conectividad Wi-Fi y Bluetooth.
+## Una laptop Linux de bolsillo, modular y abierta
 
-**Fuente:** [es.digitaltrends.com/computadoras/mnt-pocket-reform-linux](es.digitaltrends.com/computadoras/mnt-pocket-reform-linux)
+La MNT Pocket Reform es una computadora portátil muy compacta pero con todas las funciones: modular, actualizable, reciclable y reutilizable. Al ser hardware y software de código abierto, resume la filosofía de MNT y a la vez ofrece conectividad abundante y una experiencia de escritura muy agradable, gracias a su teclado mecánico ortolineal y a un trackball en miniatura. También incluye Wi-Fi y Bluetooth robustos.
 
-**Web oficial:** [mntre.com](mntre.com)
+**Fuente:** [es.digitaltrends.com/computadoras/mnt-pocket-reform-linux](https://es.digitaltrends.com/computadoras/mnt-pocket-reform-linux)
 
-![Mnt pocket reform es un portátil (laptop) Linux completo en 17 centímetros (framework)](/images/telegram/photo_191@06-10-2022_19-30-54.jpg)
+**Web oficial:** [mntre.com](https://mntre.com)
+
+*Actualizado (2026): el Pocket Reform ya no es solo un proyecto en campaña, se vende y se envía desde la tienda de MNT.*
+
+![MNT Pocket Reform: una laptop Linux modular de bolsillo](/images/telegram/photo_191@06-10-2022_19-30-54.jpg)

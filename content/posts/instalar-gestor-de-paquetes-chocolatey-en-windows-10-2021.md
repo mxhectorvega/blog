@@ -1,21 +1,29 @@
 ---
-title: "Instalar gestor de paquetes chocolatey en Windows 10"
+title: "Instalar el gestor de paquetes Chocolatey en Windows 10"
 date: 2021-06-11T23:32:12-06:00
-draft: true
-tags: ["terminal", "windows"]
+draft: false
+tags: ["windows", "chocolatey", "powershell", "gestor-de-paquetes"]
 categories: ["guias"]
-summary: "INSTALAR GESTOR DE PAQUETES CHOCOLATEY EN WINDOWS 10 INTRO: Cocolatey es un gestor de paquetes alternativo y con…"
+summary: "Cómo instalar Chocolatey desde PowerShell y añadir su interfaz gráfica para gestionar software en Windows."
 ---
-INTRO:** Cocolatey es un gestor de paquetes alternativo y con esteroides para Windows 10, ya sea que instale la tienda GUI o solo usar la línea de comandos para gestionar su software.
+**Chocolatey** es un gestor de paquetes para Windows: puedes instalar software desde la línea de comandos o desde su interfaz gráfica.
 
-1. Abrir un PowerShell como administrador.
+1. Abre PowerShell como administrador.
 
-2. Ejecutar la siguiente linea:
-`Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))`
+2. Ejecuta:
 
-3. Instalar la tienda GUI
-`choco install chocolateygui`
+```bash
+Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))
+```
 
-**NOTA:** para gestionar los paquetes desde la terminal PowerShell siempre tiene que ser como administrador y la tienda GUI como usuario normal
+3. Instala la tienda GUI:
 
-![Instalar gestor de paquetes chocolatey en Windows 10](/images/telegram/photo_67@11-06-2021_23-32-12.jpg)
+```bash
+choco install chocolateygui
+```
+
+**Nota:** para gestionar paquetes desde PowerShell siempre hay que abrirlo como administrador; la tienda GUI se usa como usuario normal.
+
+*Actualizado (2026): el script de instalación ahora se sirve desde `https://community.chocolatey.org/install.ps1` (el dominio antiguo redirige). El resto del procedimiento sigue igual.*
+
+![Instalar el gestor de paquetes Chocolatey en Windows 10](/images/telegram/photo_67@11-06-2021_23-32-12.jpg)

@@ -1,11 +1,17 @@
 ---
-title: "Si estas en méxico y quieres evitar llamadas de: comercio, telecomunicaciones"
+title: "Cómo evitar llamadas de telemarketing en México"
 date: 2021-04-20T13:21:28-06:00
-draft: true
-tags: ["notas"]
+draft: false
+tags: ["méxico", "profeco", "repep", "telemarketing", "privacidad"]
 categories: ["notas"]
-summary: "SI estas en México y quieres evitar llamadas de: comercio, telecomunicaciones, turístico y/o bancarios., solo…"
+summary: "Registrar tu número en el REPEP de la PROFECO es la vía oficial para frenar las llamadas de comercio, telecomunicaciones, turismo y banca."
 ---
-SI estas en México y quieres evitar llamadas de: comercio, telecomunicaciones, turístico y/o bancarios., solo registra tu numero en la plataforma gubernamental: [https://repep.profeco.gob.mx/](https://repep.profeco.gob.mx/) para evitar esas llamadas inoportunas.
+Si vives en México y ya te tienen harto las llamadas de comercio, telecomunicaciones, turismo o banca, hay una forma sencilla de reducirlas: registrar tu número en la plataforma del gobierno.
 
-![Si estas en méxico y quieres evitar llamadas de: comercio, telecomunicaciones](/images/telegram/photo_42@20-04-2021_13-21-28.jpg)
+## Dónde registrarte
+
+Entra a [https://repep.profeco.gob.mx/](https://repep.profeco.gob.mx/) y da de alta tu línea. Es el Registro Público para Evitar Publicidad (REPEP) de la PROFECO, y sirve justamente para frenar esas llamadas inoportunas.
+
+Es gratis y toma unos minutos.
+
+![Cómo evitar llamadas de telemarketing en México](/images/telegram/photo_42@20-04-2021_13-21-28.jpg)

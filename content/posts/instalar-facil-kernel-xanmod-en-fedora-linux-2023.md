@@ -1,23 +1,27 @@
 ---
-title: "Instalar facil kernel xanmod en Fedora Linux"
+title: "Instalar el kernel Xanmod en Fedora desde un COPR"
 date: 2023-09-16T14:07:10-06:00
-draft: true
-tags: ["fedora"]
+draft: false
+tags: ["fedora", "kernel", "xanmod"]
 categories: ["guias"]
-summary: "INSTALAR FACIL KERNEL XANMOD EN FEDORA LINUX Habilitar el repositorio de terceros: sudo dnf copr enable…"
+summary: "Habilitar el COPR de Xanmod en Fedora e instalar kernel-xanmod-edge sin paquetes previos."
 ---
-Habilitar** el repositorio de terceros:
+## Habilitar el repositorio
 
-```
+Xanmod es un kernel con parches orientados al rendimiento. En Fedora se instala desde un COPR de terceros:
+
+```bash
 sudo dnf copr enable rmnscnce/kernel-xanmod
 ```
 
-Instalar el kernel (no ocupa pre instalar paquetes):
+## Instalar el kernel
 
-```
+```bash
 sudo dnf in kernel-xanmod-edge
 ```
 
+No hace falta instalar paquetes previos: el propio paquete se encarga de lo necesario.
+
 **Fuente:** [copr.fedorainfracloud.org/coprs/rmnscnce/kernel-xanmod](copr.fedorainfracloud.org/coprs/rmnscnce/kernel-xanmod)
 
-![Instalar facil kernel xanmod en Fedora Linux](/images/telegram/photo_227@16-09-2023_14-07-10.jpg)
+![Instalar el kernel Xanmod en Fedora desde un COPR](/images/telegram/photo_227@16-09-2023_14-07-10.jpg)

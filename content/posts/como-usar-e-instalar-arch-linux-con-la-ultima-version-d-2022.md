@@ -1,21 +1,29 @@
 ---
-title: "Como usar e instalar Arch Linux con la ultima versión de archinstall (el instalador TUI"
+title: "Instalar Arch Linux con archinstall, el instalador TUI"
 date: 2022-04-01T21:11:12-06:00
-draft: true
-tags: ["arch", "git", "python"]
+draft: false
+tags: ["arch linux", "archinstall", "instalación"]
 categories: ["guias"]
-summary: "COMO USAR E INSTALAR ARCHLINUX CON LA ULTIMA VERSIÓN DE ARCHINSTALL (EL INSTALADOR TUI OFICIAL) Desde el live.iso:…"
+summary: "Cómo usar archinstall, el instalador guiado de Arch Linux, desde el live ISO sin clonar ni compilar nada."
 ---
-Desde el live.iso:
+archinstall es el instalador guiado (TUI) que viene con la ISO de Arch Linux. Hoy ya está en los repositorios oficiales, así que no necesitas clonar nada desde GitHub ni compilarlo a mano.
 
-```
-pacman -Sy; pacman -S git python-pip
-pip uninstall installarch
-git clone https://github.com/archlinux/archinstall
-cd archinstall
-git checkout v2.4.0.rc2
-python setup.py install
-python -m archinstall
+## Instalarlo desde el live ISO
+
+Arranca el live ISO, actualiza los repositorios e instala el paquete:
+
+```bash
+pacman -Sy archinstall
 ```
 
-![Como usar e instalar Arch Linux con la ultima versión de archinstall (el instalador TUI](/images/telegram/photo_141@01-04-2022_21-11-12.jpg)
+## Ejecutarlo
+
+```bash
+archinstall
+```
+
+Y sigue el asistente paso a paso. Si quieres la versión de desarrollo más reciente puedes clonar el repositorio, pero para la mayoría de los casos el paquete oficial es más que suficiente.
+
+*Actualizado (2026): el método antiguo de clonar el repo y hacer `git checkout v2.4.0.rc2` quedó obsoleto. archinstall ya está en los repos oficiales y va por la versión 3.x; basta con `pacman -S archinstall`.*
+
+![Instalar Arch Linux con archinstall, el instalador TUI](/images/telegram/photo_141@01-04-2022_21-11-12.jpg)

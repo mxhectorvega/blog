@@ -1,30 +1,36 @@
 ---
-title: "Instala AnyDesk en Fedora 34 corrigiendo el error del paquete faltante libpangox-1.0.so.0"
+title: "Instala AnyDesk en Fedora corrigiendo el error de libpangox"
 date: 2021-05-03T06:22:40-06:00
-draft: true
-tags: ["fedora"]
+draft: false
+tags: ["fedora", "anydesk", "dnf", "linux"]
 categories: ["guias"]
-summary: "INSTALA ANYDESK EN FEDORA 34 CORRIGIENDO EL ERROR DEL PAQUETE FALTANTE LIBPANGOX-1.0.SO.0 ● Mensaje de error al…"
+summary: "Cómo resolver el error de dependencia libpangox-1.0.so.0 al instalar AnyDesk en Fedora usando pangox-compat de un repo antiguo."
 ---
-● Mensaje de error al intentar instalar AnyDesk:
+## El error
+
+Al intentar instalar AnyDesk, DNF me devolvió esto:
 
 ```
 Requires: libpangox-1.0.so.0
 You could try using --skip-broken to work around the problem
 ```
 
-● Primero, instale el paquete pangox-compat desde el repositorio de lanzamiento de *fedora 32*:
+## La solución
 
-```
-sudo dnf --releasever=32  install pangox-compat.x86_64
+El paquete `pangox-compat` ya no está en los repos actuales, así que lo saqué del repositorio de Fedora 32:
+
+```bash
+sudo dnf --releasever=32 install pangox-compat.x86_64
 ```
 
-● Luego instale anydesk normalmente:
+Y después instalé AnyDesk con normalidad:
 
-```
+```bash
 sudo dnf install https://download.anydesk.com/linux/anydesk_6.1.1-1_x86_64.rpm
 ```
 
-**NOTA:** Este procedimiento es claramente para SO con el gestor de paquetes DNF y en caso de querer instalarlo en la rama SIlverBlue, lo puede hacer desde Flatpak
+**Nota:** esto es para distros con DNF. Si usas Silverblue, puedes instalarlo desde Flatpak.
 
-![Instala AnyDesk en Fedora 34 corrigiendo el error del paquete faltante libpangox-1.0.so.0](/images/telegram/photo_56@03-05-2021_06-22-40.jpg)
+*Actualizado (2026): las versiones recientes de AnyDesk ya no piden `libpangox`, así que lo primero es probar con la versión actual desde la web oficial de AnyDesk. El truco de `pangox-compat` solo hace falta si sigues viendo el error, y ojo: el repo de Fedora 32 puede ya no estar disponible.*
+
+![Instala AnyDesk en Fedora corrigiendo el error de libpangox](/images/telegram/photo_56@03-05-2021_06-22-40.jpg)

@@ -1,31 +1,37 @@
 ---
-title: "Eliminar toolbox aun cuando se esta ejecutando"
+title: "Eliminar un Toolbox aunque esté en ejecución"
 date: 2020-11-30T03:25:48-06:00
-draft: true
-tags: ["notas"]
+draft: false
+tags: ["fedora", "silverblue", "toolbox", "podman"]
 categories: ["guias"]
-summary: "ELIMINAR TOOLBOX AUN CUANDO SE ESTA EJECUTANDO Para ver el nombre o ID de nuestra toolbox: podman ps Eliminarla:…"
+summary: "Comandos para ver, borrar y forzar el borrado de contenedores de Toolbox desde la terminal."
 ---
-Para ver el nombre o ID de nuestra toolbox:
+## Ver los contenedores
 
-```
+```bash
 podman ps
 ```
 
-Eliminarla:
+Si quieres ver también los que están detenidos:
 
+```bash
+podman ps -a
 ```
+
+## Eliminar uno
+
+```bash
 toolbox rm e54e629c5d52
 ```
 
-Eliminarla si aun esta en ejecucion:
+## Eliminar uno que sigue en ejecución
 
-```
+```bash
 toolbox rm --force e54e629c5d52
 ```
 
-Eliminar mas de una:
+## Eliminar varios
 
-```
+```bash
 toolbox rmi e54e629c5d52
 ```

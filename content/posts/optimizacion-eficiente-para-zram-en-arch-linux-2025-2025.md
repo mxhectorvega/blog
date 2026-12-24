@@ -1,20 +1,22 @@
 ---
-title: "Optimización eficiente para ZRAM en Arch Linux 2025"
+title: "Optimizar ZRAM en Arch Linux: ajustes que sí se notan"
 date: 2025-05-10T10:32:26-06:00
-draft: true
-tags: ["arch", "terminal", "virtualizacion"]
+draft: false
+tags: ["arch linux", "zram", "rendimiento", "swap"]
 categories: ["guias"]
-summary: "OPTIMIZACIÓN EFICIENTE PARA ZRAM EN ARCHLINUX 2025 Desactiva ZRAM antes de aplicar cambios shell sudo swapoff…"
+summary: "Ajustes de zram-generator, prioridad de swap, swappiness y vfs_cache_pressure para que ZRAM trabaje de verdad en Arch Linux."
 ---
-# Desactiva ZRAM antes de aplicar cambios
+ZRAM comprime parte de la RAM y la usa como swap. Bien configurada es la diferencia entre que el sistema aguante una sesión pesada o que empiece a golpear el disco. Estos son los ajustes que aplico en Arch Linux.
 
-```shell
+## Desactiva el swap de ZRAM antes de cambiar la configuración
+
+```bash
 sudo swapoff /dev/zram0
 ```
 
-# Ajusta la configuración de ZRAM
+## Ajusta el tamaño y el algoritmo de compresión
 
-```shell
+```bash
 sudo tee /etc/systemd/zram-generator.conf <<EOF
 [zram0]
 zram-size = ram / 3
@@ -22,38 +24,43 @@ compression-algorithm = zstd
 EOF
 ```
 
-# Reinicia el servicio de ZRAM para aplicar cambios
+Con `zram-generator` el tamaño se calcula sobre la RAM total. Un tercio es un punto de partida razonable: si tienes mucha memoria puedes bajarlo, y si vas justo, subirlo.
 
-```shell
+## Reinicia el servicio para aplicar los cambios
+
+```bash
 sudo systemctl restart systemd-zram-setup@zram0.service
 ```
 
-# Aumenta la prioridad de ZRAM para incentivar su uso
+## Sube la prioridad del swap
 
-```shell
+```bash
 sudo swapon --priority 32767 /dev/zram0
 ```
 
-# Ajusta swappiness para que el sistema use ZRAM más activamente
+Una prioridad alta hace que el kernel prefiera ZRAM antes que cualquier swap sobre disco.
 
-```shell
+## swappiness y presión de caché
+
+```bash
 echo 100 | sudo tee /proc/sys/vm/swappiness
-```
-
-# Reduce la caché de páginas en RAM para liberar espacio
-
-```shell
 echo 50 | sudo tee /proc/sys/vm/vfs_cache_pressure
 ```
 
-# Verifica los cambios
+`swappiness=100` empuja al kernel a usar el swap comprimido en lugar de descartar páginas. Sobre `vfs_cache_pressure` hay que tener cuidado, porque el apunte original decía que bajarlo «libera espacio en RAM» y es justo al revés: ese valor controla con qué agresividad el kernel reclama dentries e inodos, así que por debajo de 100 los conserva más tiempo en caché. Con 50 estás *protegiendo* la caché, no liberándola.
 
-```shell
+## Verifica que todo quedó bien
+
+```bash
 cat /proc/swaps && free -h
 ```
 
-# Simula una carga de memoria intensa para comprobar el uso de ZRAM
+## Prueba con carga real
 
-```
+```bash
 stress-ng --vm 2 --vm-bytes 2G --timeout 20s
 ```
+
+Si no tienes `stress-ng`, instálalo con `sudo pacman -S stress-ng`.
+
+Un detalle: los valores de `/proc/sys/vm/` se pierden al reiniciar. Si quieres que persistan, déjalos en un archivo bajo `/etc/sysctl.d/`.

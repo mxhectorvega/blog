@@ -1,31 +1,39 @@
 ---
-title: "Cambiar distrubicion del teclado en gestores de ventanas para Xorg en Arch Linux"
+title: "Cambiar la distribución del teclado en Xorg desde la terminal"
 date: 2020-10-05T00:06:16-06:00
-draft: true
-tags: ["arch", "x11"]
+draft: false
+tags: ["linux", "arch", "xorg", "teclado", "guia"]
 categories: ["guias"]
-summary: "CAMBIAR DISTRUBICION DEL TECLADO EN GESTORES DE VENTANAS PARA XORG EN ARCH LINUX Teclado temporal en español…"
+summary: "setxkbmap para pruebas rápidas y localectl para dejar el layout en español o latinoamericano de forma permanente."
 ---
-Teclado temporal en español
+## Cambio rápido y temporal
 
-```
+Si solo quieres probar cómo se siente el teclado en español sin tocar la configuración del sistema:
+
+```bash
 setxkbmap -layout es
 ```
 
-Teclado temporal en latino
+Y para latinoamericano:
 
-```
+```bash
 setxkbmap -layout latam
 ```
 
-Teclado permanente en latino
+Esto se pierde al cerrar la sesión de Xorg, así que sirve más para salir del apuro que para quedarse.
 
-```
+## Dejarlo permanente
+
+Para que el cambio sobreviva reinicios uso `localectl`, que escribe la configuración en `/etc/X11/xorg.conf.d/`:
+
+```bash
 localectl set-x11-keymap latam
 ```
 
-Teclado permanente en español
+O, si prefieres español de España:
 
-```
+```bash
 localectl set-x11-keymap es
 ```
+
+Cierras sesión y vuelves a entrar para verlo aplicado. Si andas en Wayland, `localectl` también funciona, aunque cada compositor puede tener su propia capa de configuración encima.

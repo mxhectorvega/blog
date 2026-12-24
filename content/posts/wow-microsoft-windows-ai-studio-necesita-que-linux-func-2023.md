@@ -1,19 +1,19 @@
 ---
-title: "Wow... microsoft Windows ai studio necesita que Linux funcione!"
+title: "Windows AI Studio de Microsoft necesita que Linux funcione"
 date: 2023-12-18T17:50:45-06:00
-draft: true
-tags: ["audio", "windows"]
+draft: false
+tags: ["microsoft", "linux", "ia", "windows"]
 categories: ["guias"]
-summary: "WOW... MICROSOFT WINDOWS AI STUDIO NECESITA QUE LINUX FUNCIONE! Microsoft ama a Linux porque no hay salida. Durante…"
+summary: "Microsoft presentó Windows AI Studio, su herramienta de desarrollo con IA, y el detalle curioso es que por debajo depende de Linux. Repaso de qué se trata y por qué dio de qué hablar."
 ---
-*Microsoft ama a Linux porque no hay salida.*
+El fin de semana me tropecé con una nueva herramienta de desarrollo centrada en IA de Microsoft, gracias a un artículo de Windows Central. El asunto salió a la luz por un post de Mastodon de Venn Stone que, en resumen, venía a decir: instala Linux.
 
-Durante el fin de semana, me tropeé con una nueva herramienta de desarrollo centrada en IA por Microsoft gracias a Windows Central. Esto salió a la luz gracias a un post de Mastodon hecho por Venn Stone que decía: Instala Linux.
+Eso me picó la curiosidad y me puse a investigar. Resulta que Microsoft ya había presentado la herramienta, llamada **Windows AI Studio**, apenas un mes antes en un blog para desarrolladores.
 
-Eso me impostó a profundizar en este asunto, y, resulta que Microsoft se había burlado de la herramienta llamada Windows AI Studio, justo un mes antes en un blog de desarrolladores.
+Así que vamos a meternos y ver de qué va todo esto.
 
-Así que, vamos a sumérmonos y veamos de qué se trata todo esto.
+**Fuente:** [news.itsfoss.com/microsoft-windows-ai-studio-linux](https://news.itsfoss.com/microsoft-windows-ai-studio-linux)
 
-**Fuente:** [news.itsfoss.com/microsoft-windows-ai-studio-linux](news.itsfoss.com/microsoft-windows-ai-studio-linux)
+*Actualizado (2026): Windows AI Studio ya no existe como producto independiente. Microsoft lo integró en la extensión AI Toolkit para Visual Studio Code, que es donde hoy se concentra el trabajo con modelos locales en Windows. El enlace original de Its FOSS puede haber cambiado de URL.*
 
-![Wow... microsoft Windows ai studio necesita que Linux funcione!](/images/telegram/photo_239@18-12-2023_17-50-45.jpg)
+![Windows AI Studio de Microsoft necesita que Linux funcione](/images/telegram/photo_239@18-12-2023_17-50-45.jpg)

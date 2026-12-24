@@ -1,35 +1,41 @@
 ---
-title: "Resultado del Bash prompt generado"
+title: "Resultado del prompt de Bash generado"
 date: 2021-04-27T01:16:08-06:00
-draft: true
-tags: ["arch", "terminal", "git"]
+draft: false
+tags: ["bash", "terminal", "prompt", "git"]
 categories: ["guias"]
-summary: "RESULTADO DEL BASH PROMPT GENERADO shell PS1='\\\\e38;5;33m\\\\w \\\\e38;5;166m\\$(git branch 2 /dev/null | sed -e '/^^/d'…"
+summary: "El PS1 que salió del generador, con la rama de git integrada, y dos variantes listas para pegar en ~/.bashrc."
 ---
-```shell
+## El prompt que generé
+
+Así quedó mi `PS1` después de pasar por el generador: la ruta en azul, la rama de git en naranja y un salto de línea antes del símbolo del sistema.
+
+```bash
 PS1='\[\e[38;5;33m\]\w \[\e[38;5;166m\]$(git branch 2> /dev/null | sed -e '/^[^*]/d' -e "s/* \(.*\)/\1/")\n\[\e[0m\]\$ '
 ```
 
-**Si desea agregar la rama git en la linea PROMP de la terminal.**
+### Cómo agregar la rama de git al prompt
 
-Dependencia (paquete "git"):
+La parte que muestra la rama depende del paquete `git`:
 
-```shell
+```bash
 git branch 2> /dev/null | sed -e '/^[^*]/d' -e "s/* \(.*\)/\1/"
 ```
 
-Quedando como los siguientes 2 ejemplos:
+Con eso puedes armar variantes como estas dos:
 
-```shell
+```bash
 PS1='\[\e[38;5;69m\]\u@\H \[\e[38;5;213m\]\w \[\e[38;5;36m\]$(git branch 2> /dev/null | sed -e '/^[^*]/d' -e "s/* \(.*\)/\1/")\n\[\e[0m\]\$ '
 ```
 
-```shell
+```bash
 PS1='\[\e[38;5;69m\]\w \[\e[38;5;213m\]$(git branch 2> /dev/null | sed -e '/^[^*]/d' -e "s/* \(.*\)/\1/")\n\[\e[0m\]\$ '
 ```
 
-**Nota:** Esto debe de ir en la ultima linea de nuestro archivo ~/.bashrc
+**Nota:** esto va en la última línea de tu archivo `~/.bashrc`.
 
-**Fuente:** [code.mendhak.com/simple-bash-prompt-for-developers-ps1-git](code.mendhak.com/simple-bash-prompt-for-developers-ps1-git)
+**Fuente:** [code.mendhak.com/simple-bash-prompt-for-developers-ps1-git](https://code.mendhak.com/simple-bash-prompt-for-developers-ps1-git)
 
-![Resultado del Bash prompt generado](/images/telegram/photo_47@27-04-2021_01-16-08.jpg)
+*Actualizado (2026): el truco con `sed` sigue funcionando, pero hoy es más limpio usar `git symbolic-ref --short HEAD 2>/dev/null` o directamente `__git_ps1` (viene con el autocompletado de git), que además maneja estados como rebase en curso o detached HEAD.*
+
+![Resultado del prompt de Bash generado](/images/telegram/photo_47@27-04-2021_01-16-08.jpg)

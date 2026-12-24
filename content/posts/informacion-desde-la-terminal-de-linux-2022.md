@@ -1,96 +1,93 @@
 ---
-title: "Información desde la terminal de Linux"
+title: "Sacar información del sistema desde la terminal de Linux"
 date: 2022-03-28T18:36:54-06:00
-draft: true
-tags: ["arch", "terminal", "wayland", "x11", "redes"]
+draft: false
+tags: ["linux", "terminal", "comandos", "sistema"]
 categories: ["guias"]
-summary: "Información desde la terminal de linux Medir temperatura sensors Hora y fecha actual date Calendario del mes actual…"
+summary: "Recopilación de comandos útiles para consultar hardware, red, memoria, gráficos y más desde la terminal."
 ---
-*Medir temperatura*
-`sensors`
+Hay comandos que uso casi a diario para revisar cómo está mi equipo sin abrir ninguna interfaz gráfica. Aquí va una lista de los que más me sirven.
 
-*Hora y fecha actual*
-`date`
+## Fecha, hora y calendario
 
-Calendario del mes actual
-`cal`
-
-Calendario de 2019
-`cal 2019`
-
-Previsión meteorológica
-`curl wttr.in`
-
-Previsión meteorológica de una ciudad
-`curl wttr.in/sincelejo`
-
-Usuarios conectados y tiempo de uso
-`who -a`
-
-Nombre del usuario conectado
-`whoami`
-
-Información del procesador
-`lscpu`
-
-Información de buses PCI
-`lspci`
-
-Información de dispositivos lsscsi (*Small Computer System Interface*) como DVD's y discos duros. Requiere [este paquete](https://archlinux.org/packages/community/x86_64/lsscsi/).
-`lsscsi`
-
-Particiones del sistema, puntos de montaje, espacio utilizado y disponible
-`df -h`
-
-Cantidad de memoria RAM y SWAP
-`free -mh`
-
-Particiones del disco duro y otros dispositivos de almacenamiento
-`lsblk`
-
-Nombre y versión del kernel, hardware (xi86 o x86_64), nombre del host del nodo de red y sistema operativo
-`uname -snrmo`
-
-Dispositivos de red PCI
-`lspci | grep 'Ethernet\|Network'`
-
-Dispositivos de red USB
-`lsusb | grep 'Ethernet\|Network'`
-
-Tabla de enrutamiento
-`sudo route -n`
-
-Frames por segundo
-`timeout 60 glxgears`
-
-Verificar soporte de gráficos
-`$ glxinfo | grep -i render
-$ glxinfo | grep OpenGL`
-
-Resolución actual (Xorg)
-`xrandr | grep '*'`
-
-Antigüedad del sistema que tengo instalado
-
-```
-$ stat -c %w /
+```bash
+date          # hora y fecha actual
+cal           # calendario del mes actual
+cal 2019      # calendario de un año concreto
 ```
 
-`$ ls -lct --time-style=+"%d-%m-%Y %H:%M:%S" / | tail -l | awk '{print $6, $7, $8}'`
+## Clima desde la terminal
 
-Gráfica instalada
-`$ lspci | awk -F ": " '/VGA|3D/{print $2}'`
-
-Servidor DNS
-`$ drill @192.168.85.x`
-
-Aplicaciones ejecutándose (*sway*)
-
-```
-$ swaymsg -t get_tree | grep 'app_id\|class' | uniq
+```bash
+curl wttr.in              # previsión meteorológica
+curl wttr.in/sincelejo    # previsión de una ciudad concreta
 ```
 
-Referencias
+## Usuarios
+
+```bash
+who -a     # usuarios conectados y tiempo de uso
+whoami     # nombre del usuario conectado
+```
+
+## Hardware
+
+```bash
+sensors    # temperatura
+lscpu      # información del procesador
+lspci      # información de buses PCI
+lsscsi     # dispositivos SCSI (DVD, discos duros)
+```
+
+`lsscsi` requiere instalar [este paquete](https://archlinux.org/packages/extra/x86_64/lsscsi/).
+
+## Almacenamiento y memoria
+
+```bash
+df -h      # particiones, puntos de montaje y espacio usado/disponible
+free -mh   # cantidad de RAM y SWAP
+lsblk      # particiones del disco y otros dispositivos de almacenamiento
+```
+
+## Red
+
+```bash
+lspci | grep 'Ethernet\|Network'   # dispositivos de red PCI
+lsusb | grep 'Ethernet\|Network'   # dispositivos de red USB
+ip route                            # tabla de enrutamiento
+drill @192.168.85.x                # servidor DNS
+```
+
+## Gráficos
+
+```bash
+timeout 60 glxgears        # frames por segundo
+glxinfo | grep -i render   # verificar soporte de gráficos
+glxinfo | grep OpenGL
+xrandr | grep '*'          # resolución actual (Xorg)
+lspci | awk -F ": " '/VGA|3D/{print $2}'   # gráfica instalada
+```
+
+## Sistema y kernel
+
+```bash
+uname -snrmo   # kernel, hardware, host y sistema operativo
+stat -c %w /   # antigüedad del sistema instalado
+```
+
+Para ver la fecha de instalación de forma más legible:
+
+```bash
+ls -lct --time-style=+"%d-%m-%Y %H:%M:%S" / | tail -l | awk '{print $6, $7, $8}'
+```
+
+## Aplicaciones abiertas (Sway)
+
+```bash
+swaymsg -t get_tree | grep 'app_id\|class' | uniq
+```
+
+## Referencias
+
 - [computernewage.com](https://computernewage.com/2013/04/21/como-obtener-informacion-del-sistema-desde-la-terminal-de-linux/#cal)
-
-Más información del sistema en [https://pastebin.com/9itu8v0w](https://pastebin.com/9itu8v0w).
+- Más información del sistema en [https://pastebin.com/9itu8v0w](https://pastebin.com/9itu8v0w)

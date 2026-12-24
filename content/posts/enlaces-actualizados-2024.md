@@ -1,15 +1,17 @@
 ---
-title: "Enlaces actualizados"
+title: "Mis enlaces actualizados: web y servidor Jellyfin"
 date: 2024-08-19T22:15:21-06:00
-draft: true
-tags: ["redes", "git", "homelab"]
+draft: false
+tags: ["enlaces", "jellyfin", "web"]
 categories: ["notas"]
-summary: "ENLACES ACTUALIZADOS: Web: https://mxhectorvega.github.io Servido Jellyfin: http://mxhectorvega.tplinkdns.com"
+summary: "Los dos enlaces que mantengo al día: mi sitio web personal en GitHub Pages y el servidor Jellyfin servido desde casa."
 ---
-Web:
+Estos son los enlaces que mantengo actualizados:
+
+**Web personal:**
 [https://mxhectorvega.github.io](https://mxhectorvega.github.io)
 
-Servido Jellyfin:
+**Servidor Jellyfin:**
 [http://mxhectorvega.tplinkdns.com](http://mxhectorvega.tplinkdns.com)
 
-![Enlaces actualizados](/images/telegram/photo_253@19-08-2024_22-15-21.jpg)
+![Mis enlaces actualizados: web y servidor Jellyfin](/images/telegram/photo_253@19-08-2024_22-15-21.jpg)

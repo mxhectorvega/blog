@@ -1,19 +1,31 @@
 ---
-title: "Instalar gestor de paquetes scope + NEOFETCH en Windows 10"
+title: "Instalar Scoop y Fastfetch en Windows"
 date: 2021-05-20T13:08:55-06:00
-draft: true
-tags: ["terminal", "windows", "git"]
+draft: false
+tags: ["windows", "scoop", "powershell", "cli"]
 categories: ["guias"]
-summary: "INSTALAR GESTOR DE PAQUETES SCOPE + NEOFETCH EN WINDOWS 10 powershell Set-ExecutionPolicy RemoteSigned -scope…"
+summary: "Scoop trae un gestor de paquetes a Windows sin permisos de administrador; instalamos git y fastfetch."
 ---
-```
-powershell Set-ExecutionPolicy RemoteSigned -scope CurrentUser
+En Windows también se puede tener un gestor de paquetes decente. Scoop instala herramientas de línea de comandos sin pedir permisos de administrador y sin ensuciar el sistema.
 
-iex (new-object net.webclient).downloadstring('https://get.scoop.sh')
+## Instalar Scoop
 
+Abre PowerShell (normal, sin administrador) y ejecuta:
+
+powershell
+Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+irm get.scoop.sh | iex
+
+
+## Instalar git y fastfetch
+
+powershell
 scoop install git
+scoop install fastfetch
 
-scoop install neofetch
-```
 
-![Instalar gestor de paquetes scope + NEOFETCH en Windows 10](/images/telegram/photo_61@20-05-2021_13-08-55.jpg)
+Git hace falta porque Scoop lo usa para agregar buckets.
+
+*Actualizado (2026): neofetch quedó abandonado en 2024 (su repositorio está archivado), así que ahora instalamos fastfetch, que sigue mantenido y es más rápido. También cambió la forma de instalar Scoop: hoy se usa `irm get.scoop.sh | iex` en lugar del `iex (new-object net.webclient).downloadstring(...)` de antes. Y ojo: Windows 10 dejó de recibir soporte en octubre de 2025; Scoop sigue funcionando ahí, pero lo recomendable ya es Windows 11.*
+
+![Instalar Scoop y Fastfetch en Windows](/images/telegram/photo_61@20-05-2021_13-08-55.jpg)

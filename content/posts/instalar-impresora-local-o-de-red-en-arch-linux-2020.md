@@ -1,14 +1,16 @@
 ---
-title: "Instalar impresora local o de red en Arch Linux"
+title: "Instalar una impresora local o de red en Arch Linux"
 date: 2020-10-04T23:59:46-06:00
-draft: true
-tags: ["arch", "terminal", "kde", "redes", "impresora"]
+draft: false
+tags: ["arch linux", "impresoras", "cups", "epson"]
 categories: ["guias"]
-summary: "INSTALAR IMPRESORA LOCAL O DE RED EN ARCH LINUX Instalar el software necesario: shell sudo pacman -S cups --needed…"
+summary: "Cómo dejar funcionando una impresora en Arch: CUPS, permisos de usuario, configurador gráfico, acceso remoto y el driver de una Epson EcoTank L3210."
 ---
-Instalar el software necesario:
+Montar una impresora en Arch no es difícil, pero tiene su truco: hay que meter al usuario en los grupos correctos y usar el configurador gráfico que sí se lleva bien con las impresoras de red.
 
-```shell
+## Instalar CUPS y preparar permisos
+
+```bash
 sudo pacman -S cups --needed
 sudo gpasswd -a $(whoami) sys
 sudo gpasswd -a $(whoami) wheel
@@ -16,44 +18,56 @@ sudo gpasswd -a $(whoami) root
 sudo gpasswd -a $(whoami) lp
 ```
 
-Instalar el admnistrador GUI de impresoras (que no da errores con impresoras de red):
+## Configurador gráfico
 
-```shell
+El de siempre, `system-config-printer`, es el que menos problemas da con impresoras de red:
+
+```bash
 sudo pacman -S system-config-printer --needed
 ```
 
-En caso de querer administrar la impresora de red via remota, debe habilitar el acceso desde el navegador:
+## Administrar en remoto
 
-```shell
+Si quieres entrar a la administración desde el navegador de otra máquina:
+
+```bash
 sudo cupsctl --remote-any
 ```
 
-Habilitar e Iniciar los servicios de impresoras:
+## Habilitar el servicio
 
-```shell
+```bash
 sudo systemctl enable --now cups
 ```
 
-Instala el driver de la impresora, ejemplo "Epson Series L575-L3210" (ecotank), desde el repositorio AUR o CHAOTIC:
+## Driver de la impresora
+
+Cada modelo necesita su driver. En mi caso una Epson EcoTank L3210, que está en AUR o en el repo Chaotic:
 
 ```
 epson-inkjet-printer-202101w
 ```
 
-Actualización febrero 2025 instalar el paquete solo clonado y compilado de impresora Epson L3210:
+Actualización de febrero 2025: para la L3210 terminé instalando el paquete clonado y compilado desde el repo:
 
-```shell
+```bash
 git clone https://github.com/razein97/Epson-L3210-Arch-Driver
 cd Epson-L3210-Arch-Driver
 makepkg -si
 ```
 
-esto ultimo es el fix filter:
+Y este es el fix del filtro:
 
-```shell
+```bash
 sudo ln -s /opt/epson-inkjet-printer-202101w/cups/lib/filter/epson_inkjet_printer_filter /usr/lib/cups/filter/epson_inkjet_printer_filter
 ```
 
-**NOTA:** si esta usando el entorno de escritorio KDE Plasma, debe tener el paquete instalado `print-manager` para poder gestional las impresoras dentro de preferencias del sistema.
+**Nota:** si usas KDE Plasma, necesitas el paquete `print-manager` para gestionar las impresoras desde las preferencias del sistema.
 
-OPENSUSE: `zypper in epson-inkjet-printer-escpr`
+En openSUSE el paquete equivalente es:
+
+```bash
+zypper in epson-inkjet-printer-escpr
+```
+
+**Ojo con los grupos:** agregar tu usuario al grupo `root` no hace falta para imprimir y es un riesgo de seguridad. Con `lp` (y a veces `sys`) suele bastar.

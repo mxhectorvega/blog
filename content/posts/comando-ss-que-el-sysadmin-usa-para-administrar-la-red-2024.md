@@ -1,34 +1,34 @@
 ---
-title: "Comando “ss”, que el sysadmin usa para administrar la red"
+title: "El comando ss para administrar la red"
 date: 2024-04-04T18:27:58-06:00
-draft: true
-tags: ["terminal", "redes", "homelab"]
+draft: false
+tags: ["linux", "redes", "sysadmin", "comandos"]
 categories: ["guias"]
-summary: "COMANDO “SS”, QUE EL SYSADMIN USA PARA ADMINISTRAR LA RED Utilidad para investigar sockets y que se utiliza para…"
+summary: "Qué es la utilidad ss, para qué sirve investigar sockets y cómo leer sus opciones más usadas, además de bloquear puertos con ufw."
 ---
-Utilidad para investigar sockets y que se utiliza para volcar estadísticas de dichos sockets. Permite mostrar información similar a netstat.
+`ss` es una utilidad para investigar sockets y volcar sus estadísticas. Muestra información parecida a la del clásico `netstat`, pero más rápido y con más detalle.
 
-Ejemplo: 
+Ejemplo:
 
-```shell
+```bash
 sudo ss -tulwn | grep LISTEN
 ```
 
-`-t` 
-Mostrar solo sockets TCP en Linux
+`-t`
+Muestra solo sockets TCP en Linux.
 
-`-u` 
-Mostrar solo sockets UDP en Linux
+`-u`
+Muestra solo sockets UDP en Linux.
 
-`-l` 
-Mostrar tomas de escucha (por ejemplo, el puerto TCP 22 es abierto por el servidor SSHD)
+`-l`
+Muestra los sockets en escucha (por ejemplo, el puerto TCP 22 lo abre el servidor SSHD).
 
-`-p` 
-Lista el nombre del proceso que abrió el socket
+`-p`
+Lista el nombre del proceso que abrió el socket.
 
-`-n` 
-No resuelve los nombres de servicio
+`-n`
+No resuelve los nombres de servicio.
 
-**Nota:** si quieres cerrar un puerto usa ejemplo: `sudo ufw deny 8080` (para bloquear) y `sudo ufw allow 8080` (para autorizar).
+**Nota:** si quieres cerrar un puerto, por ejemplo el 8080, usa `sudo ufw deny 8080` para bloquearlo y `sudo ufw allow 8080` para volver a autorizarlo.
 
-![Comando “ss”, que el sysadmin usa para administrar la red](/images/telegram/photo_245@04-04-2024_18-27-58.jpg)
+![El comando ss para administrar la red](/images/telegram/photo_245@04-04-2024_18-27-58.jpg)

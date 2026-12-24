@@ -1,19 +1,31 @@
 ---
-title: "Identificar ventanas Sway es como el wmclass de Xorg xd"
+title: "Identificar el app_id o class de una ventana en Sway y Hyprland"
 date: 2022-01-07T01:36:09-06:00
-draft: true
-tags: ["terminal", "wayland", "x11"]
+draft: false
+tags: ["sway", "hyprland", "wayland", "linux"]
 categories: ["guias"]
-summary: "Identificar ventanas sway es como el WM_CLASS de xorg xD SWAY: shell swaymsg -t get_tree | grep 'app_id\\|class' |…"
+summary: "Comandos para consultar qué identificador reporta cada ventana y poder escribir reglas por aplicación en Wayland."
 ---
-SWAY:
+## Saber cómo se llama cada ventana
 
-```shell
+Cuando quieres escribir reglas por aplicación (ventanas flotantes, asignar workspaces, opacidad, etc.) necesitas saber qué identificador reporta cada ventana. En Wayland es el equivalente al `wmclass` de Xorg.
+
+### Sway
+
+```bash
 swaymsg -t get_tree | grep 'app_id\|class' | uniq
 ```
 
-HYPRLAND:
+### Hyprland
 
-```shell
+```bash
 hyprctl clients | grep 'app_id\|class' | uniq
 ```
+
+Si la salida te queda muy sucia, puedes filtrar solo los `app_id` únicos con jq:
+
+```bash
+swaymsg -t get_tree | jq -r '.. | objects | select(.app_id) | .app_id' | sort -u
+```
+
+Con ese nombre ya puedes escribir tus reglas sin adivinar.

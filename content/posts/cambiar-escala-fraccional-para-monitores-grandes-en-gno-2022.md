@@ -1,29 +1,31 @@
 ---
-title: "Cambiar escala fraccional para monitores grandes en GNOME desktop"
+title: "Escala fraccional para monitores grandes en GNOME"
 date: 2022-07-10T08:41:41-06:00
-draft: true
-tags: ["terminal", "gnome", "wayland", "x11"]
+draft: false
+tags: ["gnome", "linux", "wayland", "x11", "hidpi"]
 categories: ["guias"]
-summary: "Cambiar escala fraccional para monitores grandes en gnome desktop Abra una terminal \"shell\" y ejecute la siguiente…"
+summary: "Cómo activar la escala fraccional en GNOME por Wayland o X11 con gsettings, y cómo restablecer el ajuste por defecto."
 ---
-Abra una terminal "shell" y ejecute la siguiente linea:
+## Activar la escala fraccional en GNOME
 
-Para sesion wayland:
+Abre una terminal y ejecuta la línea que corresponda a tu sesión.
 
-```
+Para sesión Wayland:
+
+```bash
 gsettings set org.gnome.mutter experimental-features "['scale-monitor-framebuffer']"
 ```
 
-Para sesion x11:
+Para sesión X11:
 
-```
+```bash
 gsettings set org.gnome.mutter experimental-features "['x11-randr-fractional-scaling']"
 ```
 
-Para restablecer la escala y ajuste por defecto:
+Para restablecer la escala y el ajuste por defecto:
 
-```
+```bash
 gsettings reset org.gnome.mutter experimental-features
 ```
 
-![Cambiar escala fraccional para monitores grandes en GNOME desktop](/images/telegram/photo_166@10-07-2022_08-41-41.jpg)
+![Escala fraccional para monitores grandes en GNOME](/images/telegram/photo_166@10-07-2022_08-41-41.jpg)

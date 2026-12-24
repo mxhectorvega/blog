@@ -1,158 +1,148 @@
 ---
-title: "Instalar QEMU en Arch Linux 2023"
+title: "Instalar QEMU y libvirt en Arch Linux: paquetes, red y arranque"
 date: 2025-09-07T15:00:21-06:00
-draft: true
-tags: ["arch", "terminal", "gnome", "virtualizacion", "redes"]
+draft: false
+tags: ["arch linux", "qemu", "virtualización", "libvirt"]
 categories: ["guias"]
-summary: "Instalar QEMU en Arch Linux 2023 // Si quieren qemu para todas las arquitecturas + GUI + CLI shell sudo pacman -S…"
+summary: "Guía de instalación de QEMU y libvirt en Arch: paquetes, red NAT, aceleración gráfica y arranque BIOS/UEFI."
 ---
-// Si quieren qemu para todas las arquitecturas + GUI + CLI
+QEMU es mi navaja suiza para probar sistemas sin arriesgar la instalación principal. La gracia está en instalar solo lo que necesitas: no es lo mismo querer emular ARM que levantar una VM x86_64 con interfaz gráfica.
 
-```shell
+## Elige el paquete según lo que vayas a hacer
+
+Si quieres QEMU para todas las arquitecturas, con GUI y CLI:
+
+```bash
 sudo pacman -S qemu-full
 ```
 
-// Si solo trabajan qemu CLI
+Si solo usas la línea de comandos:
 
-```shell
+```bash
 sudo pacman -S qemu-base
 ```
 
-// Si solo trabajan con sistemas operativos 64 bits
+Si solo trabajas con sistemas operativos de 64 bits:
 
-```shell
+```bash
 sudo pacman -S qemu-desktop
 ```
 
-// Si Instalaron qemu-desktop y quieren trabajar con otras arquitecturas
+Y si instalaste `qemu-desktop` y después te hicieron falta otras arquitecturas:
 
-```shell
+```bash
 sudo pacman -S qemu-emulators-full
 ```
 
-**QEMU GRAFICO**
+## Interfaz gráfica
 
 Virt-Manager:
 
-```shell
+```bash
 sudo pacman -S libvirt virt-manager
 ```
 
 GNOME Boxes:
 
-```shell
+```bash
 sudo pacman -S libvirt gnome-boxes
 ```
 
-// Para conectividad de red, le agrega una IP a su maquina virtual
-// Luego pueden hacer conexión de SSH
+## Red: NAT, DHCP y SSH a la VM
 
-```shell
-sudo pacman -S iptables dnsmasq dmidecode bridge-utils openbsd-netcat
+```bash
+sudo pacman -S iptables dnsmasq dmidecode openbsd-netcat
 ```
 
-Qemu Graphic card
+Con esto libvirt puede asignarle una IP a la máquina virtual y desde ahí conectarte por SSH.
 
-```shell
+Ojo con `bridge-utils`: ya no está en los repos oficiales de Arch. Si necesitas crear bridges, el comando `bridge` viene dentro de `iproute2`, que ya tienes instalado.
+
+## Aceleración gráfica
+
+```bash
 sudo pacman -S virglrenderer xf86-video-vmware xf86-input-vmmouse
 ```
 
-// Si quieren que siempre incie el servicio
+`virglrenderer` es lo que necesitas para la aceleración 3D con `virtio-vga-gl`. Los otros dos son drivers de invitado pensados para VMware; si solo usas QEMU, con `virglrenderer` y los drivers OpenGL de tu tarjeta vas bien.
 
-```shell
+## Servicio libvirt
+
+Si quieres que arranque siempre:
+
+```bash
 sudo systemctl enable --now libvirtd.service
 ```
 
-// Si quieren que solo funcione temporalmente
+Si solo lo quieres de forma temporal:
 
-```shell
+```bash
 sudo systemctl start libvirtd.service
 ```
 
-// Si quieren instalar iptables-nft es necesario reiniciar la pc
+Si instalas `iptables-nft` es necesario reiniciar el equipo.
 
-// Si falla la conexión internet de NAT/DHCP
-> Ver lista
+## Si falla la conexión de red NAT/DHCP
 
-```shell
+Ver la lista de redes:
+
+```bash
 sudo virsh net-list --all
 ```
 
-> Definir conexión NAT
+Definir la red NAT:
 
-```shell
+```bash
 sudo virsh net-define /etc/libvirt/qemu/networks/default.xml
 ```
 
-> Que inicie automatico
+Que arranque automáticamente:
 
-```shell
+```bash
 sudo virsh net-autostart default
 ```
 
-> Activar NAT
+Activarla:
 
-```shell
+```bash
 sudo virsh net-start default
 ```
 
-// Crear una imagen de disco duro de 50GB
+## Crear el disco duro virtual
 
-```shell
+```bash
 qemu-img create -f qcow2 nombre_disk.qcow2 50G
 ```
 
-// Iniciar Qemu en Modo BIOS LEGACY
+## Arrancar QEMU en modo BIOS legacy
 
-```shell
+```bash
 sudo qemu-system-x86_64 -accel kvm -machine q35 -device intel-iommu -m 8G -cpu host -smp 4 -drive  file="nombre_disk.qcow2",index=0,media=disk,if=virtio,cache=unsafe -rtc base=localtime -drive id=drive_cd1,if=none,snapshot=off,aio=threads,cache=none,media=cdrom,file="blendOS-2023.04.22-x86_64-gnome.iso" -device ide-cd,id=cd1,drive=drive_cd1,bootindex=-1,bus=ide.1,unit=0 -boot menu=on -device virtio-vga-gl -display gtk,gl=on
 ```
 
- 
+## Arrancar QEMU en modo UEFI
 
-// Iniciar Qemu en Modo UEFI
-
-```shell
+```bash
 sudo qemu-system-x86_64 -accel kvm -machine q35 -device intel-iommu -m 8G -cpu host -smp 4 -drive  file="nombre_disk.qcow2",index=0,media=disk,if=virtio,cache=unsafe -rtc base=localtime -drive if=pflash,format=raw,file=/usr/share/edk2-ovmf/x64/OVMF.fd -drive id=drive_cd1,if=none,snapshot=off,aio=threads,cache=none,media=cdrom,file="blendOS-2023.04.22-x86_64-gnome.iso" -device ide-cd,id=cd1,drive=drive_cd1,bootindex=-1,bus=ide.1,unit=0 -boot menu=on -device virtio-vga-gl -display gtk,gl=on
 ```
 
- 
+## Qué significa cada parámetro
 
-*-aceel kvm*
-Virtualización completa de KVM (Kernel-based Virtual Machine) 
+- **-accel kvm**: virtualización completa con KVM (Kernel-based Virtual Machine).
+- **-machine q35 -device intel-iommu**: habilita el soporte IOMMU. Si tienes AMD, quita `-device intel-iommu`.
+- **-m 8G**: cantidad de memoria asignada, en GB.
+- **-cpu host -smp 4**: expone tu CPU real y define cuántos núcleos compartes.
+- **-drive file="nombre_disk.qcow2",index=0,media=disk,if=virtio,cache=unsafe**: define el disco cargando los drivers virtio. Puedes añadir más discos repitiendo el parámetro con otro archivo `.qcow2` y cambiando `index=1`, `index=2`, etc.
+- **-rtc base=localtime**: define la hora local del sistema.
+- **-drive if=pflash,format=raw,file=/usr/share/edk2-ovmf/x64/OVMF.fd**: arranque del firmware UEFI.
+- **-drive id=drive_cd1,if=none,snapshot=off,aio=threads,cache=none,media=cdrom,file="...iso"**: carga el CD. Puedes añadir más con `id=drive_cd2`, `id=drive_cd3`.
+- **-device ide-cd,id=cd1,drive=drive_cd1,bootindex=-1,bus=ide.1,unit=0**: arranca el ISO sin tener que pulsar ninguna tecla, gracias a `bootindex=-1`. Si ya tienes el sistema instalado, no agregues este parámetro.
+- **-boot menu=on**: menú de arranque activado.
+- **-device virtio-vga-gl -display gtk,gl=on**: habilita la aceleración 3D y el contexto OpenGL en el dispositivo de visualización. También puedes usar `-display sdl,gl=on`. Necesitas `virglrenderer` y los drivers OpenGL de tu tarjeta.
 
-*-machine q35 -device intel-iommu*
-Habilitación del soporte IOMMU, para procesadores Intel, **si tienes AMD quita -device intel-iommu**
+## Fuentes
 
-*-m 8G*
-La cantidad de memoria en Gb
-
-*-cpu host -smp 4*
-Selecciona tu CPU y la cantidad nucleos quieres compartir
-
-*-drive  file="nombre_disk.qcow2",index=0,media=disk,if=virtio,cache=unsafe*
-Define el disco duro cargando los drivers virtio, puedes poner varios discos duros si repites el mismo parametro con diferentes archivos ".qcow2" y cambiando el index=1, index=2
-
-*-rtc base=localtime*
-Definir la hora local del sistema
-
-*-drive if=pflash,format=raw,file=/usr/share/edk2-ovmf/x64/OVMF.fd*
-Arranque del Firmware para UEFI
-
-*-drive id=drive_cd1,if=none,snapshot=off,aio=threads,cache=none,media=cdrom,file="blendOS-2023.04.22-x86_64-gnome.iso"*
-Cargar el CD, puedes poner mas CD usando id=drive_cd2, id=drive_cd3.
-
-*-device ahci,id=achi0*
-*-device ide-cd,id=cd1,drive=drive_cd1,bootindex=-1,bus=ide.1,unit=0*
-Archivo iso de arranque primero sin presionar ninguna tecla, gracias a bootindex=-1, 
-si ya tienes el sistema instalado no agregues este parametro
-
-*-boot menu=on*
-menú de inicio activado
-
-*-device virtio-vga-gl -display gtk,gl=on*
-Para habilitar la aceleración 3D en el sistema y habilite el contexto opengl en el dispositivo de visualización con -display sdl,gl=on o -display gtk,gl=on en este caso uso gtk, ademas debes tener instalado virglrenderer y los drivers de tu grafica de OpenGL.
-
-FUENTE:
 [https://wiki.archlinux.org/title/QEMU](https://wiki.archlinux.org/title/QEMU)
 [https://wiki.archlinux.org/title/Libvirt](https://wiki.archlinux.org/title/Libvirt)
+
+*Actualizado (2026): saqué `bridge-utils` del bloque de red porque ya no está en los repos oficiales de Arch (el comando `bridge` viene en `iproute2`). Corregí los typos `-aceel kvm` → `-accel kvm` y `id=achi0` → `id=ahci0`. El ISO de blendOS de 2023 es solo un ejemplo: reemplázalo por una imagen actual.*

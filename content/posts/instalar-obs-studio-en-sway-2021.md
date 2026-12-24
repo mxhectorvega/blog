@@ -1,52 +1,56 @@
 ---
-title: "Instalar OBS studio en Sway"
+title: "Instalar OBS Studio en Sway"
 date: 2021-11-12T19:43:40-06:00
-draft: true
-tags: ["arch", "terminal", "gnome", "wayland", "video"]
+draft: false
+tags: ["obs", "sway", "wayland", "arch linux", "grabación"]
 categories: ["guias"]
-summary: "Instalar Obs Studio en SWAY Instalación SWAY $ sudo pacman -S obs-studio v4l2loopback-dkms --needed --noconfirm ;…"
+summary: "Guía actualizada para instalar OBS Studio en Sway y GNOME, configurar la cámara virtual y capturar pantalla vía PipeWire en 2026."
 ---
-*Instalación*
+## Instalación
 
-**SWAY**
+En **Sway**, para OBS con captura por PipeWire y cámara virtual:
 
-```
-$ sudo pacman -S obs-studio v4l2loopback-dkms --needed --noconfirm ; paru -S obs-v4l2sink wlrobs
-```
-
-**GNOME**
-
-```
-$ sudo pacman -S obs-studio v4l2loopback-dkms --needed --noconfirm ; paru -S obs-v4l2sink obs-gnome-screencast
+```bash
+sudo pacman -S obs-studio v4l2loopback-dkms xdg-desktop-portal-wlr --needed --noconfirm
 ```
 
-Configura la variable de entorno para aplicaciones que usan QT estableciendo un alias.
+En **GNOME**:
 
-`~/.bashrc`
-
+```bash
+sudo pacman -S obs-studio v4l2loopback-dkms xdg-desktop-portal-gnome --needed --noconfirm
 ```
-------------------------------------------
+
+Si usabas los plugins antiguos (`obs-v4l2sink`, `wlrobs`, `obs-gnome-screencast`), revisa su estado: hoy OBS Studio ya integra cámara virtual y captura de pantalla vía PipeWire.
+
+## Variable de entorno para Qt
+
+Puedes forzar el backend Wayland para OBS con un alias en `~/.bashrc`:
+
+```bash
 alias obs="QT_QPA_PLATFORM=wayland-egl obs"
 ```
 
-O estableciéndolo en su fichero de variables de entorno preferido.
+También puedes definirlo en tu archivo de variables de entorno preferido.
 
-**Módulo del kernel**
+## Módulo del kernel
 
-Puede cargar el módulo del kernel manualmente.
-`modprobe v4l2loopback`
+Carga el módulo manualmente:
 
-o cargarlo en el arranque
-`/etc/modules-load.d/obs-v4l2sink.conf
+```bash
+modprobe v4l2loopback
+```
+
+O déjalo cargado al arranque en `/etc/modules-load.d/obs-v4l2sink.conf`:
+
+```bash
 # Cargar módulo en el arranque.
-v4l2loopback`
+v4l2loopback
+```
 
-**Configurar para transmisiones**
+## Configurar para transmisiones
 
-Ir a *Herramientas* > *v4l2sink*
-Luego establecer `patch device` en: `/dev/video2`
-Y `Video Format` en `YUV420` si usan *x264* o `NV12` si usan **VAAPI**, como muestra la imagen de arriba.
+En OBS moderno, usa **Iniciar cámara virtual** desde los controles. Si aún usas el plugin v4l2sink, ve a *Herramientas* > *v4l2sink*, establece `patch device` en `/dev/video2` y elige `YUV420` si usas *x264* o `NV12` si usas **VAAPI**. Luego pulsa `Start` y cierra con *Esc*.
 
-Presionar en `Start`, luego la tecla *Esc* para cerrar la ventana. Ahora podrás hacer transmisiones a tu plataforma favorita.
+Para capturar pantalla en Sway, añade una fuente de tipo **Captura de pantalla (PipeWire)** y selecciona la salida que quieras compartir.
 
-@mxhectorvga
+*Actualizado (2026): OBS Studio ya incluye cámara virtual y captura PipeWire; en Sway instala `xdg-desktop-portal-wlr` y en GNOME `xdg-desktop-portal-gnome`. Los plugins `obs-v4l2sink`, `wlrobs` y `obs-gnome-screencast` quedaron obsoletos o sin mantenimiento.*

@@ -1,25 +1,37 @@
 ---
-title: "Instalar ohmybash en Fedora silverblue"
+title: "Instalar oh-my-bash en Fedora Silverblue"
 date: 2021-03-20T16:56:58-06:00
-draft: true
-tags: ["arch", "fedora", "terminal", "git"]
+draft: false
+tags: ["fedora", "terminal", "bash", "silverblue"]
 categories: ["guias"]
-summary: "INSTALAR OHMYBASH EN FEDORA SILVERBLUE 1. Abrir una terminal: sh -c \"$(curl -fsSL…"
+summary: "Guía rápida para instalar oh-my-bash en Fedora Silverblue y cambiar el tema de la terminal editando ~/.bashrc."
 ---
-1. Abrir una terminal:
+## Instalar oh-my-bash en Fedora Silverblue
 
-```
+Si quieres darle vida a tu terminal sin complicarte demasiado, oh-my-bash es una opción muy sencilla. Estos son los pasos que seguí.
+
+### 1. Instalación
+
+Abre una terminal y ejecuta:
+
+bash
 sh -c "$(curl -fsSL https://raw.github.com/ohmybash/oh-my-bash/master/tools/install.sh)"
-```
 
-2. Cerrar y abrir de nuevo para ver los cambios
 
-3. En caso de querer cambiar el tema, podes hacerlo editando el archivo ~/.bashrc  en la linea numero 6 ejemplo:
+### 2. Reinicia la terminal
 
-```
-OSH_THEME="random" 
-```
+Cierra y vuelve a abrir la terminal para que se apliquen los cambios.
 
-cambiando random por cualquiera de su elección.
+### 3. Cambiar el tema
 
-**NOTA:** por defecto el tema es "font", coloque "ramdom" para ir probando los temas de manera aleatoria y seleccionar el de su agrado.
+Si quieres probar otro tema, edita el archivo `~/.bashrc` y busca la línea 6:
+
+bash
+OSH_THEME="random"
+
+
+Cambia `random` por el tema que prefieras.
+
+**Nota:** por defecto el tema es `font`. Yo puse `random` para ir probando temas al azar hasta encontrar uno que me gustara.
+
+*Actualizado (2026): Fedora Silverblue sigue existiendo, ahora bajo el paraguas de los Fedora Atomic Desktops. El comando de instalación de oh-my-bash continúa vigente; si algo falla, revisa la documentación oficial en github.com/ohmybash/oh-my-bash.*

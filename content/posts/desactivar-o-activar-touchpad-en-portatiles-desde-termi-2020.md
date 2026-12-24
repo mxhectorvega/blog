@@ -1,34 +1,37 @@
 ---
-title: "Desactivar o activar touchpad en portátiles desde termial en caso de que ser incomodo"
+title: "Activar y desactivar el touchpad desde la terminal"
 date: 2020-10-05T00:26:04-06:00
-draft: true
-tags: ["arch", "terminal"]
+draft: false
+tags: ["arch linux", "touchpad", "psmouse", "terminal"]
 categories: ["guias"]
-summary: "DESACTIVAR O ACTIVAR TOUCHPAD EN PORTÁTILES DESDE TERMIAL EN CASO DE QUE SER INCOMODO PARA TRABAJAR. Desactivar:…"
+summary: "Cómo quitar y volver a cargar el módulo psmouse para apagar el touchpad, y cómo hacerlo permanente."
 ---
-Desactivar:
+A veces el touchpad estorba más de lo que ayuda (sobre todo al escribir). Se puede apagar y encender desde la terminal recargando el módulo `psmouse`.
 
-```
+## Desactivar el touchpad
+
+```bash
 sudo modprobe -r psmouse
 ```
 
-Activar:
+## Volver a activarlo
 
-```
+```bash
 sudo modprobe psmouse
 ```
 
-Modo permanente:
-Crear archivo
+## Hacerlo permanente
 
-```
+Crea (o edita) el archivo de blacklist:
+
+```bash
 sudo vim /etc/modprobe.d/blacklist.conf
 ```
 
-agregar la linea
+Y agrega la línea:
 
-```
+```bash
 blacklist psmouse
 ```
 
-Nota: se puede agregar un atajo en caso de usar gestor de ventanas para su mayor eficiencia.
+Si usas un gestor de ventanas, vale la pena ligar estos comandos a un atajo para alternar el touchpad sin escribir nada.

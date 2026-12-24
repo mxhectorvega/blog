@@ -1,26 +1,48 @@
 ---
-title: "Santogrial"
+title: "El santo grial de mi setup en Linux"
 date: 2022-05-07T13:24:14-06:00
-draft: true
-tags: ["arch", "terminal", "wayland", "x11", "audio"]
+draft: false
+tags: ["linux", "btrfs", "pipewire", "wayland", "terminal"]
 categories: ["guias"]
-summary: "santogrial ● Uso de formato en HDD's BRTFS con subvolumenes y compresiones ● Uso de PIPEWIRE servidor de audio y…"
+summary: "La lista de piezas que recomiendo para armar un Linux ligero y a tu medida: Btrfs con subvolúmenes, PipeWire, ZRAM, kernels LTS/Zen/Xanmod, entornos ligeros, gestores de ventanas y apps de terminal."
 ---
-● Uso de formato en HDD's BRTFS con subvolumenes y compresiones 
-● Uso de PIPEWIRE servidor de audio y video.
-● Uso de Kernels LTS, Zen o Xanmod (para novatos)
-● Uso nativo de ZRAM, instalado bajo el paquete zram-generator
-● Uso de Entornos de Escritorio (Desktops Environment) ligeros o escritos desde cero como:
-              1. Budgie
-              2. Mate
-              3. XFCE
-● Uso de Gestores de ventanas (windows managers) para wayland o xorg como:
-              1. SWAY
-              2. DWM 
-● Uso de applicaciones en terminal como:
-              1. VIM (editor de texto)
-              2. Ranger (gestor de archivos) 
-● Uso de aplicaciones no nativas de los D.E. (Desktops Environment) como:
-              1. imv (visor de imágenes)
-              2. zathura-pdf-mupdf (visor pdf)
-              3. mpv (reproductor de audio y video)
+Esta es la lista de cosas que recomiendo cuando alguien quiere armarse un Linux ligero y a su medida. No es una receta cerrada, es el punto de partida que a mí me funciona.
+
+## Sistema de archivos y memoria
+
+- **Btrfs en discos HDD** con subvolúmenes y compresión.
+- **ZRAM nativo**, instalado con el paquete `zram-generator`.
+
+## Audio y vídeo
+
+- **PipeWire** como servidor de audio y vídeo.
+
+## Kernel
+
+- Kernels **LTS**, **Zen** o **Xanmod**. Si eres novato, quédate con el LTS.
+
+## Entornos de escritorio ligeros
+
+- Budgie
+- Mate
+- XFCE
+
+## Gestores de ventanas
+
+Para Wayland o Xorg:
+
+- Sway
+- DWM
+
+## Aplicaciones de terminal
+
+- Vim (editor de texto)
+- Ranger (gestor de archivos)
+
+## Aplicaciones que no son nativas del escritorio
+
+- imv (visor de imágenes)
+- zathura-pdf-mupdf (visor de PDF)
+- mpv (reproductor de audio y vídeo)
+
+La gracia de todo esto es que cada pieza hace una cosa y la hace bien; tú armas el conjunto según lo que necesites.

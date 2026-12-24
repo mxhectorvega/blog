@@ -1,41 +1,49 @@
 ---
-title: "Como iniciar sesión sin contraseña (autologin) en Arch Linux puro y duro."
+title: "Cómo activar el autologin en Arch Linux sin contraseña"
 date: 2023-03-31T14:28:55-06:00
-draft: true
-tags: ["arch", "terminal"]
+draft: false
+tags: ["arch linux", "systemd", "autologin", "getty", "wayfire"]
 categories: ["guias"]
-summary: "COMO INICIAR SESIÓN SIN CONTRASEÑA (AUTOLOGIN) EN ARCHLINUX PURO Y DURO. Mala o buena practica según el objetivo?…"
+summary: "Editar el servicio getty@tty1 con systemd para entrar automáticamente a la sesión y, si quieres, lanzar el entorno gráfico al iniciar."
 ---
-*Mala o buena practica según el objetivo?*
+## ¿Mala o buena práctica?
 
-Editar con permisos de súper usuario:
+Depende del objetivo: en un equipo personal es comodísimo, en uno compartido es un riesgo.
 
-```
+## Editar el servicio
+
+Con permisos de superusuario:
+
+```bash
 sudo systemctl edit getty@tty1
 ```
 
-o en su defecto:
+o directamente sobre el archivo de override:
 
-```
-nano /etc/systemd/system/getty@tty1.service.d
+```bash
+sudo nano /etc/systemd/system/getty@tty1.service.d/override.conf
 ```
 
-Agregar las siguientes lineas y guardar cambios:
+Agrega estas líneas y guarda los cambios:
 
-```
+```ini
 [Service]
 ExecStart=
 ExecStart=-/sbin/agetty -o '-p -f -- \\u' --noclear --autologin tu_usuario %I $TERM
 ```
 
-Si quiere ejecutar un entorno de escritorio o gestor de ventanas automáticamente después del login, solo agregue lo siguiente al archivo .bash_profile ejemplo:
+## Lanzar el entorno gráfico al iniciar sesión
 
-```
+Si quieres que el entorno de escritorio o el gestor de ventanas arranque solo después del login, agrega esto a tu `.bash_profile` (el ejemplo usa wayfire):
+
+```bash
 if [[ -z $DISPLAY ]] && [[ $(tty) = /dev/tty1 ]]; then
     exec wayfire
 fi
 ```
 
-**NOTA:** [mxhectorvega.ml](mxhectorvega.ml)
+**Nota:** [mxhectorvega.ml](https://mxhectorvega.ml)
 
-![Como iniciar sesión sin contraseña (autologin) en Arch Linux puro y duro.](/images/telegram/photo_213@31-03-2023_14-28-55.jpg)
+*Actualizado (2026): el método con `systemctl edit getty@tty1` sigue siendo el vigente en Arch Linux; solo corregí la ruta del archivo de override, a la que le faltaba el nombre del archivo.*
+
+![Cómo activar el autologin en Arch Linux sin contraseña](/images/telegram/photo_213@31-03-2023_14-28-55.jpg)

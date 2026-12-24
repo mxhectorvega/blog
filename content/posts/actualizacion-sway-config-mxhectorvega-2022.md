@@ -1,13 +1,16 @@
 ---
-title: "Actualizacion Sway config mxhectorvega"
+title: "Actualización de mi configuración de Sway"
 date: 2022-03-29T18:34:47-06:00
-draft: true
-tags: ["arch", "wayland", "git"]
+draft: false
+tags: ["sway", "waybar", "dotfiles", "arch linux"]
 categories: ["notas"]
-summary: "Actualizacion sway config mxhectorvega 1. Se agrergo un dock de la misma waybar 2. Se cambio la font default por…"
+summary: "Dos cambios recientes en mi setup de Sway: un dock con waybar y la fuente Iosevka por defecto."
 ---
-1.** *Se agrergo un dock de la misma waybar
-2. Se cambio la font default por Iosevka*
-[github.com/mxhectorvega/sway-arch](github.com/mxhectorvega/sway-arch)
+Un par de cambios recientes en mi configuración de Sway:
 
-![Actualizacion Sway config mxhectorvega](/images/telegram/photo_137@29-03-2022_18-34-47.jpg)
+1. Agregué un dock usando la misma waybar.
+2. Cambié la fuente por defecto a Iosevka.
+
+Puedes ver el resultado completo en mi repositorio: [github.com/mxhectorvega/sway-arch](https://github.com/mxhectorvega/sway-arch).
+
+![Actualización de mi configuración de Sway](/images/telegram/photo_137@29-03-2022_18-34-47.jpg)

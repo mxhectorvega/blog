@@ -1,18 +1,23 @@
 ---
-title: "Extensions plus"
+title: "Buscar e instalar extensiones de GNOME sin abrir el navegador"
 date: 2021-04-22T21:13:29-06:00
-draft: true
-tags: ["fedora", "terminal", "gnome", "git", "python"]
+draft: false
+tags: ["gnome", "extensiones", "fedora silverblue", "flatpak", "linux"]
 categories: ["guias"]
-summary: "EXTENSIONS PLUS Una app para buscar, instalar y gestionar extensiónes sin necesidad de un navegador web. Una…"
+summary: "GetExtensions es una utilidad para buscar, instalar y gestionar extensiones de GNOME desde la terminal, útil si tu navegador está en Flatpak o usas Fedora Silverblue."
 ---
-* Una app para buscar, instalar y gestionar extensiónes sin necesidad de un navegador web. Una solución momentánea para los que usan navegadores en flatpak y no logran hacerlo funcionar con gnome-shell. 
-Muy util para los usuarios de Fedora silverblue.
+Si usas GNOME y quieres buscar e instalar extensiones sin abrir el navegador, esta utilidad te resuelve el trámite. Es una solución momentánea, sobre todo para quienes tienen el navegador en Flatpak y no logran que la integración con gnome-shell funcione. También le viene muy bien a los usuarios de Fedora Silverblue.
 
-1) `git clone https://github.com/ekistece/GetExtensions.git`
+## Instalación
 
-2) `pip3 install ./GetExtensions --user`
+```bash
+git clone https://github.com/ekistece/GetExtensions.git
+```
 
-créditos: @nahuelgomezc
+```bash
+pip3 install ./GetExtensions --user
+```
 
-![Extensions plus](/images/telegram/photo_44@22-04-2021_21-13-29.jpg)
+Créditos a @nahuelgomezc, que fue quien lo compartió.
+
+![Buscar e instalar extensiones de GNOME sin abrir el navegador](/images/telegram/photo_44@22-04-2021_21-13-29.jpg)

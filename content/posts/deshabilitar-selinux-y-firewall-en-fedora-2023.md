@@ -1,29 +1,31 @@
 ---
-title: "Deshabilitar selinux y firewall en Fedora"
+title: "Desactivar SELinux y el firewall en Fedora (solo pruebas)"
 date: 2023-09-16T14:29:08-06:00
-draft: true
-tags: ["fedora"]
+draft: false
+tags: ["fedora", "selinux", "firewall"]
 categories: ["guias"]
-summary: "DESHABILITAR SELINUX Y FIREWALL EN FEDORA Deshabilitar firewall: sudo systemctl disable firewalld Deshabilitar…"
+summary: "Comandos para desactivar firewalld y SELinux en Fedora, pensados únicamente para entornos de testing."
 ---
-Deshabilitar firewall:
+## Desactivar el firewall
 
-```
+```bash
 sudo systemctl disable firewalld
 ```
 
-Deshabilitar SELinux:
+## Desactivar SELinux
 
-```
+Edita el archivo de configuración:
+
+```bash
 sudo nano /etc/selinux/config
 ```
 
-Cambiar *enable* por *disabled*:
+Y cambia el valor de `SELINUX` a `disabled`:
 
 ```
 SELINUX=disabled
 ```
 
-**NOTA:** solo es para fines específicos testing.
+**NOTA:** esto es solo para fines específicos de testing.
 
-![Deshabilitar selinux y firewall en Fedora](/images/telegram/photo_228@16-09-2023_14-29-08.jpg)
+![Desactivar SELinux y el firewall en Fedora (solo pruebas)](/images/telegram/photo_228@16-09-2023_14-29-08.jpg)

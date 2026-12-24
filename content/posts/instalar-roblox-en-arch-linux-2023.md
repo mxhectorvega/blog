@@ -1,27 +1,29 @@
 ---
-title: "Instalar roblox en Arch Linux"
+title: "Instalar Roblox en Arch Linux"
 date: 2023-04-15T17:08:25-06:00
-draft: true
-tags: ["arch", "juegos", "git"]
+draft: false
+tags: ["roblox", "arch linux", "wine", "gaming"]
 categories: ["guias"]
-summary: "INSTALAR ROBLOX EN ARCHLINUX Instalamos wine: sudo pacman -Syu wine gnutls lib32-gnutls libpulse lib32-libpulse…"
+summary: "Guía para correr Roblox en Arch Linux con Wine y Grapejuice, con nota sobre la alternativa actual vía Flatpak."
 ---
-Instalamos wine:
+Para correr Roblox en Arch Linux instalamos Wine y sus dependencias de 32 bits:
 
-```
+```bash
 sudo pacman -Syu wine gnutls lib32-gnutls libpulse lib32-libpulse
 ```
 
-Instalamos grape.juice (roblox launcher:)
+Después instalamos Grapejuice, el launcher de Roblox:
 
-```
+```bash
 git clone --depth=1 https://aur.archlinux.org/grapejuice-git.git /tmp/grapejuice-git
 cd /tmp/grapejuice-git
 makepkg -si
 ```
 
-**NOTA:** Puede ejecutar roblox con los drivers Vulkan, si hay diferencia en el consumo del CPU y GPU.
+**Nota:** puedes ejecutar Roblox con los drivers Vulkan, y se nota la diferencia en el consumo de CPU y GPU.
 
-**PD.** Puede descargarlo de flatpak y evitar los puntos de instalación de WINE, así como clonar el repo, pero no funcionara con drivers Vulkan (DirectX).
+**PD.** También puedes instalarlo desde Flatpak y ahorrarte los pasos de Wine y clonar el repo, pero no funcionará con drivers Vulkan (DirectX).
 
-![Instalar roblox en Arch Linux](/images/telegram/photo_215@15-04-2023_17-08-25.jpg)
+*Actualizado (2026): hoy lo más recomendable es Sober, el cliente de Roblox para Linux distribuido como Flatpak (`flatpak install flathub org.vinegarhq.Sober`). Grapejuice sigue existiendo, pero su desarrollo está prácticamente detenido.*
+
+![Instalar Roblox en Arch Linux](/images/telegram/photo_215@15-04-2023_17-08-25.jpg)

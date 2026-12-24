@@ -1,22 +1,27 @@
 ---
-title: "Instalar decoraciones de terminal power level 10k, clonando el repositorio de la fuente"
+title: "Instalar Powerlevel10k clonando el repositorio oficial"
 date: 2020-10-04T23:23:46-06:00
-draft: true
-tags: ["arch", "terminal", "git"]
+draft: false
+tags: ["zsh", "powerlevel10k", "terminal", "linux"]
 categories: ["guias"]
-summary: "INSTALAR DECORACIONES DE TERMINAL POWER LEVEL 10K, CLONANDO EL REPOSITORIO DE LA FUENTE 1. Clonar repositorio…"
+summary: "Clona el repositorio oficial de Powerlevel10k y cárgalo desde ~/.zshrc."
 ---
-1. Clonar repositorio oficial polwer level 10k
+## Clona Powerlevel10k
 
-```
-git clone --depth=1 https://github.com/romkatv/
+Powerlevel10k es un tema para Zsh que se instala clonando su repositorio.
+
+```bash
+git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ~/powerlevel10k
 ```
 
-2. Copiar archivos y agregar configuraciones
+## Actívalo en tu `.zshrc`
 
-```
-powerlevel10k.git ~/powerlevel10k
+Agrega la línea que carga el tema:
+
+```bash
 echo 'source ~/powerlevel10k/powerlevel10k.zsh-theme' >>! ~/.zshrc
 ```
 
-3. Cerrar y abrir la terminal para comenzar a configurar.
+## Abre una terminal nueva
+
+Cierra y vuelve a abrir la terminal. La primera vez que cargue Powerlevel10k te hará unas preguntas para configurar la apariencia.

@@ -1,17 +1,21 @@
 ---
-title: "Gestionar permisos de aplicaciones FLATPAK en KDE plasma 5.27.5 (no flatseal)."
+title: "Gestionar permisos de apps Flatpak en KDE Plasma (sin Flatseal)"
 date: 2023-05-16T19:23:48-06:00
-draft: true
-tags: ["arch", "kde"]
+draft: false
+tags: ["kde", "flatpak", "arch-linux", "linux"]
 categories: ["guias"]
-summary: "GESTIONAR PERMISOS DE APLICACIONES FLATPAK EN KDE PLASMA 5.27.5 (NO FLATSEAL). En ArchLinux: sudo pacman -S…"
+summary: "flatpak-kcm añade un módulo de configuración en KDE para gestionar permisos de aplicaciones Flatpak sin depender de Flatseal."
 ---
-En ArchLinux:
+## Gestionar permisos de apps Flatpak en KDE Plasma (sin Flatseal)
 
-```
+En Arch Linux:
+
+```bash
 sudo pacman -S flatpak-kcm
 ```
 
-**Nota:** el paquete `flatpak-kcm` esta disponible en otras distribuciones bajo el mismo nombre.
+**Nota:** el paquete `flatpak-kcm` está disponible en otras distribuciones bajo el mismo nombre.
 
-![Gestionar permisos de aplicaciones FLATPAK en KDE plasma 5.27.5 (no flatseal).](/images/telegram/photo_223@16-05-2023_19-23-48.jpg)
+*Actualizado (2026): el paquete sigue llamándose `flatpak-kcm` y funciona igual en Plasma 6.x; el comando no cambia.*
+
+![Gestionar permisos de apps Flatpak en KDE Plasma (sin Flatseal)](/images/telegram/photo_223@16-05-2023_19-23-48.jpg)

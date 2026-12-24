@@ -1,53 +1,57 @@
 ---
-title: "Ajustar resolución después de instalación Android x86 (prime OS)"
+title: "Ajustar la resolución en Android-x86 y PrimeOS"
 date: 2020-10-04T23:49:12-06:00
-draft: true
-tags: ["arch", "android"]
+draft: false
+tags: ["android x86", "primeos", "grub", "resolucion"]
 categories: ["guias"]
-summary: "AJUSTAR RESOLUCIÓN DESPUÉS DE INSTALACIÓN ANDROID X86 (PRIME OS) 1. Iniciar androidx86 2. Entrar en modo DEBUG MODE…"
+summary: "Editar el menú de GRUB desde el modo debug para que el sistema pregunte la resolución al arrancar."
 ---
-1. Iniciar androidx86
-2. Entrar en modo DEBUG MODE
-3. Escribir cuando ya salga el cursor:
+## El problema
 
-```
+Después de instalar Android-x86 o PrimeOS la resolución puede quedar mal. La solución clásica es editar el menú de GRUB desde el propio sistema.
+
+## Paso a paso
+
+1. Inicia Android-x86 (o PrimeOS).
+2. Entra en **Debug Mode**.
+3. Cuando aparezca el cursor, escribe:
+
+```bash
 cd
 cd /mnt/grub
 ```
 
-4. Revisar si esta el archivo menu.lst
+4. Comprueba que el archivo `menu.lst` está ahí:
 
-```
+```bash
 ls -la
 ```
 
-5. editar el archivo menu.lst
+5. Edítalo:
 
-```
-vi menu.lts
-```
-
-6. Comandos para edicion:
-
-```
-a (editar)
+```bash
+vi menu.lst
 ```
 
-Shift+Z (guardar cambios)
+6. Dentro de vi:
+   - `a` para entrar en modo edición.
+   - `ZZ` (Shift+Z dos veces) para guardar y salir.
+   - `:q!` para salir sin guardar.
 
-Ctrl+Z (salir del editor)
-
-7. editar la linea numero 7 agregando:
+7. Añade `vga=ask` al final de la línea del kernel (en su caso, la línea 7):
 
 ```
 vga=ask
 ```
 
-8. Reiniciar:
+8. Reinicia:
 
-```
+```bash
 reboot -f
 ```
 
-Nota: al arrancar el sistema siempre preguntara con que resolución desea, usted podrá poder ejemplo:
-`38F`
+## Resultado
+
+Al arrancar, el sistema te preguntará con qué resolución quieres iniciar. Por ejemplo, `38F`.
+
+*Nota (2026): el parámetro `vga=` es antiguo y puede no funcionar en kernels modernos; si no aparece el menú de resoluciones, revisa las alternativas de tu versión (por ejemplo `video=` o la configuración de GRUB).*

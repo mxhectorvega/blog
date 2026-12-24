@@ -1,21 +1,24 @@
 ---
-title: "Guardar temporalmente token de seguridad GitHub en cache"
+title: "Cómo guardar temporalmente tu token de GitHub en caché"
 date: 2022-01-07T01:42:48-06:00
-draft: true
-tags: ["terminal", "git"]
+draft: false
+tags: ["git", "github", "token", "seguridad"]
 categories: ["guias"]
-summary: "Guardar temporalmente token de seguridad github en cache Después de haber clonado o echo push en algún repo de su…"
+summary: "Evita escribir tu token de GitHub cada vez que hagas push, guardándolo temporalmente en caché con Git."
 ---
-Después de haber clonado o echo push en algún repo de su propiedad ejecute (para guardar el token en el cache).
+## Guarda el token en caché
 
-```
+Si ya clonaste o hiciste push a un repositorio tuyo, ejecuta este comando para que Git recuerde tu token temporalmente:
+
+```bash
 git config --global credential.helper cache
 ```
 
- 
-En caso de querer eliminar el token escriba en su terminal:
+## Elimina el token de la caché
 
-```
+Si quieres borrar el token guardado, usa:
+
+```bash
 git config --global --unset credential.helper
 git config --system --unset credential.helper
 ```

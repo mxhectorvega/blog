@@ -1,17 +1,25 @@
 ---
-title: "Mac OS contenerizado DOCKER ejecutado desde Linux con USB iphone y servicios apple"
+title: "macOS en Docker desde Linux con USB de iPhone y servicios de Apple"
 date: 2023-03-17T20:33:23-06:00
-draft: true
-tags: ["x11", "windows", "macos", "git", "homelab"]
+draft: false
+tags: ["macOS", "Docker", "Linux", "seguridad", "iPhone"]
 categories: ["notas"]
-summary: "MAC OS CONTENERIZADO DOCKER EJECUTADO DESDE LINUX CON USB IPHONE Y SERVICIOS APPLE FUNCIONANDO Ejecute Mac OS X en…"
+summary: "Docker-OSX permite ejecutar macOS en un contenedor con rendimiento casi nativo, útil para investigaciones de seguridad con iMessage y USB de iPhone."
 ---
-Ejecute Mac OS X en Docker con un rendimiento casi nativo (Xorg). 
+## macOS dentro de Docker
 
-Investigación de seguridad de iMessage, iPhone USB funcionando... macOS en un contenedor Docker.
+He visto que se puede ejecutar macOS en Docker desde Linux con un rendimiento casi nativo (usando Xorg). Suena raro, pero es real: el proyecto Docker-OSX lo hace posible.
 
-Realice investigaciones de seguridad en macOS usando Linux y Windows.
+## Para qué sirve
 
-[github.com/sickcodes/Docker-OSX](github.com/sickcodes/Docker-OSX)
+- Investigación de seguridad de iMessage.
+- Probar el funcionamiento del USB del iPhone.
+- Hacer investigaciones de seguridad en macOS usando Linux y Windows.
 
-![Mac OS contenerizado DOCKER ejecutado desde Linux con USB iphone y servicios apple](/images/telegram/photo_209@17-03-2023_20-33-23.jpg)
+## Proyecto
+
+El repositorio está en [github.com/sickcodes/Docker-OSX](github.com/sickcodes/Docker-OSX)
+
+*Actualizado (2026): el proyecto Docker-OSX sigue disponible; revisa las versiones de macOS soportadas y los requisitos de KVM/OpenCore antes de usarlo.*
+
+![macOS en Docker desde Linux con USB de iPhone y servicios de Apple](/images/telegram/photo_209@17-03-2023_20-33-23.jpg)

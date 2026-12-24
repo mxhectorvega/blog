@@ -1,64 +1,70 @@
 ---
-title: "Network file system (NFS)"
+title: "Network file system (NFS): compartir archivos entre Debian y Arch"
 date: 2022-11-05T19:10:46-06:00
-draft: true
-tags: ["arch", "debian", "redes", "homelab"]
+draft: false
+tags: ["linux", "nfs", "debian", "arch", "red"]
 categories: ["guias"]
-summary: "Network File System (NFS) El protocolo de transferencia de archivos mas rápido que he conocido. Instalacion de…"
+summary: "Cómo compartir un directorio por NFS desde un servidor Debian y montarlo en un cliente Arch, con nota sobre el firewall."
 ---
-*El protocolo de transferencia de archivos mas rápido que he conocido*.
+*El protocolo de transferencia de archivos más rápido que he conocido.*
 
-Instalacion de Debian (server):
-Instalación del paquete
+## Servidor (Debian)
 
-```
+Instalación del paquete:
+
+```bash
 sudo apt install nfs-kernel-server
 ```
 
-Activación del servicio
+Activación del servicio:
 
-```
+```bash
 sudo systemctl enable --now nfs-server
 ```
 
-Editar el archivo para compartir el directorio
+Editar el archivo para compartir el directorio:
 
-```
+```bash
 sudo nano /etc/exports
-/<directorio a compartir>     <IP_del_server>/24(rw,sync,no_subtree_check)
 ```
 
-Luego cargue la configuración:
+Dentro del archivo va la línea del directorio que queremos compartir:
 
 ```
+/<directorio a compartir>     <red_del_servidor>/24(rw,sync,no_subtree_check)
+```
+
+Luego cargamos la configuración:
+
+```bash
 sudo exportfs -arv
 ```
 
-Instalación en Arch (cliente):
-Instalar el paquete
+## Cliente (Arch)
 
-```
+Instalar el paquete:
+
+```bash
 sudo pacman -S nfs-utils
 ```
 
-Montar los archivos en un directorio:
+Crear el directorio donde se montarán los archivos:
 
-```
+```bash
 sudo mkdir -p /<directorio_donde_se_montaran_los_archivos>
 ```
 
-Montar archivos:
+Montar los archivos:
 
-```
+```bash
 sudo mount -t nfs4 <ip_del_server>:/<directorio_remoto> /<directorio_donde_se_montara>
 ```
 
-PD. en algunos SO como RedHat o clonicas, hay que configurar el Firewall
+PD: en algunos SO como RedHat o sus clones hay que abrir el puerto en el firewall:
 
-```
+```bash
 sudo firewall-cmd --permanent --add-port=2049/tcp
-
-sudo firewall-cmd reload
+sudo firewall-cmd --reload
 ```
 
-![Network file system (NFS)](/images/telegram/photo_197@05-11-2022_19-10-46.jpg)
+![Network file system (NFS): compartir archivos entre Debian y Arch](/images/telegram/photo_197@05-11-2022_19-10-46.jpg)

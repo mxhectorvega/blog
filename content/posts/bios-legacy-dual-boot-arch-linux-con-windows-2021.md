@@ -1,35 +1,34 @@
 ---
-title: "BIOS legacy - dual boot - Arch Linux con Windows"
+title: "BIOS legacy: dual boot de Arch Linux con Windows"
 date: 2021-11-28T14:50:39-06:00
-draft: true
-tags: ["arch", "x11", "windows", "git"]
+draft: false
+tags: ["arch linux", "windows", "dual boot", "bios legacy", "instalación"]
 categories: ["guias"]
-summary: "BIOS LEGACY - Dual boot - Arch lInux con Windows Consejos básicos: 1. Su sistema Windows debe tener todas las…"
+summary: "Consejos para preparar un dual boot Arch Linux + Windows en BIOS legacy, con ajustes de hora, espacio y script de configuración."
 ---
-Consejos básicos:**
+## Consejos básicos
 
-1. Su sistema Windows debe tener todas las actualizaciones
-para **deshabilitar** el servicio de windows update ejecutando 
-Win + R > 
+1. Deja Windows completamente actualizado. Para evitar que Windows Update interfiera, puedes **deshabilitar** el servicio desde `Win + R` > `services.msc`.
 
+2. Abre CMD como administrador y ejecuta este comando para que no se cambie la hora al iniciar Linux:
+
+```bash
+reg add "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\TimeZoneInformation" /v RealTimeIsUniversal /d 1 /t REG_DWORD /f
 ```
-services.msc
-```
 
-2. Abrir CMD como administrador y ejecutar para que no se cambie la hora al iniciar linux: 
-`reg add "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\TimeZoneInformation" /v RealTimeIsUniversal /d 1 /t REG_DWORD /f`
+3. Deja espacio para Linux desde la administración de discos de Windows.
 
-3. Dejar espacio para linux desde windows disk
+Un enlace a mi script de configuración rápida:
 
-Un enlace para mi script rápida configuración:
 [https://github.com/CodigoCristo/alvconf](https://github.com/CodigoCristo/alvconf)
 
-```
+```bash
 curl -L is.gd/crisconf > autocristo && sh autocristo
 ```
 
- 
+El script cubre, entre otras cosas:
 
+```text
 #######################
 # 1. Crea hostname
 # 2. Crea Usuario
@@ -42,5 +41,8 @@ curl -L is.gd/crisconf > autocristo && sh autocristo
 # 9. Teclado en Xorg
 # 10. Actualiza mirrorlist
 #######################
+```
 
 #windows
+
+*Actualizado (2026): El arranque BIOS legacy es cada vez más raro; Windows 11 requiere UEFI, GPT y TPM 2.0, y Windows 10 terminó su soporte en octubre de 2025. Si tu equipo lo permite, usa UEFI para el dual boot. El script enlazado puede estar desactualizado; revísalo antes de ejecutarlo.*

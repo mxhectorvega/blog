@@ -1,26 +1,34 @@
 ---
-title: "Repositorio chaotic muy recomendado para Arch puro y duro"
+title: "El repositorio Chaotic AUR para Arch Linux puro y duro"
 date: 2022-03-23T20:57:02-06:00
-draft: true
-tags: ["arch", "debian"]
+draft: false
+tags: ["arch linux", "chaotic aur", "pacman", "repositorios"]
 categories: ["guias"]
-summary: "REPOSITORIO CHAOTIC MUY RECOMENDADO PARA ARCH PURO Y DURO 1. Primero, instale la clave principal; luego se puede…"
+summary: "Cómo añadir el repositorio binario Chaotic AUR a Arch Linux para instalar paquetes de AUR sin compilarlos a mano."
 ---
-1. Primero, instale la clave principal; luego se puede usar para instalar nuestro conjunto de claves y la lista de espejos.
+Si te gusta mantener Arch Linux lo más puro posible pero no quieres compilar cada paquete de AUR a mano, Chaotic AUR es una de las mejores opciones. Es un repositorio binario que te ahorra tiempo y dolores de cabeza.
 
-```
+## Instalar la clave y los paquetes base
+
+Primero hay que recibir la clave principal del repositorio. Con ella podrás instalar el keyring y la lista de espejos que usa Chaotic.
+
+```bash
 sudo pacman-key --recv-key FBA220DFC880C036 --keyserver keyserver.ubuntu.com
 sudo pacman-key --lsign-key FBA220DFC880C036
 sudo pacman -U 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-keyring.pkg.tar.zst' 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-mirrorlist.pkg.tar.zst'
 ```
 
-2. Agregar (agregar al final del archivo) /etc/pacman.conf
+## Añadir el repositorio a pacman
 
-```
+Ahora agrega estas líneas al final de `/etc/pacman.conf`:
+
+```bash
 [chaotic-aur]
 Include = /etc/pacman.d/chaotic-mirrorlist
 ```
 
-Fuente: [aur.chaotic.cx](aur.chaotic.cx)
+Después solo queda sincronizar los repositorios con `sudo pacman -Syu` y ya podrás instalar paquetes de Chaotic como cualquier otro.
 
-![Repositorio chaotic muy recomendado para Arch puro y duro](/images/telegram/photo_135@23-03-2022_20-57-02.jpg)
+Fuente: [aur.chaotic.cx](https://aur.chaotic.cx)
+
+![El repositorio Chaotic AUR para Arch Linux puro y duro](/images/telegram/photo_135@23-03-2022_20-57-02.jpg)

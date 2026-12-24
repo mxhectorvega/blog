@@ -1,15 +1,24 @@
 ---
-title: "Aplicación java que descifra enlaces \"click'n load\" de jdownloader"
+title: "JDecrypter: descifra enlaces 'click'n load' de JDownloader"
 date: 2025-02-28T16:33:31-06:00
-draft: true
-tags: ["git"]
+draft: false
+tags: ["Java", "JDownloader", "utilidades", "descargas"]
 categories: ["notas"]
-summary: "APLICACIÓN JAVA QUE DESCIFRA ENLACES \"CLICK'N LOAD\" DE JDOWNLOADER Ejecución: java -jar…"
+summary: "JDecrypter es una aplicación Java que descifra los enlaces 'click'n load' de JDownloader. Aquí tienes cómo ejecutarla y qué dependencias necesita."
 ---
-**Ejecución:** `java -jar uy.neogex.jdecrypter-v4.0.jar`
+## Descifrar enlaces de JDownloader
 
-**Dependencias:**  java-*-openjdk
+JDecrypter es una herramienta Java para descifrar los enlaces 'click'n load' de JDownloader. Si sueles usar JDownloader, puede servirte para obtener las URLs reales.
 
-**Fuente:** [github.com/RetrixUY/JDecrypter](github.com/RetrixUY/JDecrypter)
+### Ejecución
+```bash
+java -jar uy.neogex.jdecrypter-v4.0.jar
+```
 
-![Aplicación java que descifra enlaces "click'n load" de jdownloader](/images/telegram/photo_258@28-02-2025_16-33-31.jpg)
+### Dependencias
+Necesitas tener instalado OpenJDK. En la nota original se menciona `java-*-openjdk`.
+
+### Fuente
+El proyecto está en GitHub: [github.com/RetrixUY/JDecrypter](github.com/RetrixUY/JDecrypter).
+
+![JDecrypter: descifra enlaces 'click'n load' de JDownloader](/images/telegram/photo_258@28-02-2025_16-33-31.jpg)

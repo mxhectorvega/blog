@@ -1,39 +1,37 @@
 ---
-title: "Instalación y configuración de impresora brother dcp t730dw (WIFI) en Arch Linux"
+title: "Instalar una Brother DCP-T730DW por WiFi en Arch Linux"
 date: 2026-03-29T01:28:20-06:00
-draft: true
-tags: ["arch", "terminal", "impresora"]
+draft: false
+tags: ["arch linux", "impresora", "brother", "cups", "wifi"]
 categories: ["guias"]
-summary: "INSTALACIÓN Y CONFIGURACIÓN DE IMPRESORA BROTHER DCP T730DW (WIFI) EN ARCHLINUX: - Instalar los paquetes necesarios…"
+summary: "Pasos para dejar funcionando una impresora Brother DCP-T730DW en Arch Linux usando CUPS, el driver de AUR y conexión por IP."
 ---
-- Instalar los paquetes necesarios e iniciar los servicios de impresión:
-
-```shell
+## Paquetes y servicio
+```bash
 sudo pacman -S cups cups-filters ghostscript
 ```
 
-```shell
+```bash
 sudo systemctl enable --now cups
 ```
 
-- Agregar los permisos de impresión a tu usuario:
-
-```shell
+## Permisos para tu usuario
+```bash
 sudo usermod -aG lp,sys $(whoami)
 ```
 
-- Instalar los drivers:
-
-```
+## Driver
+```bash
 paru -S brother-dcpt730dw
 ```
 
-- Agregar la impresora seleccionado el controlador manualmente que corresponde a la impresora.
+## Agregar la impresora
+En la configuración de impresoras de tu escritorio o con `system-config-printer`, elige el controlador que corresponda al modelo. Luego usa la IP de la impresora con esta URI:
 
-- Agregarla con la dirección IP en configuración de impresoras de tu entorno de escritorio o con la herramienta system-config-printer.
-
-```
+```bash
 lpd://<IP>/BINARY_P1
 ```
 
-![Instalación y configuración de impresora brother dcp t730dw (WIFI) en Arch Linux](/images/telegram/photo_265@29-03-2026_01-28-20.jpg)
+*Nota: si el paquete `brother-dcpt730dw` no aparece en AUR o cambió de nombre, revisa el estado del paquete antes de instalarlo.*
+
+![Instalar una Brother DCP-T730DW por WiFi en Arch Linux](/images/telegram/photo_265@29-03-2026_01-28-20.jpg)

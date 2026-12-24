@@ -1,14 +1,24 @@
 ---
-title: "Mexico - confidential documents of buro de crédito are allegedly leaked"
+title: "México: presunta filtración de documentos confidenciales del Buró de Crédito"
 date: 2023-03-15T17:48:17-06:00
-draft: true
-tags: ["notas"]
+draft: false
+tags: ["seguridad", "México", "Buró de Crédito", "DarkWeb"]
 categories: ["notas"]
-summary: "Mexico 🇲🇽 - Confidential documents of Buro de Crédito are allegedly leaked The threat actor claims to compromise…"
+summary: "Un actor de amenazas afirma haber comprometido reportes de crédito con nombre completo, código de miembro, historial crediticio y más."
 ---
-The threat actor claims to compromise credit reports containing Full Name, Member Code, Credit History, and more.
+## Alerta en la dark web
+
+Un actor de amenazas asegura haber comprometido reportes de crédito que incluyen nombre completo, código de miembro, historial crediticio y otros datos. La información circula como presunta filtración.
+
+## Detalles
+
+- Datos mencionados: nombre completo, código de miembro, historial crediticio y más.
+- Origen: publicación en la dark web difundida por DailyDarkWeb.
+
+## Enlace
+
+Puedes ver el tuit original aquí: [https://twitter.com/DailyDarkWeb/status/1635918679702470659?s=20](https://twitter.com/DailyDarkWeb/status/1635918679702470659?s=20)
 
 #DarkWeb
-[https://twitter.com/DailyDarkWeb/status/1635918679702470659?s=20](https://twitter.com/DailyDarkWeb/status/1635918679702470659?s=20)
 
-![Mexico - confidential documents of buro de crédito are allegedly leaked](/images/telegram/photo_208@15-03-2023_17-48-17.jpg)
+![México: presunta filtración de documentos confidenciales del Buró de Crédito](/images/telegram/photo_208@15-03-2023_17-48-17.jpg)

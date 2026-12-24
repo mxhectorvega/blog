@@ -1,28 +1,35 @@
 ---
-title: "Atajos del teclado básicos para Kitty (el emulador de terminal rápido, lleno de"
+title: "Atajos de teclado básicos para Kitty"
 date: 2021-10-07T17:46:42-06:00
-draft: true
-tags: ["fedora", "terminal", "wayland", "juegos"]
+draft: false
+tags: ["kitty", "terminal", "atajos", "fedora", "wayland"]
 categories: ["guias"]
-summary: "Atajos del teclado básicos para 🖥 Kitty (El emulador de terminal rápido, lleno de funciones y basado en GPU :…"
+summary: "Los atajos de Kitty que más uso: dividir, cerrar, mover, cambiar de layout y redimensionar ventanas."
 ---
-Dividir ventanas:
-ctrl+mayús+enter
+Kitty es mi terminal del día a día: rápida, con aceleración por GPU y con un set de atajos que se aprende en una tarde. Estos son los que más uso.
 
-Cerrar ventana actual:
-ctrl+mayús+w
+## Dividir ventanas
 
-Rotar ventana actual a la izquierda, derecha:
-ctrl+mayús+{b,f}
+`ctrl+shift+enter`
 
-Cambiar de layout:
-ctrl+mayús+l
+## Cerrar la ventana actual
 
-Redimensionar ventanas:
-ctrl+mayús+r
+`ctrl+shift+w`
 
-**Nota:** en wayland corre super bien ✅
+## Mover la ventana actual
+
+`ctrl+shift+b` la manda hacia atrás y `ctrl+shift+f` hacia adelante.
+
+## Cambiar de layout
+
+`ctrl+shift+l`
+
+## Redimensionar ventanas
+
+`ctrl+shift+r` entra al modo de redimensión; ahí ajustas con las flechas (o hjkl) y sales con `esc`.
+
+**Nota:** en Wayland corre súper bien ✅
 
 #fedora #kitty #wayland
 
-![Atajos del teclado básicos para Kitty (el emulador de terminal rápido, lleno de](/images/telegram/photo_96@07-10-2021_17-46-42.jpg)
+![Atajos de teclado básicos para Kitty](/images/telegram/photo_96@07-10-2021_17-46-42.jpg)

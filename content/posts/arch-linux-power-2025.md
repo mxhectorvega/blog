@@ -1,13 +1,17 @@
 ---
-title: "Arch Linux power ️"
+title: "Windows en máquina virtual sobre Arch Linux"
 date: 2025-09-07T16:05:38-06:00
-draft: true
-tags: ["arch", "windows", "git"]
+draft: false
+tags: ["arch linux", "windows", "virtualización", "usb"]
 categories: ["notas"]
-summary: "ArchLinux Power ⚡️ La dependencia de windows la solvento con maquinas virtuales de Windows 10 LTSC IoT con…"
+summary: "Cómo resuelvo la dependencia de Windows: una VM con Windows 10 LTSC IoT y redirección de puertos USB."
 ---
-La dependencia de windows la solvento con maquinas virtuales de Windows 10 LTSC IoT con redirección de puertos USB.
+## Mi enfoque
+No necesito Windows como sistema principal. Cuando aparece algo que solo corre ahí, lo resuelvo con una máquina virtual de Windows 10 LTSC IoT y redirección de puertos USB.
 
+## Enlace
 [mxhectorvega.github.io](mxhectorvega.github.io)
 
-![Arch Linux power ️](/images/telegram/photo_263@07-09-2025_16-05-38.jpg)
+*Nota: Windows 10 LTSC IoT sigue siendo una opción para escenarios embebidos, pero conviene revisar el ciclo de soporte de la edición y la versión que uses.*
+
+![Windows en máquina virtual sobre Arch Linux](/images/telegram/photo_263@07-09-2025_16-05-38.jpg)
