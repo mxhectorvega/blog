@@ -42,3 +42,17 @@ wg-quick down wg0
 ```
 
 **Nota:** en otras distribuciones GNU/Linux también está disponible; solo cambia el método de instalación (apt, emerge, yum, etc.).
+
+## Lo que haría hoy (2026)
+
+No volvería a usar servidores gratuitos de WireGuard de esos sitios. Un `wg0.conf` bajado de un foro es confiar tu tráfico a un desconocido (y muchas veces esos servidores desaparecen a la semana). Peor aún: descargar el `.conf` de una web con captcha es el tipo de paso donde uno termina pegando su IP y su llave en cualquier lugar.
+
+Lo que sí uso en el homelab es **Tailscale** como acceso de entrada a la LAN, con OPNsense como *subnet router* anunciando `10.0.0.0/24` (ruta ya aprobada). Así entro a las IPs normales de la casa desde fuera **sin abrir un puerto**. Un par de cosas que aprendí:
+
+- El cliente de Linux necesita `--accept-routes` o no te instala la ruta a la LAN aunque la vea anunciada.
+- No hay exit node: el Tailscale solo sirve para entrar a la LAN, no para salir a internet por casa.
+- La VPN “completa” sigue pospuesta hasta tener hardware más potente: el análisis de costo y flujo ya está, no hace falta rehacerlo.
+
+**Cuándo sí usar un túnel libre tipo WireGuard:** para ocultar tu IP o probar una red. **Cuándo no:** para conectarte a tu propio servidor; para eso, Tailscale o WireGuard en tu propio nodo, no en el de un tercero.
+
+*Actualizado (2026): nota con la postura actual (Tailscale + subnet router); el WireGuard gratuito ya no es mi método.*

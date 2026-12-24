@@ -32,3 +32,33 @@ No resuelve los nombres de servicio.
 **Nota:** si quieres cerrar un puerto, por ejemplo el 8080, usa `sudo ufw deny 8080` para bloquearlo y `sudo ufw allow 8080` para volver a autorizarlo.
 
 ![El comando ss para administrar la red](/images/telegram/photo_245@04-04-2024_18-27-58.jpg)
+
+## Cómo lo uso en el homelab (2026)
+
+`ss` es lo primero que corro cuando “algo no responde”. Antes de tocar OPNsense o el compose, miro qué está escuchando y quién lo abrió:
+
+```bash
+# todo lo que escucha, con proceso (TCP + UDP)
+sudo ss -tulpn
+
+# solo TCP en escucha, sin resolver nombres
+sudo ss -tln
+
+# ¿está abierto el 53? (AdGuard en CT202)
+sudo ss -ulpn | grep ':53'
+
+# conexiones establecidas a un puerto de servicio
+ss -tn state established '( dport = :8090 )'
+```
+
+Algunos flags que se me quedaron grabados:
+
+- `-p`: proceso dueño del socket (necesita root para ver todos).
+- `-4` / `-6`: limitar a IPv4/IPv6.
+- `-a`: todas las conexiones, no solo las que escuchan.
+- `-s`: resumen de estadísticas (útil para ver cuántas están en TIME_WAIT antes de sospechar del firewall).
+- `-i`: información interna del socket (rtt, retransmisiones); con `-t` te dice si un enlace va mal.
+
+En el homelab me sirvió para confirmar qué puertos exponía cada contenedor antes de publicarlos por el túnel y para distinguir “el servicio no está corriendo” de “está corriendo en otra interfaz”. Y el `ufw` de la nota: en el T430 quedó restringido a 22 y 8642 solo desde `10.0.0.x`.
+
+*Actualizado (2026): agregado el uso real en el homelab y los flags que más uso.*

@@ -68,3 +68,34 @@ sudo firewall-cmd --reload
 ```
 
 ![Network file system (NFS): compartir archivos entre Debian y Arch](/images/telegram/photo_197@05-11-2022_19-10-46.jpg)
+
+## NFS en el homelab hoy (2026)
+
+NFS es lo que usa el homelab para compartir discos entre nodos. No es curl con esteroides: es el protocolo que hace que `/mnt/jellyfin` en el CT201 se sienta como un disco local.
+
+Lo que tengo montado:
+
+```text
+Servidor               Ruta                    Clientes
+alpha (10.0.0.x)      /Barracuda/Jellyfin     10.0.0.0/24 rw  (ZFS sharenfs)
+CT200 (10.0.0.x)      /home                   10.0.0.0/24 rw sync (/etc/exports)
+CT201 (10.0.0.x)      /home                   10.0.0.0/24 rw sync (/etc/exports)
+
+Cliente   Origen                          Destino            Protocolo
+CT201     10.0.0.x:/Barracuda/Jellyfin   /mnt/jellyfin      NFSv4.2
+CT201     10.0.0.x:/home                 /mnt/nodo-a-home   NFSv4.2
+Omarchy   10.0.0.x:/home                 /mnt/lxc200_home   NFSv4.2
+Omarchy   10.0.0.x:/home                 /mnt/lxc201_home   NFSv4.2
+```
+
+Trampa documentada: la exportación de `/Barracuda/Jellyfin` se hace con la propiedad **`sharenfs` de ZFS**, así que **no aparece en `/etc/exports`**. Quien audite mirando solo ese archivo va a concluir que no hay exportaciones. Hay que revisar:
+
+```bash
+zfs get sharenfs                 # la exportación de ZFS
+exportfs -v                      # lo que el kernel está exportando de verdad
+showmount -e 10.0.0.x           # lo que el cliente ve
+```
+
+Y una nota de nomenclatura: `/mnt/nodo-a-home` es un nombre de directorio real dentro de CT201, no un resto del esquema viejo; no se renombra porque los compose ya lo referencian.
+
+*Actualizado (2026): agregado el montaje real del homelab y la trampa de `sharenfs`.*
