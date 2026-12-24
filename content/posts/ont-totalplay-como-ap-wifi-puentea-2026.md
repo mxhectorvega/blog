@@ -1,6 +1,6 @@
 ---
 title: "Reciclar un ONT de Totalplay como AP: el WiFi sí puentea"
-date: 2026-12-23T21:30:00-06:00
+date: 2026-12-23T21:15:00-06:00
 draft: false
 tags: ["wifi", "ont", "totalplay", "redes", "opnsense", "homelab"]
 categories: ["homelab"]

@@ -1,6 +1,6 @@
 ---
 title: "TRIM con ZFS en Proxmox: autotrim, fstrim y el cron que no hace lo que crees"
-date: 2026-12-23T21:28:00-06:00
+date: 2026-12-23T21:14:00-06:00
 draft: false
 tags: ["proxmox", "zfs", "trim", "ssd", "linux", "homelab"]
 categories: ["homelab"]

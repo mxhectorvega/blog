@@ -1,6 +1,6 @@
 ---
 title: "TSO, GSO, GRO y el 'Detected Hardware Unit Hang' que me tumbó la red"
-date: 2026-12-23T21:26:00-06:00
+date: 2026-12-23T21:13:00-06:00
 draft: false
 tags: ["linux", "redes", "ethtool", "offloads", "proxmox", "homelab"]
 categories: ["homelab"]

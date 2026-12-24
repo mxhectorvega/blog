@@ -1,6 +1,6 @@
 ---
 title: "AdGuard Home: cómo dejé el DNS de la casa en un solo lugar"
-date: 2026-12-23T21:24:00-06:00
+date: 2026-12-23T21:12:00-06:00
 draft: false
 tags: ["adguard", "dns", "opnsense", "homelab", "kea", "privacidad"]
 categories: ["homelab"]

@@ -1,6 +1,6 @@
 ---
 title: "Por qué OPNsense vive en una VM: NICs Intel, TP-Link y virtio"
-date: 2026-12-23T21:22:00-06:00
+date: 2026-12-23T21:11:00-06:00
 draft: false
 tags: ["opnsense", "proxmox", "virtio", "nics", "homelab", "virtualizacion"]
 categories: ["homelab"]

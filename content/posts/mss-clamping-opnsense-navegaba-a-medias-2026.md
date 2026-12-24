@@ -1,6 +1,6 @@
 ---
 title: "MSS clamping en OPNsense: cuando la red navegaba a medias"
-date: 2026-12-23T21:20:00-06:00
+date: 2026-12-23T21:10:00-06:00
 draft: false
 tags: ["opnsense", "redes", "mtu", "mss", "homelab", "firewall"]
 categories: ["homelab"]
