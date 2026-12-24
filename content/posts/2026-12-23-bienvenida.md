@@ -4,17 +4,34 @@ date: 2026-12-23T10:00:00-06:00
 draft: false
 tags: ["meta"]
 categories: ["blog"]
-summary: "Primer post: qué es esto y para qué sirve."
+summary: "Qué es este blog, quién escribe y qué vas a encontrar."
 ---
 
-Este es el blog de Héctor. Aquí irán guías para jugar en la laptop — Steam, Proton,
-emuladores — y notas del homelab.
+Hola. Este es mi blog.
 
-## Qué vas a encontrar
+Me llamo Héctor Vega. Soy de Veracruz, México. Desde 2020 vengo arreglando
+software ajeno y publicando lo que aprendo en [GitHub](https://github.com/mxhectorvega):
+Linux, dotfiles, suckless, homelab y self-hosting. Empecé con un parche —
+`libxft-bgra` en Arch — y no paré.
 
-- **Guías de juegos**: cómo instalar y correr Half-Life, Serious Sam y otros títulos
-  en Windows o Linux con Steam + Proton.
-- **Retro**: catálogo de ROMs con emulador en la web.
-- **Homelab**: notas técnicas de servidores, redes y servicios.
+Hoy corro mis propios servicios: mi instancia de IA, mis fotos, mis archivos,
+mis descargas, mis respaldos. No por desconfianza a lo que es gratis, sino por
+una razón simple: **si el servicio es mío, la información es mía**.
 
-Sin cuenta, sin anuncios, sin JavaScript obligatorio.
+## Qué vas a encontrar aquí
+
+- **Juegos en la laptop** — cómo dejar Half-Life, Serious Sam y otros corriendo
+  con Steam y Proton, en Windows o Linux, sin configuraciones eternas.
+- **Retro** — el catálogo de ROMs y los emuladores para jugarlos.
+- **Homelab y Linux** — lo que armo, lo que rompo y cómo lo arreglo.
+
+## Cómo está hecho
+
+Sitio estático con [Hugo](https://gohugo.io) y el tema
+[PaperMod](https://github.com/adityatelange/hugo-PaperMod), servido por GitHub
+Pages. Sin cookies de rastreo, sin anuncios, sin JavaScript obligatorio. El
+texto está bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Si algo de aquí te sirve, abre un issue en el
+[repo del blog](https://github.com/mxhectorvega/blog) o mándame mensaje por
+[Telegram](https://t.me/mxhectorvega).
