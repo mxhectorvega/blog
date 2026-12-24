@@ -4,7 +4,7 @@ date: 2021-04-27T01:16:08-06:00
 draft: true
 tags: ["arch", "terminal", "git"]
 categories: ["guias"]
-summary: "RESULTADO DEL BASH PROMPT GENERADO shell PS1='\\e38;5;33m\\w \\e38;5;166m\$(git branch 2 /dev/null | sed -e '/^^/d'…"
+summary: "RESULTADO DEL BASH PROMPT GENERADO shell PS1='\\\\e38;5;33m\\\\w \\\\e38;5;166m\\$(git branch 2 /dev/null | sed -e '/^^/d'…"
 ---
 ```shell
 PS1='\[\e[38;5;33m\]\w \[\e[38;5;166m\]$(git branch 2> /dev/null | sed -e '/^[^*]/d' -e "s/* \(.*\)/\1/")\n\[\e[0m\]\$ '

@@ -8,4 +8,4 @@ summary: "Grande FedoraServer o cualquiera de sus sabores con el paquete \"Cockp
 ---
 Grande #FedoraServer o cualquiera de sus sabores con el paquete **"Cockpit Web Service https instance"** para administrar tu server de modo grafico ya sea desde la red local o remoto ❤️
 
-![Grande fedoraserver o cualquiera de sus sabores con el paquete \"cockpit web service](/images/telegram/photo_180@22-08-2022_10-06-09.jpg)
+![Grande fedoraserver o cualquiera de sus sabores con el paquete "cockpit web service](/images/telegram/photo_180@22-08-2022_10-06-09.jpg)
