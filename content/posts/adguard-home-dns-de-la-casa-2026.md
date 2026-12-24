@@ -11,7 +11,7 @@ Cuando armé el homelab no quería "un DNS" quería **saber qué contesta cada c
 
 ## El inicio: dos DNS y ninguno bueno
 
-Kea repartía dos servidores: `10.0.0.x` (AdGuard, en el CT202) y `10.0.0.x` (el Unbound de OPNsense). El problema es que **el `.2` devolvía SERVFAIL**. O sea: la mitad de los clientes que caían en el segundo DNS se quedaban sin resolver nada, de forma intermitente. Es el clásico "a unos les funciona y a otros no" que te hace perder una tarde.
+Kea repartía dos servidores: `10.0.0.x` (AdGuard, en el CT202) y `10.0.0.x` (el Unbound de OPNsense). El problema es que **el del firewall devolvía SERVFAIL**. O sea: la mitad de los clientes que caían en el segundo DNS se quedaban sin resolver nada, de forma intermitente. Es el clásico "a unos les funciona y a otros no" que te hace perder una tarde.
 
 En la reconstrucción de noviembre apagué el Unbound de OPNsense y **Kea pasó a repartir solo `10.0.0.x`**. El firewall quedó resolviendo por su `/etc/resolv.conf.local` (OPNsense lo anexa al regenerar resolv.conf) apuntando a 8.8.8.8 y 1.1.1.1, y AdGuard tomó su upstream directo, ya sin pasar por el Unbound de OPNsense.
 

@@ -40,7 +40,7 @@ Como respaldo, el Unbound de OPNsense lleva su propio DNSBL con Ag, HaGeZi Pro, 
 
 Dos cosas que aprendí por las malas:
 
-- **El upstream importa poco si el cliente no lo ve.** Lo que de verdad filtra es la cadena: cliente → AdGuard → upstream. Si un dispositivo se salta AdGuard (DNS fijo en el celular, Chrome con DNS seguro), las listas no existen para él. Por eso el DHCP entrega solo el `.22` y el `.2`.
+- **El upstream importa poco si el cliente no lo ve.** Lo que de verdad filtra es la cadena: cliente → AdGuard → upstream. Si un dispositivo se salta AdGuard (DNS fijo en el celular, Chrome con DNS seguro), las listas no existen para él. Por eso el DHCP reparte solo AdGuard y el firewall.
 - **Probar desde `127.0.0.1` da timeout.** No está roto: el ACL de AdGuard no incluye loopback. La prueba válida se hace desde un cliente de la LAN.
 
 *Actualizado (2026): listas activas y DNSBL verificados en la auditoría de DNS del 6 de diciembre.*
