@@ -12,8 +12,8 @@ summary: "Qué es este blog, quién escribe y qué vas a encontrar."
 
 Hola. Este es mi blog.
 
-Me llamo Héctor Vega. Soy de Veracruz, México. Desde 2020 vengo arreglando
-software ajeno y publicando lo que aprendo en [GitHub](https://github.com/mxhectorvega):
+Me llamo Héctor Vega. Desde 2020 vengo arreglando software ajeno y publicando
+lo que aprendo en [GitHub](https://github.com/mxhectorvega):
 Linux, dotfiles, suckless, homelab y self-hosting. Empecé con un parche —
 `libxft-bgra` en Arch — y no paré.
 
