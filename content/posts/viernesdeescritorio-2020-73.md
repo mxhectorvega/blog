@@ -1,5 +1,5 @@
 ---
-title: "Viernes de escritorio: Fedora Silverblue con GNOME"
+title: "Viernes de escritorio: Fedora Silverblue con GNOME (18 de diciembre de 2020)"
 date: 2020-12-18T22:41:45-06:00
 draft: false
 tags: ["linux", "fedora", "gnome", "escritorio"]

@@ -1,6 +1,6 @@
 ---
 title: "Bienvenida"
-date: 2020-09-04T10:00:00-06:00
+date: 2026-12-23T10:00:00-06:00
 slug: "bienvenida"
 aliases: ["/posts/2026-12-23-bienvenida/"]
 weight: -1
