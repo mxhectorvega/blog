@@ -32,9 +32,31 @@ params:
     theme_color: "#1a1a1a"
   footer:
     text: "Retro Geek · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
+  homeInfoParams:
+    Title: "Héctor Vega"
+    Content: |
+      Retro geek en Veracruz, México. Notas, guías y experimentos del homelab:
+      Linux, redes, Proxmox y retro.
+
+      Sígueme o escríbeme por donde más te acomode:
+    AlignSocialIconsTo: "center"
   socialIcons:
     - name: github
       url: "https://github.com/mxhectorvega"
+    - name: telegram
+      url: "https://t.me/mxhectorvega"
+    - name: x
+      url: "https://twitter.com/mxhectorvega"
+    - name: youtube
+      url: "https://youtube.com/@mxhectorvega"
+    - name: instagram
+      url: "https://instagram.com/mxhectorvega"
+    - name: tiktok
+      url: "https://tiktok.com/@mxhectorvega"
+    - name: twitch
+      url: "https://twitch.com/mxhectorvega"
+    - name: facebook
+      url: "https://www.facebook.com/mxhectorvega.web"
     - name: rss
       url: "index.xml"
   editPost:

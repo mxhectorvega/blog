@@ -1,6 +1,7 @@
 ---
 title: "Bienvenida"
 date: 2020-09-04T10:00:00-06:00
+weight: -1
 draft: false
 tags: ["meta"]
 categories: ["blog"]

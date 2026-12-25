@@ -1,0 +1,6 @@
+{{- /* Redes del dueño en el pie; en la portada ya van en el héroe. */ -}}
+{{- if not .IsHome }}
+<div class="footer-social">
+    {{- partial "social_icons.html" (dict "align" "center") }}
+</div>
+{{- end }}
