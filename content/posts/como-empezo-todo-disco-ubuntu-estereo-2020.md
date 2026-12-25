@@ -100,6 +100,7 @@ Nada de esto fue un plan. Fue necesidad, curiosidad y terquedad, en ese orden.
 
 ## Ver también
 
+- [Capitulo 1 de la cronica: Manjaro KDE, el gancho](/posts/manjaro-kde-el-gancho-cronica-2020/)
 - [Mi primer video: checkra1n en Windows con subsistema Ubuntu](/posts/checkra1n-windows-subsistema-ubuntu-video-2020/) — el 14 de enero de 2020, el inicio de esta cronología.
 - [Del portátil viejo a ZFS en el host: por qué dejé TrueNAS](/posts/truenas-proxmox-zfs-host-historia-2026/) — dónde desembocó todo esto años después.
 - [Jellyfin: por qué dejé de copiar películas a un USB](/posts/jellyfin-media-server-homelab-2026/) — la continuación del capítulo de Emby.
