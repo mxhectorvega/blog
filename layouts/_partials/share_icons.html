@@ -19,7 +19,7 @@
 <ul class="share-buttons">
     {{- if (or (cond ($custom) (in $ShareButtons "x") (true)) (cond ($custom) (in $ShareButtons "twitter") (true))) }}
     <li>
-        <a target="_blank" rel="noopener noreferrer" aria-label="share {{ $title | plainify }} on x"
+        <a target="_blank" rel="noopener noreferrer" aria-label="compartir {{ $title | plainify }} en x"
             href="https://x.com/intent/tweet/?text={{ $title }}&amp;url={{ $pageurl }}&amp;hashtags={{- $tags -}}">
             <svg width="30px" height="30px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                 <path
@@ -31,7 +31,7 @@
     {{- end }}
     {{- if (cond ($custom) (in $ShareButtons "linkedin") (true)) }}
     <li>
-        <a target="_blank" rel="noopener noreferrer" aria-label="share {{ $title | plainify }} on linkedin"
+        <a target="_blank" rel="noopener noreferrer" aria-label="compartir {{ $title | plainify }} en linkedin"
             href="https://www.linkedin.com/shareArticle?mini=true&amp;url={{ $pageurl }}&amp;title={{ $title }}&amp;summary={{ $title }}&amp;source={{ $pageurl }}">
             <svg width="30px" height="30px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -44,7 +44,7 @@
     {{- end }}
     {{- if (cond ($custom) (in $ShareButtons "reddit") (true)) }}
     <li>
-        <a target="_blank" rel="noopener noreferrer" aria-label="share {{ $title | plainify }} on reddit"
+        <a target="_blank" rel="noopener noreferrer" aria-label="compartir {{ $title | plainify }} en reddit"
             href="https://reddit.com/submit?url={{ $pageurl }}&title={{ $title }}">
             <svg width="30px" height="30px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1">
                 <path
@@ -55,7 +55,7 @@
     {{- end }}
     {{- if (cond ($custom) (in $ShareButtons "facebook") (true)) }}
     <li>
-        <a target="_blank" rel="noopener noreferrer" aria-label="share {{ $title | plainify }} on facebook"
+        <a target="_blank" rel="noopener noreferrer" aria-label="compartir {{ $title | plainify }} en facebook"
             href="https://facebook.com/sharer/sharer.php?u={{ $pageurl }}">
             <svg width="30px" height="30px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -66,7 +66,7 @@
     {{- end }}
     {{- if (cond ($custom) (in $ShareButtons "whatsapp") (true)) }}
     <li>
-        <a target="_blank" rel="noopener noreferrer" aria-label="share {{ $title | plainify }} on whatsapp"
+        <a target="_blank" rel="noopener noreferrer" aria-label="compartir {{ $title | plainify }} en whatsapp"
             href="https://api.whatsapp.com/send?text={{ $title }}%20-%20{{ $pageurl }}">
             <svg width="30px" height="30px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 380" fill="currentColor">
                 <path fill-rule="evenodd" clip-rule="evenodd"
@@ -78,7 +78,7 @@
     {{- end }}
     {{- if (cond ($custom) (in $ShareButtons "telegram") (true)) }}
     <li>
-        <a target="_blank" rel="noopener noreferrer" aria-label="share {{ $title | plainify }} on telegram"
+        <a target="_blank" rel="noopener noreferrer" aria-label="compartir {{ $title | plainify }} en telegram"
             href="https://telegram.me/share/url?text={{ $title }}&amp;url={{ $pageurl }}">
             <svg width="30px" height="30px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">

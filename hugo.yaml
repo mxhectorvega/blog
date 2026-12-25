@@ -1,4 +1,5 @@
 baseURL: "https://blog.mxhectorvega.qzz.io/"
+defaultContentLanguage: es
 locale: "es-MX"
 title: "Blog de Héctor"
 theme: "PaperMod"
@@ -82,11 +83,11 @@ menu:
       url: https://mxhectorvega.qzz.io/
       weight: 5
     - identifier: posts
-      name: Posts
+      name: Entradas
       url: /posts/
       weight: 10
     - identifier: tags
-      name: Tags
+      name: Etiquetas
       url: /tags/
       weight: 20
     - identifier: archives
