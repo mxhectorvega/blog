@@ -42,22 +42,40 @@ params:
     AlignSocialIconsTo: "center"
   socialIcons:
     - name: github
+      label: "GitHub"
+      handle: "@mxhectorvega"
       url: "https://github.com/mxhectorvega"
     - name: telegram
+      label: "Telegram"
+      handle: "@mxhectorvega"
       url: "https://t.me/mxhectorvega"
     - name: x
+      label: "X"
+      handle: "@mxhectorvega"
       url: "https://twitter.com/mxhectorvega"
     - name: youtube
+      label: "YouTube"
+      handle: "@mxhectorvega"
       url: "https://youtube.com/@mxhectorvega"
     - name: instagram
+      label: "Instagram"
+      handle: "@mxhectorvega"
       url: "https://instagram.com/mxhectorvega"
     - name: tiktok
+      label: "TikTok"
+      handle: "@mxhectorvega"
       url: "https://tiktok.com/@mxhectorvega"
     - name: twitch
+      label: "Twitch"
+      handle: "@mxhectorvega"
       url: "https://twitch.com/mxhectorvega"
     - name: facebook
+      label: "Facebook"
+      handle: "mxhectorvega.web"
       url: "https://www.facebook.com/mxhectorvega.web"
     - name: rss
+      label: "RSS"
+      handle: "index.xml"
       url: "index.xml"
   editPost:
     URL: "https://github.com/mxhectorvega/blog/tree/main/content"
