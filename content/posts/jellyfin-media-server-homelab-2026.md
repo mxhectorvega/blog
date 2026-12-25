@@ -100,3 +100,9 @@ Los 7 TB son **dato real**, no configuración escondida: cuando me quedé sin es
 - Jellyfin, documentación oficial (hardware acceleration y estructura de biblioteca) — `jellyfin.org/docs/`.
 - Jellyfin, repositorio del servidor — `github.com/jellyfin/jellyfin`.
 - Notas internas del homelab: convenciones de organización de la biblioteca y verificación del servicio.
+
+## Antes de esto: Emby y la estación de trabajo
+
+Jellyfin no fue el primer intento. Mucho antes de que esto fuera un homelab con nodos, el servidor era **una sola estación de trabajo con Arch Linux**, y ahí probé **Emby** primero: lo instalé local, armé la biblioteca y me dediqué a entender lo que de verdad importa en un servidor de medios —de dónde tomaba las películas, cómo se comportaba la reproducción directa, y en qué plataformas estaba disponible el cliente. Después migré a **Jellyfin**, también local en esa misma máquina.
+
+Esa etapa de prueba es la que me dejó las decisiones de hoy: qué se reproduce directo y qué se transcodifica, por qué la organización de carpetas manda, y por qué no quiero que la biblioteca dependa de un servicio de terceros. Cuando el homelab creció, el servidor de medios no cambió de filosofía: solo se mudó a un contenedor con el almacenamiento grande detrás.
