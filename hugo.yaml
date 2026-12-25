@@ -33,14 +33,6 @@ params:
     theme_color: "#1a1a1a"
   footer:
     text: "Retro Geek · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
-  homeInfoParams:
-    Title: "Héctor Vega"
-    Content: |
-      Retro geek en Veracruz, México. Notas, guías y experimentos del homelab:
-      Linux, redes, Proxmox y retro.
-
-      Sígueme o escríbeme por donde más te acomode:
-    AlignSocialIconsTo: "center"
   socialIcons:
     - name: github
       label: "GitHub"
@@ -85,6 +77,10 @@ params:
 
 menu:
   main:
+    - identifier: portafolio
+      name: Portafolio
+      url: https://mxhectorvega.qzz.io/
+      weight: 5
     - identifier: posts
       name: Posts
       url: /posts/
