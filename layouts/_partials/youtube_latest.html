@@ -3,7 +3,7 @@
        data/youtube.yaml: GitHub Actions no puede leer el feed de YouTube
        (responde 503 a las IPs de los runners). Si el archivo no existe, la
        portada se construye sin el bloque. */ -}}
-{{- $v := site.Data.youtube }}
+{{- $v := hugo.Data.youtube }}
 {{- with $v }}
     {{- with .title }}
     <div class="home-video">
