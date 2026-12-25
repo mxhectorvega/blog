@@ -293,6 +293,77 @@ hr {
     }
 }
 
+/* ===== Último video del canal ===== */
+.home-video {
+    max-width: 660px;
+    margin: 18px auto 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.home-video .hv-head {
+    margin: 0 0 8px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+.home-video a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--entry);
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+}
+
+.home-video a:hover {
+    border-color: var(--accent);
+}
+
+.home-video img {
+    width: 150px;
+    height: 84px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex: 0 0 auto;
+}
+
+.home-video .hv-m {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    text-align: left;
+}
+
+.home-video .hv-m b {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--primary);
+}
+
+.home-video .hv-m .hv-d {
+    font-size: 12px;
+    color: var(--secondary);
+}
+
+@media (max-width: 560px) {
+    .home-video a {
+        align-items: flex-start;
+    }
+
+    .home-video img {
+        width: 104px;
+        height: 58px;
+    }
+}
+
 /* ===== Redes en el pie (todas las páginas) ===== */
 .footer-social {
     margin: 0 0 6px 0;

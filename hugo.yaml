@@ -12,6 +12,7 @@ params:
   title: "Blog de Héctor"
   description: "Notas, guías y experimentos del homelab de Héctor"
   author: "Héctor Vega"
+  youtubeChannelID: "UCWPWv6b6XicScaolXbafjNQ"
   defaultTheme: auto
   ShowReadingTime: true
   ShowShareButtons: true
