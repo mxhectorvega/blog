@@ -52,3 +52,9 @@ pkg install xorg dwm dmenu
 - **El video sigue siendo un buen mapa** para entender que BSD se instala con su propia lógica, y que un entorno mínimo (sin escritorio completo) es perfectamente usable.
 - **Lo que cambia es la versión.** Los nombres de paquetes y los menús de instalación cambian entre versiones; verifica contra la documentación de la versión que estés instalando, no contra el video.
 - **La lección que se queda:** instalar un sistema ajeno a lo que ya conoces, y dejarlo con escritorio funcional en una sesión, es la forma más rápida de entenderlo.
+
+## Ver también
+
+- [Instalar OpenBSD con dwm](/posts/instalar-openbsd-dwm-video-2020/) — la pareja de este video.
+- [Instalar bspwm compilando en Arch](/posts/instalar-bspwm-arch-compilando-video-2020/) — el mismo entorno minimalista, en Linux.
+- [FreeBSD va caminando muy bien](/posts/freebsd-va-caminando-muy-bien-2026/) — donde acabo todo esto anos despues.

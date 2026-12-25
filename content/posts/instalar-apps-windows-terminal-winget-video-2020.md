@@ -56,3 +56,8 @@ winget upgrade --all
 - **El enfoque envejeció bien:** instalar desde la terminal dejó de ser cosa de Linux y hoy es la vía recomendada para automatizar equipos.
 - **El requisito caducó:** en Windows 10 y 11 actuales el gestor ya viene integrado.
 - **Lo que sigue igual:** instalar por identificador evita el instalador con publicidad. Ese fue el punto del video y no ha cambiado.
+
+## Ver también
+
+- [Chocolatey: el otro gestor de paquetes para Windows](/posts/instalar-gestor-de-paquetes-chocolatey-en-windows-10-2021/) — la comparacion natural.
+- [Controladores de impresora de red en GNU/Linux](/posts/controladores-impresora-red-gnu-linux-video-2023/) — el otro video sobre "instalar software que no viene soportado".

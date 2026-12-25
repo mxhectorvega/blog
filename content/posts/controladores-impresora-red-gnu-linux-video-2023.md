@@ -78,3 +78,8 @@ No hizo falta nada: el controlador estaba soportado de fábrica. Ese es, para es
 - **La conclusión del video sigue siendo válida**: si quieres que una impresora de red "solo funcione", la distribución con el controlador incluido te ahorra la tarde. Si quieres control, la que te obliga a instalarlo te enseña cómo funciona.
 - **Nombres de paquetes y versiones envejecen.** Antes de copiar, verifica que el paquete del driver exista en tu distribución tal como se llama aquí.
 - **Ese paso final (el filtro) no es de Arch: es del driver.** En cualquier distribución donde instales el driver del fabricante a mano, revisa dónde dejó sus filtros y si CUPS los está viendo.
+
+## Ver también
+
+- [Instalar y configurar la impresora Brother por USB](/posts/instalacion-y-configuracion-de-impresora-brother-dcp-t7-2026/) — el mismo problema, resuelto en la practica con mi impresora de casa.
+- [Instalar apps en Windows desde la terminal](/posts/instalar-apps-windows-terminal-winget-video-2020/) — el otro video del canal sobre instalar software sin instaladores.

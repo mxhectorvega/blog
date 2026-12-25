@@ -50,3 +50,8 @@ pkg_add xorg dwm dmenu
 - **El video documenta el camino, no la versión.** Los nombres y menús cambian entre versiones de OpenBSD; valida contra la documentación oficial de la versión que instales.
 - **La lección, la misma que con FreeBSD:** instalar un Unix que no es Linux y dejarle un escritorio funcional te enseña más sobre tu sistema operativo de todos los días que una docena de tutoriales de escritorio.
 - **Y una que se mantiene:** un entorno minimalista (`dwm` más `dmenu`) sigue siendo una forma perfectamente seria de trabajar, no una curiosidad.
+
+## Ver también
+
+- [Instalar FreeBSD con dwm](/posts/instalar-freebsd-dwm-video-2020/) — la pareja de este video.
+- [Instalar bspwm compilando en Arch](/posts/instalar-bspwm-arch-compilando-video-2020/) — el mismo entorno minimalista, en Linux.
