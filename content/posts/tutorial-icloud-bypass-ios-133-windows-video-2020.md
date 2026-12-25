@@ -42,5 +42,5 @@ Las recomendaciones que publiqué en la descripción, en su orden original:
 
 ## Ver también
 
-- [RA1NUSB: Checkra1n desde un USB, en cualquier PC](/posts/tutorial-ra1nusb-jailbreak-ios-video-2020/) — el método con USB que este video usaba como base.
+- [Checkra1n desde un USB (2020)](/posts/checkra1n-desde-un-usb-2020/) — el método con USB que este video usaba como base.
 - [iCloud bypass en iOS 13.4.x con RA1NUSB: lo que documentaba el video](/posts/icloud-bypass-ios-134-ra1nusb-video-2020/) — la continuación para la versión siguiente.

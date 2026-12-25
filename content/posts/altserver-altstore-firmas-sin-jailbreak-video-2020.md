@@ -41,5 +41,5 @@ La propuesta de AltStore es la más elegante de la época: usar la computadora c
 
 ## Ver también
 
-- [RA1NUSB: Checkra1n desde un USB, en cualquier PC](/posts/tutorial-ra1nusb-jailbreak-ios-video-2020/) — el otro camino: modificar el sistema.
+- [Checkra1n desde un USB (RA1NUSB y el minimo de 1 GB)](/posts/checkra1n-desde-un-usb-2020/) — el otro camino: arrancar el sistema desde una memoria.
 - [Exprimiar una PC vieja para jugar: la guía de 2020](/posts/optimizacion-pc-antiguo-gaming-video-2020/) — el video del mismo día, del lado de Windows.

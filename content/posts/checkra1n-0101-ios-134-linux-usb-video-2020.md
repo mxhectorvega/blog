@@ -39,5 +39,5 @@ El valor del video no es el procedimiento —que es el mismo— sino **la docume
 
 ## Ver también
 
-- [Checkra1n desde un USB de 1 GB, sin perder Windows](/posts/checkra1n-linux-usb-minimo-video-2020/) — la versión anterior del método.
+- [Checkra1n desde un USB (2020)](/posts/checkra1n-desde-un-usb-2020/) — la versión anterior del método.
 - [iCloud bypass en iOS 13.4.x con RA1NUSB: lo que documentaba el video](/posts/icloud-bypass-ios-134-ra1nusb-video-2020/) — el video del día anterior, con el mismo cambio de versión de fondo.

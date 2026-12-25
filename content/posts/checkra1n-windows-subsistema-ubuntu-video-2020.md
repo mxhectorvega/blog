@@ -35,5 +35,4 @@ La respuesta del video es la más práctica de la época: **el subsistema de Lin
 
 ## Ver también
 
-- [instalar checkra1n linux usb video 2020](/posts/checkra1n-linux-usb-minimo-video-2020/) — el siguiente paso: hacerlo sin Windows de por medio.
-- [RA1NUSB: Checkra1n desde un USB, en cualquier PC](/posts/tutorial-ra1nusb-jailbreak-ios-video-2020/) — el método con todo en un USB.
+- [Checkra1n desde un USB (RA1NUSB y el minimo de 1 GB)](/posts/checkra1n-desde-un-usb-2020/) — el siguiente paso: hacerlo sin Windows de por medio.

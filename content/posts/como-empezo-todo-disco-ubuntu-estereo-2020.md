@@ -1,6 +1,6 @@
 ---
 title: "Cómo empezó todo: un disco de Ubuntu en la bandeja del estéreo"
-date: 2020-01-14T20:57:55-08:00
+date: 2020-01-14T08:00:00-08:00
 draft: false
 tags: ["historia", "linux", "arch", "dwm", "hackintosh", "nextcloud", "homelab"]
 categories: ["homelab"]
