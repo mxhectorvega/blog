@@ -1,56 +1,25 @@
-{{- /* Último video del canal, leído del RSS público de YouTube en tiempo de
-       construcción. Si el feed falla, la portada se construye sin el bloque.
-       Ojo: transform.Unmarshal (mxj) deja los atributos con guion delante
-       ("-url"), no como "url". */ -}}
-{{- $id := site.Params.youtubeChannelID }}
-{{- with $id }}
-    {{- $url := printf "https://www.youtube.com/feeds/videos.xml?channel_id=%s" . }}
-    {{- $feed := dict }}
-    {{- with try (resources.GetRemote $url) }}
-        {{- with .Err }}
-            {{- warnf "YouTube: no se pudo leer el feed: %s" . }}
-        {{- else }}
-            {{- $feed = .Value | transform.Unmarshal }}
-        {{- end }}
-    {{- end }}
-
-    {{- $entry := false }}
-    {{- with $feed.entry }}{{ $entry = index . 0 }}{{ end }}
-
-    {{- with $entry }}
-        {{- $group := or .group (index . "media:group") }}
-        {{- $thumb := "" }}
-        {{- with $group }}
-            {{- with (or .thumbnail (index . "media:thumbnail")) }}
-                {{- $thumb = or (index . "-url") (index . "url") }}
+{{- /* Último video del canal. Los datos los refresca
+       /opt/data/scripts/blog-youtube-update.py (cron) y quedan versionados en
+       data/youtube.yaml: GitHub Actions no puede leer el feed de YouTube
+       (responde 503 a las IPs de los runners). Si el archivo no existe, la
+       portada se construye sin el bloque. */ -}}
+{{- $v := site.Data.youtube }}
+{{- with $v }}
+    {{- with .title }}
+    <div class="home-video">
+        <p class="hv-head">Último en YouTube</p>
+        <a href="{{ $v.url }}" target="_blank" rel="noopener noreferrer">
+            {{- with $v.thumbnail }}
+            <img src="{{ . }}" alt="" width="480" height="360" loading="lazy" decoding="async">
             {{- end }}
-        {{- end }}
-        {{- /* La miniatura se descarga y se sirve desde el propio sitio:
-               el visitante no hace peticiones a Google. */ -}}
-        {{- with $thumb }}
-            {{- with try (resources.GetRemote .) }}
-                {{- with .Err }}
-                    {{- warnf "YouTube: no se pudo bajar la miniatura: %s" . }}
-                {{- else }}
-                    {{- $thumb = .Value.RelPermalink }}
+            <span class="hv-m">
+                <b>{{ $v.title }}</b>
+                {{- with $v.published }}
+                <span class="hv-d">{{ . | time.AsTime | time.Format ":date_long" }}</span>
                 {{- end }}
-            {{- end }}
-        {{- end }}
-        {{- $vid := or .videoId (index . "yt:videoId") }}
-        <div class="home-video">
-            <p class="hv-head">Último en YouTube</p>
-            <a href="https://www.youtube.com/watch?v={{ $vid }}" target="_blank" rel="noopener noreferrer">
-                {{- with $thumb }}
-                <img src="{{ . }}" alt="" width="480" height="360" loading="lazy" decoding="async">
-                {{- end }}
-                <span class="hv-m">
-                    <b>{{ .title }}</b>
-                    {{- with .published }}
-                    <span class="hv-d">{{ . | time.AsTime | time.Format ":date_long" }}</span>
-                    {{- end }}
-                    <span class="hv-d hv-c">Ver en YouTube →</span>
-                </span>
-            </a>
-        </div>
+                <span class="hv-d hv-c">Ver en YouTube →</span>
+            </span>
+        </a>
+    </div>
     {{- end }}
 {{- end }}
