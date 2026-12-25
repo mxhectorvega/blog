@@ -21,7 +21,7 @@ No pasó nada más. Quedó la semilla, en los años en que la tele era *Dragon B
 
 Nací el 30 de enero de 1989. Mis padres fueron de clase trabajadora: empleados de gobierno, casa propia, cristianos, de los que se levantaban temprano y se sacrificaban para que a sus hijos no les faltara nada. De ahí saqué dos cosas: **resolver con lo que había** y no quedarme con un «no se puede».
 
-A los 18 me casé y a los 19 fui papá. Eso, en lugar de frenarme, me puso prisa. Después fui marino militar —infante de marina seis años— y tuve tres hijos. Todo lo que cuento aquí salió de los huecos de esa vida: turnos, guardias, casa.
+A los 19 fui papá. Eso, en lugar de frenarme, me puso prisa. Después fui marino militar —infante de marina seis años— y tuve tres hijos. Todo lo que cuento aquí salió de los huecos de esa vida: turnos, guardias, casa.
 
 ## El bachillerato: el LiveCD que sonaba raro
 
